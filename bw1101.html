@@ -926,12 +926,13 @@ nav{gap:clamp(12px,1.9vw,30px)}
  <div>
   <div class="tag">10 / 10　 Q&amp;A</div>
   <h2>做加法的 warp 一样多，为什么 V1 比 V0 快？</h2>
-  <p class="lead">两版都用 156,250 束算完一千万项。<strong>V1 每个 CU 里平均有更多活跃的束，等数据时更容易找到其他就绪的束。</strong></p>
+  <p class="lead">同样用 156,250 束做加法，V1 每个 CU 能同时驻留的块更少，<strong>但每块的束数翻倍，实际活跃的束也更多。</strong></p>
  </div>
  <div class="paper answer">
-  <p>假设一个 CU 同时驻留 4 个块。V0 每块 128 个线程（2 束），共 <strong>8&nbsp;束</strong>。V1 每块 256 个线程（4 束），共 <strong>16&nbsp;束</strong>。</p>
-  <p>比如，第一束还在等 A 和 B 的数据，调度器可以让第二束先发出读取请求，让拿到数据的第三束先做加法。这样，<strong>一束等待时，其他束还能继续干活。</strong></p>
-  <p>实测每个 CU 的平均活跃束数从 8.16 增至 19.41，读写吞吐从 412 增至 813 GB/s。同样读写 120 MB，<strong>用时几乎减半</strong>（291.87&nbsp;微秒 → 147.60&nbsp;微秒）。</p>
+  <p><strong>V0</strong>　每块 128 个线程，分成 2 束。XCompute 给出的每个 CU 理论上限是 32 束，最多同时驻留 <strong>32 ÷ 2 = 16&nbsp;个块</strong>。</p>
+  <p><strong>V1</strong>　每块 256 个线程，分成 4 束。每个 CU 的理论上限是 40 束，最多同时驻留 <strong>40 ÷ 4 = 10&nbsp;个块</strong>。</p>
+  <p><b>运行时呢？</b>　这次 7 轮实测，每个 CU 的平均活跃束数取中位数，V0 为 <strong>8.16 束</strong>，V1 为 <strong>19.41 束</strong>。同一个块里的束可能先后结束，单看活跃束数，无法还原每一刻驻留了几个块。</p>
+  <p>一束在等 A 和 B 的数据时，调度器有更多机会找到另一束先读数据或做加法。实测读写吞吐从 412 增至 813 GB/s，同样读写 120 MB，<strong>用时从 291.87&nbsp;微秒降到 147.60&nbsp;微秒</strong>。</p>
   <p class="minor">按实际启动数算，V0 有 156,250 束，V1 有 156,252 束。V1 最后一块多出的 2 束没有对应的元素，跳过读写和加法。</p>
  </div>
  <div class="foot">
