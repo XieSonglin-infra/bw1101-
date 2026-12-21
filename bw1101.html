@@ -495,19 +495,6 @@ nav{gap:clamp(12px,1.9vw,30px)}
  .opt-chart{gap:8px}
  .opt-row{padding-inline:4px}
 }
-#qa{background:#fff}
-#qa .wrap{max-width:1160px;gap:clamp(12px,1.9vh,22px)}
-#qa .tag{margin-bottom:6px}
-#qa h2{font-size:clamp(26px,2.48vw,40px);line-height:1.35;text-wrap:balance}
-#qa h3{font-size:1.13em;line-height:1.45}
-#qa p{margin-top:.36em;color:#354b63;line-height:1.66}
-#qa strong{color:var(--ink)}
-#qa .followup{padding-top:clamp(9px,1.35vh,16px);border-top:1px solid var(--line)}
-@media(min-width:961px) and (max-height:820px){
- #qa .wrap{gap:10px}
- #qa .followup{padding-top:9px}
- #qa p{line-height:1.55}
-}
 @media(max-width:1210px){
  header nav{gap:clamp(8px,1.1vw,13px)}
  header .screen span{display:none}
@@ -518,7 +505,6 @@ nav{gap:clamp(12px,1.9vw,30px)}
  header nav{width:100%;justify-content:space-between}
  }
 @media(max-width:680px){
- #qa h2{font-size:clamp(23px,5.9vw,30px)}
  header nav{gap:0}
 }
 </style>
@@ -528,7 +514,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
  <div class="wrap">
   <a href="#intro" class="logo"><svg aria-hidden="true" viewBox="0 0 32 30" width="31" height="30" fill="none" stroke-width="6" stroke-linecap="round"><path d="M4 5H27M4 15H17" stroke="#2155d9"/><path d="M4 25H27" stroke="#007661"/><circle cx="27" cy="15" r="3" fill="#2155d9"/></svg>BW1101 · HIP 入门</a>
   <nav aria-label="章节导航">
-   <a href="#intro" aria-current="step">开场</a><a href="#cpu">向量相加</a><a href="#gpu">核函数</a><a href="#idx">计算下标</a><a href="#warp">线程束</a><a href="#hardware">硬件执行</a><a href="#dispatch">块内并发</a><a href="#block-residency">多块驻留</a><a href="#optimize">优化实测</a><a href="#qa">Q&amp;A</a>
+   <a href="#intro" aria-current="step">开场</a><a href="#cpu">向量相加</a><a href="#gpu">核函数</a><a href="#idx">计算下标</a><a href="#warp">线程束</a><a href="#hardware">硬件执行</a><a href="#dispatch">块内并发</a><a href="#block-residency">多块驻留</a><a href="#optimize">优化实测</a>
   </nav>
   <button class="screen" title="切换全屏" aria-label="切换全屏"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>全屏</span></button>
  </div>
@@ -536,7 +522,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 <main>
 <section id="intro"><div class="wrap">
  <div>
-  <div class="tag">01 / 10　 从画画说起</div>
+  <div class="tag">01 / 09　 从画画说起</div>
   <h2>画好 16,384 个点，怎么分工？</h2>
   <p class="lead">把《蒙娜丽莎》拆成 128 × 128 个点。每个点的位置和颜色已知，可以独立绘制。</p>
  </div>
@@ -581,7 +567,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="cpu"><div class="wrap">
  <div>
-  <div class="tag">02 / 10　 CPU 与 GPU</div>
+  <div class="tag">02 / 09　 CPU 与 GPU</div>
   <h1>向量相加，怎样分工？</h1>
   <p class="lead">刚才每人画一个点，现在每个线程算一项。A 和 B 各有 <strong>16,384</strong> 个 <code>float</code>，对应位置相加，结果写入 C。</p>
  </div>
@@ -620,7 +606,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="gpu"><div class="wrap">
  <div>
-  <div class="tag">03 / 10　 HIP C++</div>
+  <div class="tag">03 / 09　 HIP C++</div>
   <h2>用 64 个块分配 16,384 项</h2>
   <p class="lead">CPU 启动核函数 <code>add</code>，每块 256 个线程。GPU 上的线程先算出下标，再做加法。</p>
  </div>
@@ -662,7 +648,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="idx"><div class="wrap">
  <div>
-  <div class="tag">04 / 10　 计算下标</div>
+  <div class="tag">04 / 09　 计算下标</div>
   <h2>这个线程负责哪一项？</h2>
   <p class="lead">块号乘以 256，得到这块的起始下标。再加上块内线程号，就得到 <code>i</code>。</p>
  </div>
@@ -692,7 +678,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="warp"><div class="wrap">
  <div>
-  <div class="tag">05 / 10　 线程束 · Wavefront</div>
+  <div class="tag">05 / 09　 线程束 · Wavefront</div>
   <h2>256 个线程分成 4 个 wavefront</h2>
   <p class="lead">在这台 BW1101 上，块内连续的 64 个线程组成一束（wavefront）。HIP 用 <code>warpSize</code> 表示束宽。</p>
  </div>
@@ -709,7 +695,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="hardware"><div class="wrap">
  <div>
-  <div class="tag">06 / 10　 海光 BW1101 · gfx938</div>
+  <div class="tag">06 / 09　 海光 BW1101 · gfx938</div>
   <h2>谁来算 A[0] + B[0]？</h2>
   <p class="lead">线程块分配给计算单元（CU），束内的浮点加法由 CU 中的 SIMD 单元执行。</p>
  </div>
@@ -755,7 +741,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="dispatch"><div class="wrap">
  <div>
-  <div class="tag">07 / 10　 并发与调度 · 方案一</div>
+  <div class="tag">07 / 09　 并发与调度 · 方案一</div>
   <h2>同一个 SIMD 上，哪一束先算？</h2>
   <p class="lead">向量长度翻倍，<strong>n = 32,768</strong>。仍用 64 个块，每块从 256 增到 512 个线程，分成 8 束。</p>
  </div>
@@ -817,7 +803,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="block-residency"><div class="wrap">
  <div>
-  <div class="tag">08 / 10　 并发与调度 · 方案二</div>
+  <div class="tag">08 / 09　 并发与调度 · 方案二</div>
   <h2>一个 CU 能同时驻留两个块吗？</h2>
   <p class="lead">仍算 <strong>32,768</strong> 项。改用 128 个块，每块 256 个线程。假设 0 号块和 1 号块恰好同时驻留在一个 CU 上。</p>
  </div>
@@ -874,7 +860,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 </div></section>
 <section id="optimize"><div class="wrap">
  <div>
-  <div class="tag">09 / 10　 海光实机 · 向量相加优化</div>
+  <div class="tag">09 / 09　 海光实机 · 向量相加优化</div>
   <h2>一千万项，怎样提高有效带宽？</h2>
   <p class="lead">每项只做一次单精度（FP32）加法，却要读 A、读 B、写 C，共 <strong>12 字节</strong>。一千万项合计 <strong>120 MB</strong>，先看访存效率。</p>
  </div>
@@ -925,30 +911,6 @@ nav{gap:clamp(12px,1.9vw,30px)}
    <p><strong>参照</strong>　同设备的 6,400 万项相加按 768 MB 计，轮换大缓冲区，每个候选测 13 轮、每轮 24 次。同设备流式复制为 1,805 GB/s，按一次读、一次写计算。</p>
    <p><strong>其他尝试</strong>　每块 256 线程时，另测 9 轮、每轮 24 次，float2 为 1,570 GB/s，float4 加网格步进为 1,666 GB/s。上方柱图的 25 轮计时中，V3 每轮都快于 V2 和 torch.add。</p>
   </details>
- </div>
- <div class="foot">
-  <a class="next" href="#qa">Q&amp;A · 活跃束为什么变多了？ <span>→</span></a>
- </div>
-</div></section>
-<section id="qa"><div class="wrap">
- <div>
-  <div class="tag">10 / 10　 Q&amp;A · 常见问题</div>
-  <h2>同样算一千万项，为什么每个 CU 的平均活跃束数从 8.16 升到 19.41？</h2>
-  <p>想象 40 个学生分批进实验室，每分钟进一批。每批 2 人，前两批就进了 4 人。改成每批 4 人，前两批就进了 8 人。如果还没人离开，实验室里的人数就翻倍了。<strong>来参观的总人数还是 40 人。</strong></p>
-  <p>把实验室想成一个 CU，一批学生就像一个线程块，每个学生代表一束。每块从 128 个线程改成 256 个线程，每批就从 <strong>2 束变成了 4 束</strong>。</p>
-  <p>这次实测，两种写法每微秒分出去的块数差不多。每块带来的束多了一倍，前面的束还没做完，后面的束就进来了。所以，做加法的线程总数没变，<strong>同一时刻留在 CU 里的束却更多了。</strong></p>
- </div>
- <div class="followup">
-  <h3>每块的束数翻倍，为什么平均活跃束数变成了原来的 2.38 倍？</h3>
-  <p>还要看每束待多久。就像学生进得快，又在实验室里多待了一会儿，里面的人就会更多。根据这次测量反推，每束平均停留时间从约 0.97 微秒延长到 1.17 微秒。两个变化加在一起，平均活跃束数就达到了原来的 2.38 倍。</p>
- </div>
- <div class="followup">
-  <h3>等数据也算活跃吗？怎么还会有小数？</h3>
-  <p>算。只要一束已经进入 CU，还没结束，就算活跃。某一刻只能数出整数束，但有时是 8 束，有时是 9 束。把各个时刻、各个 CU 的数值取平均，就可能得到 8.16 束。</p>
- </div>
- <div class="followup">
-  <h3>每块再加到 512 个线程，还能再快一倍吗？</h3>
-  <p>不一定。每块越大，一个 CU 能同时接收的块就可能越少。如果读写数据的速度已经接近上限，再加线程也很难提速。这次没有测每块 512 个线程的版本。</p>
  </div>
  <div class="foot">
   <a class="next" href="#intro">回到开头 <span>↑</span></a>
