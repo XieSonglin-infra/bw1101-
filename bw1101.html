@@ -530,7 +530,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 .terminal{margin-top:8px}
 .code-panel .terminal{font-size:.84em;background:#edf3fc;color:#15396e;padding:8px 12px}
 .opt-story,.opt-map,.opt-steps,.opt-choice,.recap article,.fold-body{min-width:0}
-#optimize .insight{font-size:1em}
+#overview .insight{font-size:1em}
 #optimize .lead,#summary .lead{font-size:1.03em;margin-top:6px}
 #summary .wrap{gap:12px}
 .recap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -550,20 +550,20 @@ nav{gap:clamp(12px,1.9vw,30px)}
 .measure td:first-child{font-family:var(--mono);font-size:.91em;color:#214d96}
 #optimize h2,#summary h2{font-size:clamp(30px,3.0vw,48px)}
 #optimize .tag,#summary .tag{margin-bottom:5px}
-#optimize .opt-context{gap:10px}
-#optimize .opt-chart figcaption{gap:5px;flex-wrap:wrap}
-#optimize .opt-chart figcaption small{font-size:.82em}
-#optimize .opt-story{grid-template-rows:auto 1fr auto auto auto}
-#optimize .opt-map .mapping-row{grid-template-columns:4em minmax(0,1fr) minmax(0,1fr)}
+#overview .opt-context{gap:10px}
+#overview .opt-chart figcaption{gap:5px;flex-wrap:wrap}
+#overview .opt-chart figcaption small{font-size:.82em}
+#overview .opt-story{grid-template-rows:auto 1fr auto auto auto}
+#overview .opt-map .mapping-row{grid-template-columns:4em minmax(0,1fr) minmax(0,1fr)}
 .opt-story #opt-result{font-size:.94em}
 @media(min-width:961px) and (max-height:810px){
  #optimize .wrap,#summary .wrap{gap:9px}
- #optimize .opt-compare{min-height:0}
- #optimize .opt-chart,#optimize .opt-story{gap:6px;padding:13px 16px}
- #optimize .opt-story,#optimize .opt-chart{font-size:clamp(16px,1.25vw,18px)}
- #optimize .opt-steps{gap:3px}
- #optimize .opt-map span{padding-block:3px}
- #optimize .opt-context{gap:6px}
+ #overview .opt-compare{min-height:0}
+ #overview .opt-chart,#overview .opt-story{gap:6px;padding:13px 16px}
+ #overview .opt-story,#overview .opt-chart{font-size:clamp(16px,1.25vw,18px)}
+ #overview .opt-steps{gap:3px}
+ #overview .opt-map span{padding-block:3px}
+ #overview .opt-context{gap:6px}
  #summary .recap{gap:10px}
  #summary .recap article{padding:12px 16px}
  #summary .recap p{line-height:1.46}
@@ -584,7 +584,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
  .toolrow button,.toolrow a{font-size:13px;padding:7px 8px}
  .measure td,.measure th{padding:7px 5px}
  #optimize h2,#summary h2{font-size:clamp(25px,6.3vw,32px)}
- #optimize .opt-map .mapping-row{grid-template-columns:3.5em repeat(2,minmax(0,1fr));font-size:.95em}
+ #overview .opt-map .mapping-row{grid-template-columns:3.5em repeat(2,minmax(0,1fr));font-size:.95em}
  .source-view,.terminal{padding:12px}
 }
 @media(max-width:960px){
@@ -597,6 +597,131 @@ nav{gap:clamp(12px,1.9vw,30px)}
  #summary .wrap{gap:7px}
  #summary .recap p{line-height:1.4}
 }
+/* 15 节，窄屏按 5 × 3 排列。 */
+header nav{display:flex;gap:0;flex:1;justify-content:space-between;white-space:nowrap;font-size:clamp(13px,1.03vw,15px)}
+header .wrap{gap:clamp(12px,2vw,34px);width:min(95%,1450px)}
+header .screen span{display:none}
+@media(max-width:1140px){header .logo{display:none}}
+@media(max-width:890px){
+ :root{--bar:92px}
+ header nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,1fr);font-size:13px}
+ header .screen{display:none}
+}
+[hidden]{display:none!important}
+#groups .wrap,.lab .wrap{gap:clamp(12px,1.9vh,22px)}
+#groups h2,.lab h2{font-size:clamp(29px,3vw,50px);text-wrap:balance}
+#groups .lead,.lab .lead,#idx .lead,#warp .lead,#gpu .lead{font-size:1.04em;margin-top:8px}
+#groups .tag,.lab .tag{margin-bottom:6px}
+.group-grid,.lab-grid,.test-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,26px)}
+.grouping,.tasks,.bench,.outcome{display:flex;flex-direction:column;justify-content:space-between;gap:1em;min-width:0;padding:clamp(20px,2vw,32px)}
+.grouping h3,.bench h3,.tasks h3,.outcome h3{font-size:1.2em;line-height:1.4}
+.segments{display:grid;gap:6px;grid-template-rows:repeat(4,1fr)}
+.segments div,.group-numbers>div,.calc{background:var(--bg);border-radius:8px}
+.segments div{display:flex;justify-content:space-between;padding:.34em .8em}
+.segments .target,.alt b,.alt div,.alt div b{color:#075e50;background:var(--mint)}
+#groups-eqn{font-weight:600;color:var(--blue)}
+.group-numbers,.stream{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.group-numbers>div{background:#203d62;color:#d7e6ff;padding:1em 0;font-size:.9em}
+.group-numbers b,.stream b{display:block;font:700 1.8em/1.5 var(--mono);color:#7ff3d5}
+#group-formula{font:600 1.55em/1.35 var(--mono);text-align:center}
+.idx-actions,.code-buttons,.review,.reveal-line,.waveset{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.idx-actions,.review,.reveal-line{justify-content:space-between}
+#shrink{background:var(--sky);color:var(--blue);padding:.4em .75em;border-radius:8px;font-size:.94em;font-weight:650}
+#shrink[aria-pressed=true]{background:var(--mint);color:var(--teal)}
+.lab .bench{font-size:.98em}
+.lab .bench strong,.calc b,.tasks a{color:var(--blue)}
+.lab-grid{min-height:clamp(360px,46vh,505px)}
+.lab-codes:not(:has(.code-panel:not([hidden]))){display:none}
+.lab-codes,.after{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.stream span,.waveset b,.pack b{background:var(--sky);border-radius:8px;padding:.6em .25em;color:#164aa9;text-align:center}
+.stream b{font-family:inherit;font-size:1.26em;color:inherit}
+.stream span:last-child,.waveset.alt b,.pack.alt b{background:var(--mint);color:#006453}
+.calc{padding:.8em .9em;font-weight:550;overflow-wrap:anywhere}
+.calc code{font-size:.89em}
+.waveset{display:grid;grid-template-columns:1.9fr repeat(4,minmax(0,1fr));gap:6px;font-size:.93em}
+.pack div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:.25em;font:500 1em var(--mono)}
+.pack.alt div{gap:0;border:1px solid #4aa08a;border-radius:8px}
+.lengths{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:12px;font-size:.94em}
+.lengths i{height:20px;border-radius:4px;background:var(--teal)}
+.lengths i:first-of-type{width:15.625%;background:var(--blue)}
+.outcome{scroll-margin-top:calc(var(--bar) + 8px);background:#10243f}
+.outcome-content,.predict{display:flex;flex-direction:column;justify-content:space-between;gap:.75em;flex:1;min-width:0}
+.lab-kicker,.answer-id{color:#8cf2d6;font-weight:650}
+.picks{display:grid;gap:9px}
+.pick{display:flex;align-items:center;text-align:left;gap:14px;border-radius:9px;border:1px solid #466283;padding:.57em .82em;background:#1d3859;color:white}
+.pick i{display:grid;place-items:center;width:1.7em;height:1.7em;flex:none;background:#345477;border-radius:50%;font:600 .9em var(--mono)}
+.pick:hover{border-color:#80bafa}
+.pick[aria-pressed=true]{background:#e8f1ff;color:#102d5e;border-color:#e8f1ff}
+.pick[aria-pressed=true] i{background:var(--blue);color:#fff}
+.reveal,.reset{background:#87f1d4;color:#093f35;font-size:.94em;font-weight:650;padding:.52em 1em;border-radius:8px}
+.reset{background:#214061;color:white;white-space:nowrap;padding:.36em .75em}
+
+.reveal span{margin-left:.5em}
+.hint,.guess-line{color:#d0def1;font-size:.88em}
+.guess-line{flex:1}
+.outcome-content:focus{outline:none}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metrics div{background:#203e62;padding:.7em .8em;border-radius:9px;display:grid;gap:.28em}
+.metrics div:last-child{background:#115449;color:#a0f6dd}
+.metrics span{font-size:.86em;color:#deebfb}
+.metrics b{font-size:1.22em;font-variant-numeric:tabular-nums}
+.tasks summary{cursor:pointer;font-weight:600}
+.tasks details{border-top:1px solid var(--line);padding-top:.9em}
+.tasks.dark details{border-color:#3a5d82}
+.tasks.dark summary{color:#8cf2d6}
+.tasks details p{margin-top:.6em}
+#overview .opt-compare{min-height:0}
+#overview{scroll-margin-top:calc(var(--bar) + 10px)}
+#overview .opt-story{min-width:0}
+#overview .fold-body{font-size:1em}
+#overview .opt-context{margin-top:6px}
+#overview .opt-chart{align-content:start}
+#overview .chart-code{font-size:.86em;background:var(--sky);color:var(--blue);padding:.4em .6em;border-radius:6px}
+#overview .chart-code:hover{background:var(--blue);color:white}
+#overview .chart-code::after{display:none}
+@media(min-width:961px) and (max-height:800px){
+ .lab .wrap,#groups .wrap{gap:9px}
+ .lab-grid{min-height:330px}
+ .bench,.outcome,.tasks,.grouping{padding:18px 22px;gap:12px}
+ .pick{padding:.4em .72em}
+ .predict,.outcome-content{gap:9px}
+ .lab .lesson-fold summary{padding:.48em 1em}
+ #idx .wrap{gap:8px}
+ #idx .cells{margin-top:8px}
+ #idx .paper{padding:13px 20px}
+}
+@media(max-width:960px){
+ .lab-grid,.group-grid,.test-grid{grid-template-columns:minmax(0,1fr)}
+ .pick{padding:.65em}
+ .lab .wrap{gap:12px}
+ .bench,.outcome,.tasks,.grouping{padding:17px;gap:14px}
+ .idx-actions{justify-content:flex-start}
+ .idx-actions .steps{order:3}
+}
+@media(max-width:600px){
+ header nav{font-size:12px}
+ .waveset{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .waveset span{grid-column:1/-1}
+ .calc code{font-size:.82em}
+ .stream b{font-size:1.04em}
+ .stream span{font-size:.92em}
+ .metrics div{padding:.6em}
+ .metrics b{font-size:1.05em}
+ .hint{font-size:.82em}
+ .reveal{padding:.5em .65em}
+ .group-numbers>div{font-size:.82em}
+ .lab .next{white-space:normal}
+ #overview .fold-body{padding:0 4px 6px}
+ .grouping #group-formula{font-size:1.24em}
+ .code-buttons{gap:6px}
+}
+
+@media(min-width:961px) and (max-height:800px){
+ .outcome .answer-id{font-size:.94em}
+ .lab .bench,.lab .outcome{padding-block:15px}
+ .lab .outcome-content{gap:7px}
+}
+@media(max-width:600px){.lab h2,#groups h2{font-size:clamp(24px,6.7vw,29px);text-wrap:pretty}}
 </style>
 </head>
 <body>
@@ -604,7 +729,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
  <div class="wrap">
   <a href="#intro" class="logo"><svg aria-hidden="true" viewBox="0 0 32 30" width="31" height="30" fill="none" stroke-width="6" stroke-linecap="round"><path d="M4 5H27M4 15H17" stroke="#2155d9"/><path d="M4 25H27" stroke="#007661"/><circle cx="27" cy="15" r="3" fill="#2155d9"/></svg>BW1101 · HIP 入门</a>
   <nav aria-label="章节导航">
-   <a href="#intro" aria-current="step">开场</a><a href="#cpu">向量相加</a><a href="#gpu">核函数</a><a href="#idx">计算下标</a><a href="#warp">线程束</a><a href="#hardware">硬件执行</a><a href="#dispatch">块内并发</a><a href="#block-residency">多块驻留</a><a href="#optimize">优化实测</a><a href="#summary">总结</a>
+<a href="#intro" aria-current="step">开场</a><a href="#cpu">向量相加</a><a href="#groups">线程块</a><a href="#gpu">核函数</a><a href="#idx">下标</a><a href="#warp">线程束</a><a href="#hardware">硬件</a><a href="#dispatch">块内并发</a><a href="#block-residency">多块驻留</a><a href="#optimize">V0 基线</a><a href="#v1">V1</a><a href="#v2">V2</a><a href="#v3">V3</a><a href="#compare">对照</a><a href="#summary">总结</a>
   </nav>
   <button class="screen" title="切换全屏" aria-label="切换全屏"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>全屏</span></button>
  </div>
@@ -612,7 +737,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 <main>
 <section id="intro"><div class="wrap">
  <div>
-  <div class="tag">01 / 10　 从画画说起</div>
+  <div class="tag">01 / 15　 从画画说起</div>
   <h2>画好 16,384 个点，怎么分工？</h2>
   <p class="lead">把《蒙娜丽莎》拆成 128 × 128 个点。每个点的位置和颜色已知，可以独立绘制。</p>
  </div>
@@ -637,13 +762,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
   </figure>
  </div>
  <div id="length-note" hidden>
-  <p><strong>为什么选 16,384？</strong>先让一个 CU 对应一个线程块，一个 SIMD 对应一个线程束。</p>
-  <div class="mapping">
-   <span>64 个 CU <b>→</b> 64 个线程块</span>
-   <span>每个 CU 有 4 个 SIMD <b>→</b> 每块 4 束</span>
-   <span>SIMD 中每个 VGPR 的 64 个分量 <b>→</b> 每个 warp 的 64 个线程</span>
-  </div>
-  <p><strong>64 × 4 × 64 = 16,384 个线程</strong>，每个线程画一个点。</p>
+  <p><strong>为什么选 16,384？</strong> 一行 128 个点，刚好画 128 行。换成加法，我们也用 16,384 个数，方便把一个点和一道加法对上。</p>
  </div>
  <div class="foot">
   <div class="player">
@@ -657,9 +776,9 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="cpu"><div class="wrap">
  <div>
-  <div class="tag">02 / 10　 CPU 与 GPU</div>
+  <div class="tag">02 / 15　 CPU 与 GPU</div>
   <h1>向量相加，怎样分工？</h1>
-  <p class="lead">刚才每人画一个点，现在每个线程算一项。A 和 B 各有 <strong>16,384</strong> 个 <code>float</code>，对应位置相加，结果写入 C。</p>
+  <p class="lead">A 和 B 各有 <strong>16,384</strong> 个 <code>float</code>。算 C[1] 只用 A[1] 和 B[1]，不用等 C[0]。每个线程写自己的位置，互不干扰。</p>
  </div>
  <div class="compare">
   <article class="method">
@@ -690,15 +809,36 @@ nav{gap:clamp(12px,1.9vw,30px)}
  </div>
  <div class="match"><span class="minor">点选下标查看结果</span><output class="math" id="example"></output></div>
  <div class="foot">
-  <a class="next" href="#gpu">线程怎样拿到下标？ <span>→</span></a>
+  <a class="next" href="#groups">这么多线程，怎么编号？ <span>→</span></a>
  </div>
 </div></section>
 
+<section id="groups"><div class="wrap">
+ <div><div class="tag">03 / 15　 线程块</div>
+ <h2>有了数组下标，为什么还需要线程块？</h2>
+ <p class="lead">下标告诉线程该算哪一项。硬件分配任务时，可以把一组线程一起交给一个计算单元，不同组可以交给不同的计算单元。这一组叫<strong>线程块</strong>。</p></div>
+ <div class="group-grid">
+  <div class="paper grouping">
+   <div class="caption">把 16,384 项切成等长的段</div>
+   <div class="steps" id="group-width" aria-label="选择每块线程数"><button aria-pressed="true">256 线程</button><button aria-pressed="false">128 线程</button></div>
+   <div class="segments" aria-label="前几个块和 256 号元素的位置"></div>
+   <p id="groups-eqn"></p>
+  </div>
+  <div class="dark grouping">
+   <h3>盯住同一个位置 <span class="sum">C[256]</span></h3>
+   <div class="group-numbers" aria-live="polite"><div>块号<b id="group-id"></b></div><div>每块线程数<b id="group-size"></b></div><div>块内线程号<b>0</b></div></div>
+   <p id="group-formula"></p>
+   <p>块内从 0 编号。用块号算出起点，再加上块内编号。</p>
+  </div>
+ </div>
+ <p class="insight"><span>两种分法都算得对。区别是每次分出去的工作有多少。先用每块 256 个线程，后面再实测哪种更快。</span></p>
+ <div class="foot"><a class="next" href="#gpu">把分工写成代码 <span>→</span></a></div>
+</div></section>
 <section id="gpu"><div class="wrap">
  <div>
-  <div class="tag">03 / 10　 HIP C++</div>
-  <h2>用 64 个块分配 16,384 项</h2>
-  <p class="lead">CPU 启动核函数 <code>add</code>，每块 256 个线程。GPU 上的线程先算出下标，再做加法。</p>
+  <div class="tag">04 / 15　 HIP C++</div>
+  <h2>把一项加法写成核函数</h2>
+  <p class="lead">先看下面的启动语句。CPU 在尖括号里指定块数和每块线程数。上面的 <code>add</code> 是核函数，每个 GPU 线程都执行同一段代码。</p>
  </div>
  <div class="split">
   <div class="dark stack">
@@ -730,7 +870,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
    <b><code>add&lt;&lt;&lt;64, 256&gt;&gt;&gt;</code> 启动 16,384 个线程</b>
   </figure>
  </div>
- <p class="insight"><span>块数向上取整。若只有 <strong>16,383</strong> 项，最后一个线程不满足 <code>i &lt; n</code>，会跳过读写。</span></p>
+ <p class="insight"><span><code>n</code> 是元素总数。块数要向上取整，最后一块可能多出几个线程。把 <code>if (i &lt; n)</code> 去掉会怎样？</span></p>
  <div class="foot">
   <a class="next" href="#idx">试算下标 <span>→</span></a>
  </div>
@@ -738,9 +878,9 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="idx"><div class="wrap">
  <div>
-  <div class="tag">04 / 10　 计算下标</div>
-  <h2>这个线程负责哪一项？</h2>
-  <p class="lead">块号乘以 256，得到这块的起始下标。再加上块内线程号，就得到 <code>i</code>。</p>
+  <div class="tag">05 / 15　 计算下标</div>
+  <h2>数组少一项，最后一个线程怎么办？</h2>
+  <p class="lead">选一个线程试算下标，再点“少一项”。两种长度都启动 64 个块，看看最后一个线程能不能写入。</p>
  </div>
  <div class="split">
   <div class="paper">
@@ -760,7 +900,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
   <div id="formula" class="math">i = <b class="kw" id="b">0</b> × 256 + <b class="sum" id="t">0</b> = <b class="lit" id="i">0</b></div>
   <div class="math" id="assignment"></div>
  </div>
- <div class="steps"><span class="minor">跳到下标</span><button>0</button><button>255</button><button>256</button><button>16383</button></div>
+ <div class="idx-actions"><span id="bound-state" class="minor"></span><div class="steps"><span class="minor">跳到下标</span><button>0</button><button>255</button><button>256</button><button>16383</button></div><button id="shrink" type="button" aria-pressed="false">少一项 · 试试 16,383</button></div>
  <div class="foot">
   <a class="next" href="#warp">看 0 号块怎样分组 <span>→</span></a>
  </div>
@@ -768,16 +908,16 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="warp"><div class="wrap">
  <div>
-  <div class="tag">05 / 10　 线程束 · Wavefront</div>
-  <h2>256 个线程分成 4 个 wavefront</h2>
-  <p class="lead">在这台 BW1101 上，块内连续的 64 个线程组成一束（wavefront）。HIP 用 <code>warpSize</code> 表示束宽。</p>
+  <div class="tag">06 / 15　 线程束 · Wavefront</div>
+  <h2>为什么要把线程编成束？</h2>
+  <p class="lead">许多线程在做同一个加法，只是数据不同。把它们编成一束，硬件就能发出一条指令，让多个线程处理各自的数据。</p>
  </div>
  <figure class="paper">
-  <figcaption class="caption">0 号块　<small>每格一个线程，点选一束查看范围</small></figcaption>
+  <figcaption class="caption">0 号块 · 256 个线程，4 束<small>这台 BW1101 每束 64 个线程。点选一束看范围</small></figcaption>
   <div id="warps" style="display:contents"></div>
   <output id="warpResult"></output>
  </figure>
- <p class="insight"><span><strong>Wave 0</strong> 的第一个线程负责 <code>C[0]</code>。这次加法在哪里执行？</span></p>
+ <p class="insight"><span>这里的线程束也叫 wavefront 或 warp。HIP 用 <code>warpSize</code> 表示束宽。下面跟着 Wave 0 去看加法在哪里执行。</span></p>
  <div class="foot">
   <a class="next" href="#hardware">查看执行路径 <span>→</span></a>
  </div>
@@ -785,9 +925,9 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="hardware"><div class="wrap">
  <div>
-  <div class="tag">06 / 10　 海光 BW1101 · gfx938</div>
+  <div class="tag">07 / 15　 海光 BW1101 · gfx938</div>
   <h2>谁来算 A[0] + B[0]？</h2>
-  <p class="lead">线程块分配给计算单元（CU），束内的浮点加法由 CU 中的 SIMD 单元执行。</p>
+  <p class="lead">计算单元（CU）接收整个线程块。放大一个 CU，里面有 4 个 SIMD 单元，负责执行束内各个线程的加法。</p>
  </div>
  <div class="split">
   <figure class="dark chip">
@@ -799,7 +939,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
   </figure>
   <figure class="paper flow">
    <figcaption class="caption">线程 0 的执行路径<button class="replay"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7a6.5 6.5 0 1 1 0 5M2.6 2v5h5"/></svg>重播</button></figcaption>
-   <p class="minor">沿用开场的分工，跟着 0 号块的 Wave 0 走进 SIMD 0。</p>
+   <p class="minor">假设这一次，0 号块的 Wave 0 在 CU 0 的 SIMD 0 上做加法。</p>
    <svg class="diagram" viewBox="0 0 480 288" role="img" aria-label="读取 A[0] 的 1.5 和 B[0] 的 2.0，在 CU 0 内的 SIMD 0 上相加，把结果 3.5 写回 C[0]">
     <defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 9 5 0 10Z" fill="#5279cc"/></marker></defs>
     <g class="read">
@@ -831,7 +971,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="dispatch"><div class="wrap">
  <div>
-  <div class="tag">07 / 10　 并发与调度 · 方案一</div>
+  <div class="tag">08 / 15　 并发与调度 · 方案一</div>
   <h2>同一个 SIMD 上，哪一束先算？</h2>
   <p class="lead">向量长度翻倍，<strong>n = 32,768</strong>。仍用 64 个块，每块从 256 增到 512 个线程，分成 8 束。</p>
  </div>
@@ -885,7 +1025,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
    <button type="button" aria-pressed="false" aria-controls="dispatch-result">② Wave 0 的数据到了</button>
   </div>
  </figure>
- <p class="insight"><span><strong>等待数据时，调度器可以先选就绪的束。</strong>下标 256–319 由 0 号块的 Wave 4 计算。</span></p>
+ <p class="insight"><span><strong>Wave 4 可以先算第 256–319 项。</strong>如果这个调度器找不到任何就绪的束，这次发指令的机会就空过去了。</span></p>
  <div class="foot">
   <a class="next" href="#block-residency">方案二 · 增加块数 <span>→</span></a>
  </div>
@@ -893,7 +1033,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 
 <section id="block-residency"><div class="wrap">
  <div>
-  <div class="tag">08 / 10　 并发与调度 · 方案二</div>
+  <div class="tag">09 / 15　 并发与调度 · 方案二</div>
   <h2>一个 CU 能同时驻留两个块吗？</h2>
   <p class="lead">仍算 <strong>32,768</strong> 项。改用 128 个块，每块 256 个线程。假设 0 号块和 1 号块恰好同时驻留在一个 CU 上。</p>
  </div>
@@ -942,61 +1082,41 @@ nav{gap:clamp(12px,1.9vw,30px)}
   </div>
  </figure>
  <div class="residency-summary">
-  <p class="insight"><span><strong>资源按块分配，指令按束发出。</strong>总共还是 512 束，每块从 8 束变成了 4 束。</span></p>
+  <p class="insight"><span><strong>还能再放一个块吗？</strong>要看块和束有没有空位，剩下的寄存器、共享内存够不够整个块用。</span></p>
  </div>
  <div class="foot">
-  <a class="next" href="#optimize">改变块大小，会快多少？ <span>→</span></a>
+  <a class="next" href="#optimize">一千万项，怎样判断快慢？ <span>→</span></a>
  </div>
 </div></section>
-<section id="optimize"><div class="wrap">
- <div>
-  <div class="tag">09 / 10　 海光实机 · 向量相加优化</div>
-  <h2>一千万项，怎样提高有效带宽？</h2>
-  <p class="lead">读 A、读 B、写 C，每项共 <strong>12 字节</strong>。一千万项要搬 <strong>120 MB</strong>。用读写总量除以耗时，得到有效带宽。</p>
+
+<section id="optimize" class="lab" data-correct="2"><div class="wrap">
+ <div class="lab-head">
+  <div class="tag">10 / 15　 性能分析 · V0</div>
+  <h2>一千万项用 291.87 微秒，算快吗？</h2><p class="lead">把长度改成一千万项。先用每块 128 个线程的版本做基线，记为 V0。结果和 CPU 逐项相同，接下来要找一个比较对象。</p>
  </div>
- <div class="opt-compare">
-  <figure class="opt-chart" style="--reference:93.64%">
-   <figcaption class="caption">有效带宽 · GB/s<small>点选版本看原理，点“代码”看示例</small></figcaption>
-   <div class="opt-steps" role="group" aria-label="选择版本或展开代码">
-    <div class="opt-choice">
-     <button class="opt-row " type="button" aria-controls="opt-detail" aria-pressed="false"><b>V0 基线</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:21.26%"></i></span><span>411</span></button>
-     <button class="code-open" type="button" aria-label="V0 基线 代码" aria-expanded="false" aria-controls="code-0">代码</button>
-    </div>
-    <div class="opt-choice">
-     <button class="opt-row " type="button" aria-controls="opt-detail" aria-pressed="false"><b>V1 增大块</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:42.06%"></i></span><span>813</span></button>
-     <button class="code-open" type="button" aria-label="V1 增大块 代码" aria-expanded="false" aria-controls="code-1">代码</button>
-    </div>
-    <div class="opt-choice">
-     <button class="opt-row " type="button" aria-controls="opt-detail" aria-pressed="false"><b>V2 向量读写</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:86.91%"></i></span><span>1,680</span></button>
-     <button class="code-open" type="button" aria-label="V2 向量读写 代码" aria-expanded="false" aria-controls="code-2">代码</button>
-    </div>
-    <div class="opt-choice">
-     <button class="opt-row best" type="button" aria-controls="opt-detail" aria-pressed="false"><b>V3 缓存提示</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:87.79%"></i></span><span>1,697</span></button>
-     <button class="code-open" type="button" aria-label="V3 缓存提示 代码" aria-expanded="false" aria-controls="code-3">代码</button>
-    </div>
-    <div class="opt-choice">
-     <button class="opt-row torch" type="button" aria-controls="opt-detail" aria-pressed="false"><b>torch.add</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:86.60%"></i></span><span>1,674</span></button>
-     <button class="code-open" type="button" aria-label="torch.add 代码" aria-expanded="false" aria-controls="code-4">代码</button>
-    </div>
-    <div class="opt-choice">
-     <button class="opt-row reference" type="button" aria-controls="opt-detail" aria-pressed="false"><b>大数组相加</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:93.64%"></i></span><span>1,810</span></button>
-     <button class="code-open" type="button" aria-label="大数组相加 代码" aria-expanded="false" aria-controls="code-5">代码</button>
-    </div>
+ <div class="lab-grid">
+  <div class="paper bench"><h3>先算一遍要搬多少数据</h3>
+<div class="stream"><span>读 A<b>40 MB</b></span><span>读 B<b>40 MB</b></span><span>写 C<b>40 MB</b></span></div>
+<p>每项读两个 float，写一个 float，共 12 字节。总读写量除以时间，就是<strong>有效带宽</strong>。</p>
+<div class="calc">120 MB ÷ 291.87 µs ≈ <b>411 GB/s</b></div>
+<p class="minor">同一设备运行 torch.add，提前分配好输出。两边都不计主机与设备之间的拷贝。</p>
+   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-0" aria-expanded="false">V0 代码</button><button type="button" class="code-open" aria-controls="code-4" aria-expanded="false">torch.add 代码</button></div>
+  </div>
+  <div class="dark outcome">
+   <div class="predict">
+    <p class="lab-kicker">先猜一猜</p><h3 id="question-optimize">跟 torch.add 相比，V0 的带宽大约有多少？</h3>
+    <div class="picks" role="group" aria-labelledby="question-optimize"><button type="button" class="pick" aria-pressed="false"><i>A</i><span>差不多</span></button><button type="button" class="pick" aria-pressed="false"><i>B</i><span>大约一半</span></button><button type="button" class="pick" aria-pressed="false"><i>C</i><span>大约四分之一</span></button></div>
+    <div class="reveal-line"><span class="hint" aria-live="polite">也可以直接看结果</span><button type="button" class="reveal" aria-controls="result-optimize">揭晓实测 <span>→</span></button></div>
    </div>
-   <p class="minor">前五项都算 1,000 万项。虚线标出相同设备上 6,400 万项相加的带宽，供对照。</p>
-  </figure>
-  <div class="opt-story" id="opt-detail" aria-live="polite" aria-atomic="true">
-   <h3 id="opt-name"></h3>
-   <div id="opt-explanation">
-    <p><strong>动机</strong><span id="opt-motive"></span></p>
-    <p><strong id="opt-action">原理</strong><span id="opt-change"></span></p>
+   <div class="outcome-content" id="result-optimize" hidden tabindex="-1">
+    <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
+    <h3>同样的 120 MB，V0 用了约四倍时间</h3>
+    <div class="metrics"><div><span>V0 · 291.87 µs</span><b>411 GB/s</b></div><div><span>torch.add · 71.66 µs</span><b>1,674 GB/s</b></div></div>
+    <p>单看 291 微秒，很难判断还有多少余地。现在知道同一台设备可以更快。下一步用性能分析工具 XCompute 看看，已经进了 CU、还没结束的束有多少。这样的束叫活跃束。</p>
    </div>
-   <div class="opt-map" id="opt-map"></div>
-   <code class="opt-snippet" id="opt-snippet"></code>
-   <p id="opt-result"></p>
   </div>
  </div>
- <div class="code-panel" hidden id="code-0" role="region" aria-label="V0 基线 独立示例">
+ <div class="lab-codes"> <div class="code-panel" hidden id="code-0" role="region" aria-label="V0 基线 独立示例">
   <div class="toolrow"><b>V0 基线　·　v0.hip</b>
    <button class="copy run" data-copy="shell-0">复制终端命令</button>
    <button class="copy" data-copy="src-0">复制源码</button>
@@ -1174,7 +1294,133 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
   <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
   <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v0.hip -o v0 &amp;&amp; ./v0</pre>
  </div>
- <div class="code-panel" hidden id="code-1" role="region" aria-label="V1 增大块 独立示例">
+ <div class="code-panel" hidden id="code-4" role="region" aria-label="torch.add 独立示例">
+  <div class="toolrow"><b>torch.add　·　pytorch_add.py</b>
+   <button class="copy run" data-copy="shell-4">复制终端命令</button>
+   <button class="copy" data-copy="src-4">复制源码</button>
+   <a class="save-src" download="pytorch_add.py">下载源码</a>
+   <button class="close-src">收起代码 ↑</button>
+  </div>
+  <p class="minor">HIP 版 PyTorch · Python 3 · 约 960 MB 设备内存。复制终端命令到 Bash 即可生成文件并运行。看到 PASS 表示校验通过。单独运行的耗时会随设备和负载变化。</p>
+  <pre class="terminal" hidden id="shell-4">( # 在子终端运行，不影响当前目录
+set -eu # 遇到错误就停止
+work=$(mktemp -d) # 新建一个独立目录
+cd &quot;$work&quot; # 进入示例目录
+echo &quot;$work&quot; # 打印源码和程序所在路径
+cat &gt; pytorch_add.py &lt;&lt;&#x27;SOURCE&#x27; # 写入完整源码
+import statistics  # 计算多轮耗时的中位数
+import torch  # 使用支持 HIP 的 PyTorch
+
+if not torch.version.hip or not torch.cuda.is_available():  # 检查 HIP 和设备是否可用
+    raise RuntimeError(&quot;需要 HIP 版 PyTorch 和可见的海光设备&quot;)  # 给出环境提示
+n = 10_000_000  # 向量长度
+sets, rounds, reps = 8, 25, 32  # 缓冲组数、测量轮数和每轮调用次数
+i = torch.arange(n, dtype=torch.int32)  # 先在 CPU 生成下标
+a = (i % 997).float() * 0.5  # 创建 FP32 向量 A
+b = (i % 401).float() * 0.25  # 创建 FP32 向量 B
+A = a.repeat(sets, 1).to(&quot;cuda&quot;)  # HIP 版 PyTorch 也使用 cuda 设备名
+B = b.repeat(sets, 1).to(&quot;cuda&quot;)  # 上传八组输入 B
+C = torch.empty_like(A)  # 提前分配输出，计时不含分配
+data = list(zip(A, B, C))  # 每组保存三个一维视图
+def run(k):  # 一次向量相加
+    x, y, z = data[k]  # 取出本组的两个输入和一个输出
+    torch.add(x, y, out=z)  # 直接把和写入预分配的输出
+
+for k in range(sets):  # 预热全部数据
+    run(k)  # 执行一次加法
+torch.cuda.synchronize()  # 等待预热完成
+start = torch.cuda.Event(enable_timing=True)  # 创建设备计时起点
+stop = torch.cuda.Event(enable_timing=True)  # 创建设备计时终点
+times = []  # 保存每轮耗时
+for r in range(rounds):  # 重复 25 轮
+    start.record()  # 在当前流中记录起点
+    for j in range(reps):  # 每轮执行 32 次
+        run((r + j) % sets)  # 轮换八组地址
+    stop.record()  # 在当前流中记录终点
+    stop.synchronize()  # 等待本轮完成
+    times.append(start.elapsed_time(stop) * 1000 / reps)  # 毫秒换成单次微秒数
+us = statistics.median(times)  # 取中位数
+print(f&quot;{us:.2f} us  {12 * n / us / 1000:.2f} GB/s&quot;)  # 有效带宽按每项 12 字节计算
+if not torch.equal(C[0].cpu(), a + b):  # 逐项比较第一组结果和 CPU 计算结果
+    raise RuntimeError(&quot;结果不一致&quot;)  # 有差异就停止
+print(&quot;PASS&quot;)  # 全部校验通过
+SOURCE
+python3 pytorch_add.py # 运行示例并校验
+)
+</pre>
+  <pre class="source-view" tabindex="0" id="src-4" aria-label="torch.add 带注释源码">import statistics  <span class="comment"># 计算多轮耗时的中位数</span>
+import torch  <span class="comment"># 使用支持 HIP 的 PyTorch</span>
+
+if not torch.version.hip or not torch.cuda.is_available():  <span class="comment"># 检查 HIP 和设备是否可用</span>
+    raise RuntimeError(&quot;需要 HIP 版 PyTorch 和可见的海光设备&quot;)  <span class="comment"># 给出环境提示</span>
+n = 10_000_000  <span class="comment"># 向量长度</span>
+sets, rounds, reps = 8, 25, 32  <span class="comment"># 缓冲组数、测量轮数和每轮调用次数</span>
+i = torch.arange(n, dtype=torch.int32)  <span class="comment"># 先在 CPU 生成下标</span>
+a = (i % 997).float() * 0.5  <span class="comment"># 创建 FP32 向量 A</span>
+b = (i % 401).float() * 0.25  <span class="comment"># 创建 FP32 向量 B</span>
+A = a.repeat(sets, 1).to(&quot;cuda&quot;)  <span class="comment"># HIP 版 PyTorch 也使用 cuda 设备名</span>
+B = b.repeat(sets, 1).to(&quot;cuda&quot;)  <span class="comment"># 上传八组输入 B</span>
+C = torch.empty_like(A)  <span class="comment"># 提前分配输出，计时不含分配</span>
+data = list(zip(A, B, C))  <span class="comment"># 每组保存三个一维视图</span>
+def run(k):  <span class="comment"># 一次向量相加</span>
+    x, y, z = data[k]  <span class="comment"># 取出本组的两个输入和一个输出</span>
+<span class="core">    torch.add(x, y, out=z)  </span><span class="comment"># 直接把和写入预分配的输出</span>
+
+for k in range(sets):  <span class="comment"># 预热全部数据</span>
+    run(k)  <span class="comment"># 执行一次加法</span>
+torch.cuda.synchronize()  <span class="comment"># 等待预热完成</span>
+start = torch.cuda.Event(enable_timing=True)  <span class="comment"># 创建设备计时起点</span>
+stop = torch.cuda.Event(enable_timing=True)  <span class="comment"># 创建设备计时终点</span>
+times = []  <span class="comment"># 保存每轮耗时</span>
+for r in range(rounds):  <span class="comment"># 重复 25 轮</span>
+    start.record()  <span class="comment"># 在当前流中记录起点</span>
+    for j in range(reps):  <span class="comment"># 每轮执行 32 次</span>
+        run((r + j) % sets)  <span class="comment"># 轮换八组地址</span>
+    stop.record()  <span class="comment"># 在当前流中记录终点</span>
+    stop.synchronize()  <span class="comment"># 等待本轮完成</span>
+    times.append(start.elapsed_time(stop) * 1000 / reps)  <span class="comment"># 毫秒换成单次微秒数</span>
+us = statistics.median(times)  <span class="comment"># 取中位数</span>
+print(f&quot;{us:.2f} us  {12 * n / us / 1000:.2f} GB/s&quot;)  <span class="comment"># 有效带宽按每项 12 字节计算</span>
+if not torch.equal(C[0].cpu(), a + b):  <span class="comment"># 逐项比较第一组结果和 CPU 计算结果</span>
+    raise RuntimeError(&quot;结果不一致&quot;)  <span class="comment"># 有差异就停止</span>
+print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
+</pre>
+  <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
+  <pre class="terminal" tabindex="0">python3 pytorch_add.py</pre>
+ </div>
+</div>
+ <div class="after" hidden><details class="lesson-fold"><summary>为什么用有效带宽？怎么把两次测试放在一起比？</summary><div class="fold-body"><p>每项只有一次加法，却要读写 12 字节。先检查数据搬得快不快，很容易找到下一步线索。有效带宽按题目需要读写的字节数计算，实际经过缓存和显存的数据量要另查计数器。</p><p>控制输入长度、类型、设备和输出分配方式。先预热，再用设备事件计时。原实验让五个版本交替运行 25 轮，每轮每版 32 次，轮换 8 组地址。把每轮耗时除以 32，再取中位数。这里的单独示例便于复现，具体数值会随环境变化。</p></div></details></div>
+ <div class="foot"><a class="next" href="#v1">只改线程块大小 <span>→</span></a></div>
+</div></section>
+
+<section id="v1" class="lab" data-correct="1"><div class="wrap">
+ <div class="lab-head">
+  <div class="tag">11 / 15　 优化一 · V1</div>
+  <h2>只改每块的线程数，能快多少？</h2><p class="lead">XCompute 记录的 V0 平均活跃束数是每 CU 8.16 束，离上限 32 束还很远。如果每次派发一个块都能送进来更多束，等数据的时间能用起来吗？</p>
+ </div>
+ <div class="lab-grid">
+  <div class="paper bench"><h3>核函数不变，只改启动配置</h3>
+<div class="waveset"><span>V0 · 128 线程</span><b>束 0</b><b>束 1</b></div>
+<div class="waveset alt"><span>V1 · 256 线程</span><b>束 0</b><b>束 1</b><b>束 2</b><b>束 3</b></div>
+<p>块数从 78,125 降到 39,063。每块从 2 束变成 4 束，真正做加法的仍然是 <strong>156,250 束</strong>。</p>
+<p class="minor">V1 最后一块多出的 128 个线程会跳过读写。</p>
+   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-1" aria-expanded="false">V1 代码</button></div>
+  </div>
+  <div class="dark outcome">
+   <div class="predict">
+    <p class="lab-kicker">先猜一猜</p><h3 id="question-v1">V0 用了 292 微秒左右。V1 会用多久？</h3>
+    <div class="picks" role="group" aria-labelledby="question-v1"><button type="button" class="pick" aria-pressed="false"><i>A</i><span>约 290 微秒，基本不变</span></button><button type="button" class="pick" aria-pressed="false"><i>B</i><span>约 150 微秒，用时减半</span></button><button type="button" class="pick" aria-pressed="false"><i>C</i><span>约 70 微秒，只用四分之一</span></button></div>
+    <div class="reveal-line"><span class="hint" aria-live="polite">也可以直接看结果</span><button type="button" class="reveal" aria-controls="result-v1">揭晓实测 <span>→</span></button></div>
+   </div>
+   <div class="outcome-content" id="result-v1" hidden tabindex="-1">
+    <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
+    <h3>实际用了 147.60 微秒</h3>
+    <div class="metrics"><div><span>V0 · 411 GB/s</span><b>8.16 束 / CU</b></div><div><span>V1 · 813 GB/s</span><b>19.41 束 / CU</b></div></div>
+    <p>两版每微秒派发约 268 和 265 个块，速度相近。每块带来的束翻倍，每微秒进入设备的束就从 537 增至 1,058。一束等数据时，其他束能先发出读取请求，更多读写可以重叠。</p>
+   </div>
+  </div>
+ </div>
+ <div class="lab-codes"> <div class="code-panel" hidden id="code-1" role="region" aria-label="V1 增大块 独立示例">
   <div class="toolrow"><b>V1 增大块　·　v1.hip</b>
    <button class="copy run" data-copy="shell-1">复制终端命令</button>
    <button class="copy" data-copy="src-1">复制源码</button>
@@ -1352,7 +1598,41 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
   <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
   <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v1.hip -o v1 &amp;&amp; ./v1</pre>
  </div>
- <div class="code-panel" hidden id="code-2" role="region" aria-label="V2 向量读写 独立示例">
+</div>
+ <div class="after" hidden><details class="lesson-fold"><summary>追一下计数器 · 为什么活跃束数变成 2.38 倍？</summary><div class="fold-body"><p><b>先排除“装不下”。</b>这两种多束配置每个 CU 最多容纳 16 个块、40 束。V0 每块 2 束，最多 16 × 2 = 32 束。V1 每块 4 束，最多放 10 块，共 40 束。两版因达到块数或束数上限而受阻的指标都是 0.00%。上限只增加了 25%，解释不了全部变化。</p>
+<p><b>再看进入速度。</b>把累计派发束数分别除以 XCompute 记录的耗时（291.04 和 147.68 微秒）。平均每微秒派发的束数是原来的 1.97 倍。两版执行相同的机器代码，访存指令都是 468,750 条。</p>
+<p><b>还要看每束待多久。</b>等数据也算活跃。把平均活跃束数除以每个 CU 每微秒接收的束数，估算每束平均停留时间从 0.97 增至 1.17 微秒。1.97 × 1.21 ≈ 2.38，和 19.41 ÷ 8.16 一致。VL1 访问延迟也从 453 增至 554 个周期。单次请求可能等得更久，整体吞吐仍然可以提高。</p>
+<p>这是对平均值的拆解。派发速度接近是重要线索，但还不能证明它是唯一瓶颈。分析器开启时的耗时只用于解释计数器，图中性能采用独立计时。</p></div></details></div>
+ <div class="foot"><a class="next" href="#v2">能不能少发几条指令？ <span>→</span></a></div>
+</div></section>
+
+<section id="v2" class="lab" data-correct="1"><div class="wrap">
+ <div class="lab-head">
+  <div class="tag">12 / 15　 优化二 · V2</div>
+  <h2>数据量没变，少发指令有用吗？</h2><p class="lead">V1 达到 813 GB/s。每个线程读 A、读 B、写 C。既然相邻的数就放在一起，这三条读写指令能不能一次管四项？</p>
+ </div>
+ <div class="lab-grid">
+  <div class="paper bench"><h3>同样计算下标 0 到 3</h3>
+<div class="pack"><span>V1 · 四个线程各取一项</span><div><b>A[0]</b><b>A[1]</b><b>A[2]</b><b>A[3]</b></div></div>
+<div class="pack alt"><span>V2 · 一个线程一次取四项</span><div><b>A[0]</b><b>A[1]</b><b>A[2]</b><b>A[3]</b></div></div>
+<p>B 也这样读，算完再整组写回 C。这样的四个 float 组成一个 <code>float4</code>，占 16 字节。</p>
+   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-2" aria-expanded="false">V2 代码</button></div>
+  </div>
+  <div class="dark outcome">
+   <div class="predict">
+    <p class="lab-kicker">先猜一猜</p><h3 id="question-v2">把 V1 改成 float4，带宽会怎样？</h3>
+    <div class="picks" role="group" aria-labelledby="question-v2"><button type="button" class="pick" aria-pressed="false"><i>A</i><span>数据量没变，仍在 800 GB/s 左右</span></button><button type="button" class="pick" aria-pressed="false"><i>B</i><span>接近两倍，约 1,600 GB/s</span></button><button type="button" class="pick" aria-pressed="false"><i>C</i><span>每次搬四项，达到四倍</span></button></div>
+    <div class="reveal-line"><span class="hint" aria-live="polite">也可以直接看结果</span><button type="button" class="reveal" aria-controls="result-v2">揭晓实测 <span>→</span></button></div>
+   </div>
+   <div class="outcome-content" id="result-v2" hidden tabindex="-1">
+    <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
+    <h3>用时从 147.60 降到 71.42 微秒</h3>
+    <div class="metrics"><div><span>V1 · 813 GB/s</span><b>468,750 条</b></div><div><span>V2 · 1,680 GB/s</span><b>117,189 条</b></div></div>
+    <p>这是按束统计的向量访存指令数。指令约剩四分之一，算地址和发指令的开销也减少了。但四次加法和 120 MB 的数据都还在，整体加速约 2.07 倍。</p>
+   </div>
+  </div>
+ </div>
+ <div class="lab-codes"> <div class="code-panel" hidden id="code-2" role="region" aria-label="V2 向量读写 独立示例">
   <div class="toolrow"><b>V2 向量读写　·　v2.hip</b>
    <button class="copy run" data-copy="shell-2">复制终端命令</button>
    <button class="copy" data-copy="src-2">复制源码</button>
@@ -1554,7 +1834,40 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
   <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
   <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v2.hip -o v2 &amp;&amp; ./v2</pre>
  </div>
- <div class="code-panel" hidden id="code-3" role="region" aria-label="V3 缓存提示 独立示例">
+</div>
+ <div class="after" hidden><details class="lesson-fold"><summary>另外两次尝试 · float2 和网格步进值得保留吗？</summary><div class="fold-body"><p>用另一组 9 轮、每轮 24 次的对照，固定每块 256 个线程。下表只比较同组实验。</p>
+<table class="measure"><thead><tr><th>每线程怎么做</th><th>有效带宽</th></tr></thead><tbody><tr><td>float2 · 两项</td><td>1,570 GB/s</td></tr><tr><td>float4 · 四项</td><td>1,682 GB/s</td></tr><tr><td>float4 加网格步进</td><td>1,666 GB/s</td></tr></tbody></table>
+<p>从两项改成四项，收益已经小了很多。再让线程循环处理相隔整个网格的下一组数据，想复用已启动的线程，但这次没有跑得更快。循环多了下标更新和判断，派发方式也变了，仅凭耗时不能区分各自的影响。这里保留更简单的 float4。</p></div></details><details class="lesson-fold"><summary>从源码查到机器指令</summary><div class="fold-body"><p>V1 的 <code>global_load_dword</code> 每个有效线程读 4 字节。V2 的 <code>global_load_dwordx4</code> 和 <code>global_store_dwordx4</code> 每个有效线程一次读或写 16 字节。读指令从 312,500 降至 78,126，写指令从 156,250 降至 39,063。</p><p>示例用编译器的四分量向量类型 <code>Float4</code>。要连续访问且首地址满足 16 字节对齐，末尾不足四项时逐个处理。</p></div></details></div>
+ <div class="foot"><a class="next" href="#v3">用过一次的数据，值得留在缓存吗？ <span>→</span></a></div>
+</div></section>
+
+<section id="v3" class="lab" data-correct="0"><div class="wrap">
+ <div class="lab-head">
+  <div class="tag">13 / 15　 优化三 · V3</div>
+  <h2>缓存命中率只有 0.14%，还要留吗？</h2><p class="lead">XCompute 显示，V2 很少能直接从 L2 缓存读到数据。这并不奇怪，每个输入只读一次，写完 C 就结束了。</p>
+ </div>
+ <div class="lab-grid">
+  <div class="paper bench"><h3>只改读写时给硬件的提示</h3>
+<p>缓存能让反复使用的数据离计算单元更近。如果数据只用一次，留下它反而可能挤走别的数据。</p>
+<div class="calc"><b>读取</b>　<code>__builtin_nontemporal_load</code><br><b>写回</b>　<code>__builtin_nontemporal_store</code></div>
+<p>这两个内建函数表示“近期不会再用”。每块仍是 256 个线程，每个线程仍处理四项。</p>
+   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-3" aria-expanded="false">V3 代码</button></div>
+  </div>
+  <div class="dark outcome">
+   <div class="predict">
+    <p class="lab-kicker">先猜一猜</p><h3 id="question-v3">V2 用时 71.42 微秒。缓存提示能省多少？</h3>
+    <div class="picks" role="group" aria-labelledby="question-v3"><button type="button" class="pick" aria-pressed="false"><i>A</i><span>省不到 2 微秒</span></button><button type="button" class="pick" aria-pressed="false"><i>B</i><span>省 10 到 20 微秒</span></button><button type="button" class="pick" aria-pressed="false"><i>C</i><span>省一半以上</span></button></div>
+    <div class="reveal-line"><span class="hint" aria-live="polite">也可以直接看结果</span><button type="button" class="reveal" aria-controls="result-v3">揭晓实测 <span>→</span></button></div>
+   </div>
+   <div class="outcome-content" id="result-v3" hidden tabindex="-1">
+    <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
+    <h3>只省了 0.70 微秒，带宽提高约 1%</h3>
+    <div class="metrics"><div><span>V2 · 默认读写</span><b>71.42 µs</b></div><div><span>V3 · 缓存提示</span><b>70.72 µs</b></div></div>
+    <p>这次编译在向量读写指令上加了 glc slc 修饰，硬件可以调整缓存策略。但指令条数没少，仍要读约 80 MB、写约 40 MB。没有消掉主要的数据搬运成本。</p>
+   </div>
+  </div>
+ </div>
+ <div class="lab-codes"> <div class="code-panel" hidden id="code-3" role="region" aria-label="V3 缓存提示 独立示例">
   <div class="toolrow"><b>V3 缓存提示　·　v3.hip</b>
    <button class="copy run" data-copy="shell-3">复制终端命令</button>
    <button class="copy" data-copy="src-3">复制源码</button>
@@ -1756,101 +2069,38 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
   <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
   <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v3.hip -o v3 &amp;&amp; ./v3</pre>
  </div>
- <div class="code-panel" hidden id="code-4" role="region" aria-label="torch.add 独立示例">
-  <div class="toolrow"><b>torch.add　·　pytorch_add.py</b>
-   <button class="copy run" data-copy="shell-4">复制终端命令</button>
-   <button class="copy" data-copy="src-4">复制源码</button>
-   <a class="save-src" download="pytorch_add.py">下载源码</a>
-   <button class="close-src">收起代码 ↑</button>
-  </div>
-  <p class="minor">HIP 版 PyTorch · Python 3 · 约 960 MB 设备内存。复制终端命令到 Bash 即可生成文件并运行。看到 PASS 表示校验通过。单独运行的耗时会随设备和负载变化。</p>
-  <pre class="terminal" hidden id="shell-4">( # 在子终端运行，不影响当前目录
-set -eu # 遇到错误就停止
-work=$(mktemp -d) # 新建一个独立目录
-cd &quot;$work&quot; # 进入示例目录
-echo &quot;$work&quot; # 打印源码和程序所在路径
-cat &gt; pytorch_add.py &lt;&lt;&#x27;SOURCE&#x27; # 写入完整源码
-import statistics  # 计算多轮耗时的中位数
-import torch  # 使用支持 HIP 的 PyTorch
+</div>
+ <div class="after" hidden><details class="lesson-fold"><summary>只快了 1%，怎么判断这次变化有没有价值？</summary><div class="fold-body"><p>V2 和 V3 的 L2 命中率分别为 0.14% 和 0.11%。提示并不保证绕过所有缓存，这组数据也没有直接测量缓存替换次数。</p><p>分析器采到的吞吐范围有重叠。关掉分析器交替计时 25 轮，V3 每一轮都比 V2 快。对这个固定环境，可以保留这一小步。如果准备换设备，或者下一步马上要读 C，应当把后续计算也放进来再测。</p></div></details></div>
+ <div class="foot"><a class="next" href="#compare">还有多少优化空间？ <span>→</span></a></div>
+</div></section>
 
-if not torch.version.hip or not torch.cuda.is_available():  # 检查 HIP 和设备是否可用
-    raise RuntimeError(&quot;需要 HIP 版 PyTorch 和可见的海光设备&quot;)  # 给出环境提示
-n = 10_000_000  # 向量长度
-sets, rounds, reps = 8, 25, 32  # 缓冲组数、测量轮数和每轮调用次数
-i = torch.arange(n, dtype=torch.int32)  # 先在 CPU 生成下标
-a = (i % 997).float() * 0.5  # 创建 FP32 向量 A
-b = (i % 401).float() * 0.25  # 创建 FP32 向量 B
-A = a.repeat(sets, 1).to(&quot;cuda&quot;)  # HIP 版 PyTorch 也使用 cuda 设备名
-B = b.repeat(sets, 1).to(&quot;cuda&quot;)  # 上传八组输入 B
-C = torch.empty_like(A)  # 提前分配输出，计时不含分配
-data = list(zip(A, B, C))  # 每组保存三个一维视图
-def run(k):  # 一次向量相加
-    x, y, z = data[k]  # 取出本组的两个输入和一个输出
-    torch.add(x, y, out=z)  # 直接把和写入预分配的输出
-
-for k in range(sets):  # 预热全部数据
-    run(k)  # 执行一次加法
-torch.cuda.synchronize()  # 等待预热完成
-start = torch.cuda.Event(enable_timing=True)  # 创建设备计时起点
-stop = torch.cuda.Event(enable_timing=True)  # 创建设备计时终点
-times = []  # 保存每轮耗时
-for r in range(rounds):  # 重复 25 轮
-    start.record()  # 在当前流中记录起点
-    for j in range(reps):  # 每轮执行 32 次
-        run((r + j) % sets)  # 轮换八组地址
-    stop.record()  # 在当前流中记录终点
-    stop.synchronize()  # 等待本轮完成
-    times.append(start.elapsed_time(stop) * 1000 / reps)  # 毫秒换成单次微秒数
-us = statistics.median(times)  # 取中位数
-print(f&quot;{us:.2f} us  {12 * n / us / 1000:.2f} GB/s&quot;)  # 有效带宽按每项 12 字节计算
-if not torch.equal(C[0].cpu(), a + b):  # 逐项比较第一组结果和 CPU 计算结果
-    raise RuntimeError(&quot;结果不一致&quot;)  # 有差异就停止
-print(&quot;PASS&quot;)  # 全部校验通过
-SOURCE
-python3 pytorch_add.py # 运行示例并校验
-)
-</pre>
-  <pre class="source-view" tabindex="0" id="src-4" aria-label="torch.add 带注释源码">import statistics  <span class="comment"># 计算多轮耗时的中位数</span>
-import torch  <span class="comment"># 使用支持 HIP 的 PyTorch</span>
-
-if not torch.version.hip or not torch.cuda.is_available():  <span class="comment"># 检查 HIP 和设备是否可用</span>
-    raise RuntimeError(&quot;需要 HIP 版 PyTorch 和可见的海光设备&quot;)  <span class="comment"># 给出环境提示</span>
-n = 10_000_000  <span class="comment"># 向量长度</span>
-sets, rounds, reps = 8, 25, 32  <span class="comment"># 缓冲组数、测量轮数和每轮调用次数</span>
-i = torch.arange(n, dtype=torch.int32)  <span class="comment"># 先在 CPU 生成下标</span>
-a = (i % 997).float() * 0.5  <span class="comment"># 创建 FP32 向量 A</span>
-b = (i % 401).float() * 0.25  <span class="comment"># 创建 FP32 向量 B</span>
-A = a.repeat(sets, 1).to(&quot;cuda&quot;)  <span class="comment"># HIP 版 PyTorch 也使用 cuda 设备名</span>
-B = b.repeat(sets, 1).to(&quot;cuda&quot;)  <span class="comment"># 上传八组输入 B</span>
-C = torch.empty_like(A)  <span class="comment"># 提前分配输出，计时不含分配</span>
-data = list(zip(A, B, C))  <span class="comment"># 每组保存三个一维视图</span>
-def run(k):  <span class="comment"># 一次向量相加</span>
-    x, y, z = data[k]  <span class="comment"># 取出本组的两个输入和一个输出</span>
-<span class="core">    torch.add(x, y, out=z)  </span><span class="comment"># 直接把和写入预分配的输出</span>
-
-for k in range(sets):  <span class="comment"># 预热全部数据</span>
-    run(k)  <span class="comment"># 执行一次加法</span>
-torch.cuda.synchronize()  <span class="comment"># 等待预热完成</span>
-start = torch.cuda.Event(enable_timing=True)  <span class="comment"># 创建设备计时起点</span>
-stop = torch.cuda.Event(enable_timing=True)  <span class="comment"># 创建设备计时终点</span>
-times = []  <span class="comment"># 保存每轮耗时</span>
-for r in range(rounds):  <span class="comment"># 重复 25 轮</span>
-    start.record()  <span class="comment"># 在当前流中记录起点</span>
-    for j in range(reps):  <span class="comment"># 每轮执行 32 次</span>
-        run((r + j) % sets)  <span class="comment"># 轮换八组地址</span>
-    stop.record()  <span class="comment"># 在当前流中记录终点</span>
-    stop.synchronize()  <span class="comment"># 等待本轮完成</span>
-    times.append(start.elapsed_time(stop) * 1000 / reps)  <span class="comment"># 毫秒换成单次微秒数</span>
-us = statistics.median(times)  <span class="comment"># 取中位数</span>
-print(f&quot;{us:.2f} us  {12 * n / us / 1000:.2f} GB/s&quot;)  <span class="comment"># 有效带宽按每项 12 字节计算</span>
-if not torch.equal(C[0].cpu(), a + b):  <span class="comment"># 逐项比较第一组结果和 CPU 计算结果</span>
-    raise RuntimeError(&quot;结果不一致&quot;)  <span class="comment"># 有差异就停止</span>
-print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
-</pre>
-  <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
-  <pre class="terminal" tabindex="0">python3 pytorch_add.py</pre>
+<section id="compare" class="lab" data-correct="0"><div class="wrap">
+ <div class="lab-head">
+  <div class="tag">14 / 15　 对照实验 · 大数组</div>
+  <h2>再多算几倍，带宽还会上升吗？</h2><p class="lead">一千万项时，V3 跑到了 1,697 GB/s。保持代码不变，只把向量换成 6,400 万项，看看同一设备连续搬更多数据的表现。</p>
  </div>
- <div class="code-panel" hidden id="code-5" role="region" aria-label="大数组相加 独立示例">
+ <div class="lab-grid">
+  <div class="paper bench"><h3>同一段 V3 代码，两种长度</h3>
+<div class="lengths"><span>1,000 万项</span><i></i><b>120 MB</b><span>6,400 万项</span><i></i><b>768 MB</b></div>
+<p>数据量放大 6.4 倍。如果每秒搬的数据一样多，用时也应该变成 6.4 倍。</p>
+<div class="calc">70.72 µs × 6.4 ≈ <b>452.61 µs</b></div>
+   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-5" aria-expanded="false">大数组相加 代码</button></div>
+  </div>
+  <div class="dark outcome">
+   <div class="predict">
+    <p class="lab-kicker">先猜一猜</p><h3 id="question-compare">你预计大数组的实测时间会落在哪一段？</h3>
+    <div class="picks" role="group" aria-labelledby="question-compare"><button type="button" class="pick" aria-pressed="false"><i>A</i><span>低于 440 微秒，带宽更高</span></button><button type="button" class="pick" aria-pressed="false"><i>B</i><span>440 到 465 微秒，带宽相近</span></button><button type="button" class="pick" aria-pressed="false"><i>C</i><span>超过 465 微秒，带宽更低</span></button></div>
+    <div class="reveal-line"><span class="hint" aria-live="polite">也可以直接看结果</span><button type="button" class="reveal" aria-controls="result-compare">揭晓实测 <span>→</span></button></div>
+   </div>
+   <div class="outcome-content" id="result-compare" hidden tabindex="-1">
+    <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
+    <h3>实测 424.31 微秒，带宽高了 6.7%</h3>
+    <div class="metrics"><div><span>1,000 万项</span><b>1,697 GB/s</b></div><div><span>6,400 万项</span><b>1,810 GB/s</b></div></div>
+    <p>大数组总用时更长，但每百万项只用 6.63 微秒，原来是 7.07 微秒。更多工作可能让设备更久地保持忙碌，启动和收尾的成本也能分摊到更多项。实验没有单独测量这些开销。</p>
+   </div>
+  </div>
+ </div>
+ <div class="lab-codes"> <div class="code-panel" hidden id="code-5" role="region" aria-label="大数组相加 独立示例">
   <div class="toolrow"><b>大数组相加　·　large.hip</b>
    <button class="copy run" data-copy="shell-5">复制终端命令</button>
    <button class="copy" data-copy="src-5">复制源码</button>
@@ -2052,6 +2302,49 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
   <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
   <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 large.hip -o large &amp;&amp; ./large</pre>
  </div>
+</div>
+ <div class="after" hidden><details class="lesson-fold"><summary>现在该继续优化吗？</summary><div class="fold-body"><p>V3 在一千万项时已达到大数组实测带宽的约 94%。这个数字是同设备上的参照，不能当作显存物理峰值。相同规模下，V3 比 torch.add 只少用约 0.95 微秒。下一步可以先量它占整个程序耗时的比例，再决定是否值得维护专门的核函数。</p></div></details><details id="overview" class="lesson-fold"><summary>回看六个版本 · 切换条形图、打开代码和实测记录</summary><div class="fold-body"> <div class="opt-compare">
+  <figure class="opt-chart" style="--reference:93.64%">
+   <figcaption class="caption">有效带宽 · GB/s<small>点选版本看原理，点“代码”看示例</small></figcaption>
+   <div class="opt-steps" role="group" aria-label="选择版本或展开代码">
+    <div class="opt-choice">
+     <button class="opt-row " type="button" aria-controls="opt-detail" aria-pressed="false"><b>V0 基线</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:21.26%"></i></span><span>411</span></button>
+     <button class="chart-code" type="button" aria-label="V0 基线 代码" aria-controls="code-0">代码</button>
+    </div>
+    <div class="opt-choice">
+     <button class="opt-row " type="button" aria-controls="opt-detail" aria-pressed="false"><b>V1 增大块</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:42.06%"></i></span><span>813</span></button>
+     <button class="chart-code" type="button" aria-label="V1 增大块 代码" aria-controls="code-1">代码</button>
+    </div>
+    <div class="opt-choice">
+     <button class="opt-row " type="button" aria-controls="opt-detail" aria-pressed="false"><b>V2 向量读写</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:86.91%"></i></span><span>1,680</span></button>
+     <button class="chart-code" type="button" aria-label="V2 向量读写 代码" aria-controls="code-2">代码</button>
+    </div>
+    <div class="opt-choice">
+     <button class="opt-row best" type="button" aria-controls="opt-detail" aria-pressed="false"><b>V3 缓存提示</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:87.79%"></i></span><span>1,697</span></button>
+     <button class="chart-code" type="button" aria-label="V3 缓存提示 代码" aria-controls="code-3">代码</button>
+    </div>
+    <div class="opt-choice">
+     <button class="opt-row torch" type="button" aria-controls="opt-detail" aria-pressed="false"><b>torch.add</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:86.60%"></i></span><span>1,674</span></button>
+     <button class="chart-code" type="button" aria-label="torch.add 代码" aria-controls="code-4">代码</button>
+    </div>
+    <div class="opt-choice">
+     <button class="opt-row reference" type="button" aria-controls="opt-detail" aria-pressed="false"><b>大数组相加</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:93.64%"></i></span><span>1,810</span></button>
+     <button class="chart-code" type="button" aria-label="大数组相加 代码" aria-controls="code-5">代码</button>
+    </div>
+   </div>
+   <p class="minor">前五项都算 1,000 万项。虚线标出相同设备上 6,400 万项相加的带宽，供对照。</p>
+  </figure>
+  <div class="opt-story" id="opt-detail" aria-live="polite" aria-atomic="true">
+   <h3 id="opt-name"></h3>
+   <div id="opt-explanation">
+    <p><strong>动机</strong><span id="opt-motive"></span></p>
+    <p><strong id="opt-action">原理</strong><span id="opt-change"></span></p>
+   </div>
+   <div class="opt-map" id="opt-map"></div>
+   <code class="opt-snippet" id="opt-snippet"></code>
+   <p id="opt-result"></p>
+  </div>
+ </div>
  <div class="opt-context">
   <p class="insight"><span>同样一千万项，V0 用了 291.87 微秒，V3 只用 <strong>70.72 微秒</strong>。加速比为 <strong>4.13×</strong>，带宽达到大数组实测值的 <strong>94%</strong>。</span></p>
   <details>
@@ -2077,38 +2370,49 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
    <p><strong>其他尝试</strong>　每块 256 线程时，另测 9 轮、每轮 24 次，float2 为 1,570 GB/s，float4 加网格步进为 1,666 GB/s。独立示例沿用对应的计算方法，方便单独运行和校验。图中数值来自原始对照实验，复现时请保证输入规模、设备和测量条件一致。</p>
   </details>
  </div>
- <div class="foot">
-  <a class="next" href="#summary">本节总结 <span>→</span></a>
- </div>
+</div></details></div>
+ <div class="foot"><a class="next" href="#summary">总结与自测 <span>→</span></a></div>
 </div></section>
 <section id="summary"><div class="wrap">
  <div>
-  <div class="tag">10 / 10　 课程总结</div>
-  <h2>从一项加法，看懂 GPU 怎么分工</h2>
-  <p class="lead">先看谁来算，再看有多少工作能一起推进，最后看每条指令能搬多少数据。</p>
+  <div class="tag">15 / 15　 总结与自测</div>
+  <h2>换一组数据，你会从哪里查起？</h2>
+  <p class="lead">一个 CPU 线程依次处理各项。GPU 把独立的项分给很多线程。知道每个线程做什么之后，还要看它把时间花在了哪里。</p>
  </div>
- <div class="recap">
-  <article>
-   <h3><span>01</span> 同一个下标，两种分工</h3>
-   <p>一个 CPU 线程在循环中依次取下标。GPU 把下标分给许多线程，每个线程负责自己的位置。各项互不依赖，所以可以并行计算。</p>
-   <p>这台设备有 <strong>64 个 CU</strong>。每 64 个线程组成一束（warp，也叫 wavefront）。一束等待读取结果时，调度器可以选择另一束先执行。</p>
-  </article>
-  <article>
-   <h3><span>02</span> 一个 CU 能容纳多少工作？</h3>
-   <p>对本例每块含多束的配置，XCompute 给出两道上限，<strong>每 CU 最多 16 个块、40 束</strong>。块要整块放入，还要有足够的寄存器和共享内存。</p>
-   <p>V0 每块 2 束，先满 16 个块，共 32 束。V1 每块 4 束，放入 10 个块就满 40 束。实测平均活跃的是 <strong>8.16 束和 19.41 束</strong>。</p>
-  </article>
-  <article>
-   <h3><span>03</span> 让每次读写搬得更多</h3>
-   <p>V2 把四个连续的 float 打包。<code>global_load_dwordx4</code> 和 <code>global_store_dwordx4</code> 让每个有效线程一次读或写 <strong>16 字节</strong>。</p>
-   <p>相同的 120 MB，用约四分之一的访存指令就能搬完。地址计算和指令开销减少，更多时间可以用来传数据。四个结果仍要分别相加。</p>
-  </article>
-  <article>
-   <h3><span>04</span> 一次性数据，少占缓存</h3>
-   <p>V3 用 <code>__builtin_nontemporal_load</code> 和 <code>__builtin_nontemporal_store</code> 提示近期不会重用数据。本次编译在向量读写指令上加了 <strong><code>glc slc</code></strong> 修饰。</p>
-   <p>硬件可调整缓存策略，减少一次性数据挤走有用数据的机会。提示不保证绕过所有缓存。本例只省了 <strong>0.70 微秒</strong>，其他场景要重新测量。</p>
-  </article>
+ <div class="test-grid">
+  <div class="paper tasks">
+   <h3>不看前面的代码，试着答两题</h3>
+   <details><summary>01　有 1,025 项，每块 256 个线程。怎么写核函数？</summary>
+    <p>启动 5 个块。最后一块只有线程 0 对应有效下标 1,024，其他线程跳过。</p>
+    <pre class="terminal">__global__ void add(const float* A,
+    const float* B, float* C, int n) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i &lt; n) C[i] = A[i] + B[i];
+}</pre>
+   </details>
+   <details><summary>02　每块 256 个线程时，一个 CU 最多放几个块？</summary>
+    <p>本例一束 64 个线程，每块 4 束。一个 CU 最多容纳 40 束，能放 10 个这样的块。它也符合多束块最多 16 个的限制。其他核函数还要检查寄存器和共享内存是否足够。</p>
+    <p>调度器会选就绪的束发指令，等数据的束仍占位置。实际活跃束数可以远低于理论上限。</p>
+   </details>
+   <p class="minor">点题目核对答案。卡住时回看<a href="#idx">下标实验</a>或<a href="#block-residency">多块驻留</a>。</p>
+  </div>
+  <div class="dark tasks">
+   <h3>03　读一段没见过的报告</h3>
+   <p>练习数据 · 另一个向量相加也要读写 120 MB，耗时 300 微秒。</p>
+   <div class="metrics"><div><span>理论上限 / CU</span><b>40 束</b></div><div><span>平均活跃 / CU</span><b>9 束</b></div></div>
+   <details><summary>你会先试缓存提示吗？点开看分析</summary>
+    <p>先算出 400 GB/s，再和同设备、同长度的基准比。只有 9 束活跃值得追查，但还不能据此认定瓶颈。</p>
+    <p>先查寄存器、共享内存和块数限制，再比较派发速率。每次只改一个变量，核对结果后关掉分析器重新计时。若要改缓存策略，还要看数据是否复用。</p>
+   </details>
+  </div>
  </div>
+ <details class="lesson-fold"><summary>复习优化路径 · 每一步解决了什么问题？</summary>
+ <div class="fold-body">
+  <p><b>V1 增大线程块。</b>每次派发送入更多束。只要还有别的束就绪，一束等待数据时，调度器就能让它们先做。</p>
+  <p><b>V2 改用向量读写。</b>每个有效线程通过 <code>global_load_dwordx4</code> 和 <code>global_store_dwordx4</code> 每次读或写 16 字节。字节总数相同，需要发出的访存指令更少。</p>
+  <p><b>V3 给一次性数据加提示。</b><code>__builtin_nontemporal_load</code> 和 <code>__builtin_nontemporal_store</code> 在这次编译中生成带 <code>glc slc</code> 修饰的读写指令。硬件可以调整缓存策略，减少一次性数据挤走有用数据的机会。</p>
+  <p><a href="#compare">回到对照实验</a>，揭晓后可查看六个版本的完整数据。</p>
+ </div></details>
  <details class="lesson-fold">
   <summary>实际驻留数为什么会变？</summary>
   <div class="fold-body">
@@ -2120,7 +2424,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
  <details class="lesson-fold" id="xcu-guide">
   <summary>用 XCompute 复查驻留上限、活跃束数和机器指令</summary>
   <div class="fold-body">
-   <p><b>第一步　准备程序。</b>在上一节复制 V1 的终端命令，运行后进入它打印的目录。以下采用 XCompute 4.9.1，设备 0 需空闲。可换成其他 HIP 示例的程序名。加上 <code>profile</code> 参数时，示例只启动一次向量相加。</p>
+   <p><b>第一步　准备程序。</b>在<a href="#v1">第 11 节</a>复制 V1 的终端命令，运行后进入它打印的目录。以下采用 XCompute 4.9.1，设备 0 需空闲。可换成其他 HIP 示例的程序名。加上 <code>profile</code> 参数时，示例只启动一次向量相加。</p>
    <div class="toolrow"><b>Bash · 采集 V1</b><button class="copy" data-copy="xcu-cmd">复制命令</button></div>
    <pre class="terminal" tabindex="0" id="xcu-cmd">xcu=/opt/dtk/XCompute-Light-4.9.1/bin/xcu  # 指向本机分析器
 out=$(mktemp -d)  # 新建一个报告目录
@@ -2190,6 +2494,7 @@ showExample(0);
 // 块内和块间使用同一套选择逻辑，方向键可在编号表中移动。
 const pickers = [$('#block'),$('#thread')];
 const shortcuts=all('#idx .steps button');
+const shrink=$('#shrink');
 const threadsPerBlock=Number(pickers[1].max)+1;
 const wavefrontSize=64;
 function render() {
@@ -2198,7 +2503,10 @@ function render() {
   $('#b').textContent=block;
   $('#t').textContent=thread;
   $('#i').textContent=index;
-  $('#assignment').textContent='C['+index+'] = A['+index+'] + B['+index+'];';
+  const n=shrink.getAttribute('aria-pressed')==='true'?16383:16384;
+  $('#assignment').textContent=index<n?'C['+index+'] = A['+index+'] + B['+index+'];':'16383 < 16383 不成立，跳过读写';
+  $('#assignment').classList.toggle('lit',index>=n);
+  $('#bound-state').textContent='n = '+n+'　·　合法下标 0 到 '+(n-1);
   choose(shortcuts,shortcuts.findIndex(btn=>Number(btn.textContent)===index));
   pickers.forEach(field=>{
     const n=Number(field.value);
@@ -2239,7 +2547,7 @@ pickers.forEach(field=>{
     cell.onkeydown=e=>{
       if (pages[currentPage()] !== grid.closest("section") || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
       const width=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-      if(e.target.closest('.source-view,.terminal'))return;
+      if(e.target.closest('.source-view,.terminal,select,textarea'))return;
   const d=({ArrowLeft:-1,ArrowRight:1,ArrowUp:-width,ArrowDown:width})[e.key];
       if(!d)return;
       e.preventDefault();
@@ -2250,6 +2558,12 @@ pickers.forEach(field=>{
     grid.append(cell);
   }
 });
+shrink.onclick=()=>{
+  const on=shrink.getAttribute('aria-pressed')!=='true';
+  shrink.setAttribute('aria-pressed',String(on));
+  shrink.textContent=on?'恢复 16,384 项':'少一项 · 试试 16,383';
+  shortcuts[3].click();
+};
 shortcuts.forEach(btn=>btn.onclick=()=>{
   const index=Number(btn.textContent);
   pickers[0].value=Math.floor(index/threadsPerBlock);
@@ -2618,39 +2932,94 @@ function showVersion(index){
   });
   $('#opt-map').replaceChildren(...rows);
 }
-const codeButtons=all('.code-open');
-const panels=all('.code-panel');
-function codePanel(index){
-  codeButtons.forEach((b,i)=>{
-    b.setAttribute('aria-expanded',String(i===index));
-    panels[i].hidden=i!==index;
-  });
+// 同一个全局下标可用不同的块大小表示。
+const groupControls=all('#group-width button');
+function groupDemo(k){
+  choose(groupControls,k);
+  const size=k?128:256, block=256/size;
+  $('#group-size').textContent=size;
+  $('#group-id').textContent=block;
+  $('#groups-eqn').textContent=(16384/size)+' 个块 × '+size+' 个线程 = 16,384 个线程';
+  $('#group-formula').textContent=block+' × '+size+' + 0 = 256';
+  $('.segments').replaceChildren();
+  for(let j=0;j<4;j++){
+    const el=document.createElement('div');
+    el.className=j===block?'target':'';
+    el.innerHTML='<b>'+j+' 号块</b><span>'+j*size+' – '+((j+1)*size-1)+'</span>';
+    $('.segments').append(el);
+  }
 }
-optimizationButtons.forEach((button,index)=>{
-  button.onclick=()=>{
-    showVersion(index);
-    if(panels[index].hidden)codePanel(-1);
-    if(matchMedia('(max-width:960px)').matches && $('#opt-detail').getBoundingClientRect().top>innerHeight-110){
-      $('#opt-detail').scrollIntoView({block:'start'});
+groupControls.forEach((b,i)=>b.onclick=()=>groupDemo(i));
+groupDemo(0);
+
+// 每个实验独立保存当次预测。选择不显示正误，揭晓后才能看实测。
+const feedback={
+  optimize:['同样的加法也有不同的吞吐','这次差距比两倍更大','找对了比较尺度'],
+  v1:['总束数相同，派发速率却变了','每次派发能多送进两束','变大的是块，读写量没变'],
+  v2:['数据量相同，指令数却变了','访存指令的开销也要算','指令少到四分之一，时间未必如此'],
+  v3:['提示能改变策略，不能省掉读写','命中率低，不代表浪费一定大','输入仍需读取，输出仍需写回'],
+  compare:['平均每项花的时间更少了','总时间没有按数据量等比例增加','总时间变长，带宽也能提高']
+};
+all('.lab').forEach(lab=>{
+  const get=s=>lab.querySelector(s);
+  const picks=[...lab.querySelectorAll('.pick')];
+  const reveal=get('.reveal'),result=get('.outcome-content'),predict=get('.predict');
+  let selected=-1;
+  picks.forEach((b,i)=>b.onclick=()=>{
+    selected=i;choose(picks,i);
+    get('.hint').textContent='已选 '+String.fromCharCode(65+i)+'，可修改';
+  });
+  reveal.onclick=()=>{
+    const correct=Number(lab.dataset.correct);
+    get('.guess-line').textContent=selected<0?'实测结果':'你选了 '+String.fromCharCode(65+selected)+' · '+picks[selected].querySelector('span').textContent;
+    get('.reset').textContent=selected<0?'回去猜一猜':'重新猜';
+    get('.answer-id').textContent=selected<0?'实测符合 '+String.fromCharCode(65+correct)+' · '+picks[correct].querySelector('span').textContent:'实测符合 '+String.fromCharCode(65+correct)+' · '+feedback[lab.id][selected];
+    predict.hidden=true;result.hidden=false;get('.after').hidden=false;
+    result.focus({preventScroll:true});
+    if(result.getBoundingClientRect().bottom>innerHeight||result.getBoundingClientRect().top<$('header').offsetHeight) get('.outcome').scrollIntoView({block:'start'});
+  };
+  get('.reset').onclick=()=>{
+    selected=-1;choose(picks,-1);
+    get('.hint').textContent='也可以直接看结果';
+    get('.after').querySelectorAll('details').forEach(item=>item.open=false);
+    get('.after').hidden=true;result.hidden=true;predict.hidden=false;
+    picks[0].focus({preventScroll:true});
+    if(get('.outcome').getBoundingClientRect().top<$('header').offsetHeight)get('.outcome').scrollIntoView({block:'start'});
+  };
+});
+const codeButtons=all('.code-open,.chart-code');
+const panels=all('.code-panel');
+function toggleCode(b,opening){
+  const p=document.getElementById(b.getAttribute('aria-controls'));
+  b.setAttribute('aria-expanded',String(opening));p.hidden=!opening;
+}
+optimizationButtons.forEach((b,i)=>b.onclick=()=>showVersion(i));
+codeButtons.forEach(b=>{
+  const p=document.getElementById(b.getAttribute('aria-controls'));
+  const local=p.closest('.lab').querySelector('.code-open[aria-controls="'+p.id+'"]');
+  b.onclick=()=>{
+    if(b.classList.contains('chart-code')){
+      local.closest('.lab').querySelectorAll('.code-buttons .code-open').forEach(x=>toggleCode(x,false));
+      showVersion(Number(p.id.split('-')[1]));
+      toggleCode(local,true);
+    }else{
+      const willOpen=p.hidden;
+      b.closest('.lab').querySelectorAll('.code-buttons .code-open').forEach(x=>toggleCode(x,false));
+      toggleCode(b,willOpen);
+      if(!willOpen)return;
     }
+    p.scrollIntoView({block:'start'});
+    p.querySelector('.copy').focus({preventScroll:true});
+    p.querySelector('.close-src').onclick=()=>{
+      toggleCode(local,false);
+      (b.closest('#overview')||b.closest('section')).scrollIntoView({block:'start'});
+      b.focus({preventScroll:true});
+    };
   };
-  codeButtons[index].onclick=()=>{
-    const opening=panels[index].hidden;
-    showVersion(index);
-    codePanel(opening?index:-1);
-    if(opening){
-      panels[index].scrollIntoView({block:'start'});
-      panels[index].querySelector('.copy').focus({preventScroll:true});
-    }
-  };
-  panels[index].querySelector('.close-src').onclick=()=>{
-    codePanel(-1);
-    $('#optimize').scrollIntoView({block:'start'});
-    codeButtons[index].focus({preventScroll:true});
-  };
-  const src=panels[index].querySelector('.source-view');
-  const save=panels[index].querySelector('.save-src');
-  save.href=URL.createObjectURL(new Blob([src.textContent],{type:'text/plain;charset=utf-8'}));
+});
+panels.forEach(p=>{
+  const src=p.querySelector('.source-view');
+  p.querySelector('.save-src').href=URL.createObjectURL(new Blob([src.textContent],{type:'text/plain;charset=utf-8'}));
 });
 function selectAndCopy(text){
   const box=document.createElement('textarea');
@@ -2710,7 +3079,7 @@ addEventListener('pageshow',markPage);
 addEventListener('hashchange',markPage);
 addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
-  if(e.target.closest('.source-view,.terminal'))return;
+  if(e.target.closest('.source-view,.terminal,select,textarea'))return;
   const d=({ArrowLeft:-1,ArrowRight:1,PageUp:-1,PageDown:1})[e.key];
   if(!d)return;
   const activePage=currentPage();
