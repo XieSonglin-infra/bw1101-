@@ -507,11 +507,96 @@ nav{gap:clamp(12px,1.9vw,30px)}
 @media(max-width:680px){
  header nav{gap:0}
 }
-#qa .wrap{max-width:1120px}
-#qa h2{font-size:clamp(25px,3.15vw,48px);text-wrap:balance}
-#qa .answer{display:grid;gap:.85em;line-height:1.75}
-#qa .answer strong{color:var(--blue)}
-#qa .minor{border-top:1px solid var(--line);padding-top:.8em}
+/* 版本选择与独立代码。 */
+.opt-choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:stretch}
+.opt-row{width:100%;grid-template-columns:6.1em minmax(0,1fr) 3.2em;gap:8px}
+.opt-row.reference{border:1px solid transparent;border-radius:7px;padding:.38em .55em}
+.opt-row.reference[aria-pressed=true],.opt-row.reference:hover{border-color:#9ab9f9}
+.opt-choice:last-child{border-top:1px solid var(--line);padding-top:6px}
+.code-open,.copy,.save-src,.close-src{font-size:.86em;line-height:1.45;font-weight:600;border-radius:7px;padding:.42em .68em;color:var(--blue);background:var(--sky);white-space:nowrap}
+.code-open::after{display:inline-block;content:"";margin:0 2px 3px .55em;width:.36em;height:.36em;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.code-open[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:0}
+.code-open:hover,.code-open[aria-expanded=true],.copy:hover,.save-src:hover,.close-src:hover,.copy.run{background:var(--blue);color:white}
+.code-panel,.lesson-fold{background:white;border:1px solid var(--line);border-radius:14px;min-width:0;scroll-margin-top:calc(var(--bar) + 10px)}
+.code-panel{padding:clamp(12px,1.4vw,22px)}
+.code-panel[hidden]{display:none}
+.toolrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toolrow b{margin-right:auto}
+.code-panel .minor{margin:.65em 0}
+.terminal,.source-view{font:clamp(14px,1.1vw,18px)/1.65 var(--mono);padding:14px 18px;color:#f2f7ff;background:#10233d;border-radius:10px;tab-size:4;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.source-view{white-space:pre;max-height:60vh;margin:10px 0;overscroll-behavior:contain}
+.source-view .comment{color:#90c5b9}
+.source-view .core{color:#ffda98}
+.terminal{margin-top:8px}
+.code-panel .terminal{font-size:.84em;background:#edf3fc;color:#15396e;padding:8px 12px}
+.opt-story,.opt-map,.opt-steps,.opt-choice,.recap article,.fold-body{min-width:0}
+#optimize .insight{font-size:1em}
+#optimize .lead,#summary .lead{font-size:1.03em;margin-top:6px}
+#summary .wrap{gap:12px}
+.recap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.recap article{padding:clamp(15px,1.36vw,24px);border-radius:15px;background:white;border:1px solid var(--line)}
+.recap h3{display:flex;gap:.72em;font-size:1.09em;align-items:baseline}
+.recap h3 span{font:600 .88em var(--mono);color:var(--blue)}
+.recap article:nth-child(n+3) h3 span,.recap strong{color:var(--teal)}
+.recap p{margin-top:.42em;font-size:.94em;line-height:1.58}
+.recap code,.fold-body code{font-size:.92em;overflow-wrap:anywhere}
+.lesson-fold summary,.opt-context summary{font-weight:650;cursor:pointer;color:#15385f}
+.lesson-fold summary{padding:.63em 1em}
+.lesson-fold[open] summary{color:var(--blue)}
+.fold-body{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:4px 1em 1em;font-size:.94em}
+.measure{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:.94em}
+.measure th,.measure td{padding:8px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.measure thead{background:var(--sky)}
+.measure td:first-child{font-family:var(--mono);font-size:.91em;color:#214d96}
+#optimize h2,#summary h2{font-size:clamp(30px,3.0vw,48px)}
+#optimize .tag,#summary .tag{margin-bottom:5px}
+#optimize .opt-context{gap:10px}
+#optimize .opt-chart figcaption{gap:5px;flex-wrap:wrap}
+#optimize .opt-chart figcaption small{font-size:.82em}
+#optimize .opt-story{grid-template-rows:auto 1fr auto auto auto}
+#optimize .opt-map .mapping-row{grid-template-columns:4em minmax(0,1fr) minmax(0,1fr)}
+.opt-story #opt-result{font-size:.94em}
+@media(min-width:961px) and (max-height:810px){
+ #optimize .wrap,#summary .wrap{gap:9px}
+ #optimize .opt-compare{min-height:0}
+ #optimize .opt-chart,#optimize .opt-story{gap:6px;padding:13px 16px}
+ #optimize .opt-story,#optimize .opt-chart{font-size:clamp(16px,1.25vw,18px)}
+ #optimize .opt-steps{gap:3px}
+ #optimize .opt-map span{padding-block:3px}
+ #optimize .opt-context{gap:6px}
+ #summary .recap{gap:10px}
+ #summary .recap article{padding:12px 16px}
+ #summary .recap p{line-height:1.46}
+ #summary .lesson-fold summary{padding:.45em 1em}
+}
+@media(max-width:960px){
+ .recap{grid-template-columns:1fr}
+ .opt-chart,.opt-story{gap:10px}
+ #opt-detail{scroll-margin-top:calc(var(--bar) + 10px)}
+}
+@media(max-width:600px){
+ .opt-chart,.opt-story{padding:13px}
+ .opt-row{grid-template-columns:5.9em minmax(0,1fr) 3em;gap:5px;padding:7px 2px;font-size:14px}
+ .opt-track{height:12px}
+ .code-open{padding:6px;font-size:13px}
+ .toolrow b{width:100%}
+ .toolrow{gap:6px}
+ .toolrow button,.toolrow a{font-size:13px;padding:7px 8px}
+ .measure td,.measure th{padding:7px 5px}
+ #optimize h2,#summary h2{font-size:clamp(25px,6.3vw,32px)}
+ #optimize .opt-map .mapping-row{grid-template-columns:3.5em repeat(2,minmax(0,1fr));font-size:.95em}
+ .source-view,.terminal{padding:12px}
+}
+@media(max-width:960px){
+ .source-view{white-space:pre-wrap;overflow-wrap:anywhere}
+ .source-view .comment::before{content:"\A"}
+ .source-view .comment{font-size:.92em}
+}
+@media(min-width:961px) and (max-width:1100px) and (max-height:790px){
+ #summary .recap article{padding:10px 13px}
+ #summary .wrap{gap:7px}
+ #summary .recap p{line-height:1.4}
+}
 </style>
 </head>
 <body>
@@ -519,7 +604,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
  <div class="wrap">
   <a href="#intro" class="logo"><svg aria-hidden="true" viewBox="0 0 32 30" width="31" height="30" fill="none" stroke-width="6" stroke-linecap="round"><path d="M4 5H27M4 15H17" stroke="#2155d9"/><path d="M4 25H27" stroke="#007661"/><circle cx="27" cy="15" r="3" fill="#2155d9"/></svg>BW1101 · HIP 入门</a>
   <nav aria-label="章节导航">
-   <a href="#intro" aria-current="step">开场</a><a href="#cpu">向量相加</a><a href="#gpu">核函数</a><a href="#idx">计算下标</a><a href="#warp">线程束</a><a href="#hardware">硬件执行</a><a href="#dispatch">块内并发</a><a href="#block-residency">多块驻留</a><a href="#optimize">优化实测</a><a href="#qa">Q&amp;A</a>
+   <a href="#intro" aria-current="step">开场</a><a href="#cpu">向量相加</a><a href="#gpu">核函数</a><a href="#idx">计算下标</a><a href="#warp">线程束</a><a href="#hardware">硬件执行</a><a href="#dispatch">块内并发</a><a href="#block-residency">多块驻留</a><a href="#optimize">优化实测</a><a href="#summary">总结</a>
   </nav>
   <button class="screen" title="切换全屏" aria-label="切换全屏"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>全屏</span></button>
  </div>
@@ -867,34 +952,1108 @@ nav{gap:clamp(12px,1.9vw,30px)}
  <div>
   <div class="tag">09 / 10　 海光实机 · 向量相加优化</div>
   <h2>一千万项，怎样提高有效带宽？</h2>
-  <p class="lead">每项只做一次单精度（FP32）加法，却要读 A、读 B、写 C，共 <strong>12 字节</strong>。一千万项合计 <strong>120 MB</strong>，先看访存效率。</p>
+  <p class="lead">读 A、读 B、写 C，每项共 <strong>12 字节</strong>。一千万项要搬 <strong>120 MB</strong>。用读写总量除以耗时，得到有效带宽。</p>
  </div>
  <div class="opt-compare">
   <figure class="opt-chart" style="--reference:93.64%">
-   <figcaption class="caption">有效带宽 · GB/s<small>点选一行，查看优化动机与实测结果</small></figcaption>
-   <div class="opt-steps" role="group" aria-label="选择向量加法版本">
-    <button class="opt-row" type="button" aria-controls="opt-detail" aria-pressed="true"><b>V0 基线</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:21.27%"></i></span><span>411</span></button>
-    <button class="opt-row" type="button" aria-controls="opt-detail" aria-pressed="false"><b>V1 块大小</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:42.06%"></i></span><span>813</span></button>
-    <button class="opt-row" type="button" aria-controls="opt-detail" aria-pressed="false"><b>V2 向量读写</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:86.92%"></i></span><span>1,680</span></button>
-    <button class="opt-row best" type="button" aria-controls="opt-detail" aria-pressed="false"><b>V3 缓存提示</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:87.78%"></i></span><span>1,697</span></button>
-    <button class="opt-row torch" type="button" aria-controls="opt-detail" aria-pressed="false"><b>torch.add</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:86.62%"></i></span><span>1,674</span></button>
+   <figcaption class="caption">有效带宽 · GB/s<small>点选版本看原理，点“代码”看示例</small></figcaption>
+   <div class="opt-steps" role="group" aria-label="选择版本或展开代码">
+    <div class="opt-choice">
+     <button class="opt-row " type="button" aria-controls="opt-detail" aria-pressed="false"><b>V0 基线</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:21.26%"></i></span><span>411</span></button>
+     <button class="code-open" type="button" aria-label="V0 基线 代码" aria-expanded="false" aria-controls="code-0">代码</button>
+    </div>
+    <div class="opt-choice">
+     <button class="opt-row " type="button" aria-controls="opt-detail" aria-pressed="false"><b>V1 增大块</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:42.06%"></i></span><span>813</span></button>
+     <button class="code-open" type="button" aria-label="V1 增大块 代码" aria-expanded="false" aria-controls="code-1">代码</button>
+    </div>
+    <div class="opt-choice">
+     <button class="opt-row " type="button" aria-controls="opt-detail" aria-pressed="false"><b>V2 向量读写</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:86.91%"></i></span><span>1,680</span></button>
+     <button class="code-open" type="button" aria-label="V2 向量读写 代码" aria-expanded="false" aria-controls="code-2">代码</button>
+    </div>
+    <div class="opt-choice">
+     <button class="opt-row best" type="button" aria-controls="opt-detail" aria-pressed="false"><b>V3 缓存提示</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:87.79%"></i></span><span>1,697</span></button>
+     <button class="code-open" type="button" aria-label="V3 缓存提示 代码" aria-expanded="false" aria-controls="code-3">代码</button>
+    </div>
+    <div class="opt-choice">
+     <button class="opt-row torch" type="button" aria-controls="opt-detail" aria-pressed="false"><b>torch.add</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:86.60%"></i></span><span>1,674</span></button>
+     <button class="code-open" type="button" aria-label="torch.add 代码" aria-expanded="false" aria-controls="code-4">代码</button>
+    </div>
+    <div class="opt-choice">
+     <button class="opt-row reference" type="button" aria-controls="opt-detail" aria-pressed="false"><b>大数组相加</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:93.64%"></i></span><span>1,810</span></button>
+     <button class="code-open" type="button" aria-label="大数组相加 代码" aria-expanded="false" aria-controls="code-5">代码</button>
+    </div>
    </div>
-   <div class="opt-row reference"><b>大数组相加</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:var(--reference)"></i></span><span>1,810</span></div>
-   <p class="minor">关闭分析器计时，120 MB ÷ 耗时即有效带宽。虚线标出同设备上 6,400 万项相加的实测值。</p>
+   <p class="minor">前五项都算 1,000 万项。虚线标出相同设备上 6,400 万项相加的带宽，供对照。</p>
   </figure>
   <div class="opt-story" id="opt-detail" aria-live="polite" aria-atomic="true">
    <h3 id="opt-name"></h3>
    <div id="opt-explanation">
     <p><strong>动机</strong><span id="opt-motive"></span></p>
-    <p><strong id="opt-action">做法</strong><span id="opt-change"></span></p>
+    <p><strong id="opt-action">原理</strong><span id="opt-change"></span></p>
    </div>
    <div class="opt-map" id="opt-map"></div>
    <code class="opt-snippet" id="opt-snippet"></code>
    <p id="opt-result"></p>
   </div>
  </div>
+ <div class="code-panel" hidden id="code-0" role="region" aria-label="V0 基线 独立示例">
+  <div class="toolrow"><b>V0 基线　·　v0.hip</b>
+   <button class="copy run" data-copy="shell-0">复制终端命令</button>
+   <button class="copy" data-copy="src-0">复制源码</button>
+   <a class="save-src" download="v0.hip">下载源码</a>
+   <button class="close-src">收起代码 ↑</button>
+  </div>
+  <p class="minor">DTK · hipcc · gfx938 · 约 960 MB 设备内存。复制终端命令到 Bash 即可生成文件并运行。看到 PASS 表示校验通过。单独运行的耗时会随设备和负载变化。</p>
+  <pre class="terminal" hidden id="shell-0">( # 在子终端运行，不影响当前目录
+set -eu # 遇到错误就停止
+work=$(mktemp -d) # 新建一个独立目录
+cd &quot;$work&quot; # 进入示例目录
+echo &quot;$work&quot; # 打印源码和程序所在路径
+cat &gt; v0.hip &lt;&lt;&#x27;SOURCE&#x27; # 写入完整源码
+#include &lt;hip/hip_runtime.h&gt; // 使用海光 DTK 的 HIP 接口
+#include &lt;cstdio&gt; // 打印结果和错误
+#include &lt;cstdlib&gt; // 出错时退出进程
+#include &lt;vector&gt; // 管理主机上的三个数组
+#include &lt;algorithm&gt; // 排序后取中位数
+
+void check(hipError_t e) { // 每次调用 HIP 后检查状态
+    if (e == hipSuccess) return; // 成功时继续
+    std::fprintf(stderr, &quot;%s\n&quot;, hipGetErrorString(e)); // 打印失败原因
+    std::exit(1); // 停止本次测试
+} // 错误处理结束
+
+__global__ void vector_io(const float* A, const float* B, float* C, int n) { // 每个 GPU 线程执行这里的代码
+    int i = blockIdx.x * blockDim.x + threadIdx.x; // 算出全局线程号
+    if (i &lt; n) C[i] = A[i] + B[i]; // 只让对应到有效元素的线程读写
+} // 核函数结束
+
+int main(int argc, char**) { // 不带参数时计时，带一个参数时只执行一次以便采集
+    constexpr int n = 10000000; // 每个向量的元素数
+    constexpr int threads = 128; // 每块线程数
+    constexpr int span = threads * 1; // 一个块处理的元素数
+    constexpr int blocks = (n + span - 1) / span; // 向上取整，覆盖最后一项
+    constexpr int rounds = 25, reps = 32; // 测量轮数和每轮调用次数
+    int sets = argc &gt; 1 ? 1 : 8; // 正常计时轮换八组数据，采集时只用一组
+    size_t step = (n + 255u) / 256u * 256u; // 对齐相邻数组的起点，单位是 float
+    size_t bytes = n * sizeof(float); // 单个向量的有效字节数
+    size_t space = step * sets * sizeof(float); // 单个设备缓冲区的总字节数
+    std::vector&lt;float&gt; a(n), b(n), c(n); // 准备 CPU 端输入与校验空间
+    for (int i = 0; i &lt; n; ++i) { // 输入随下标变化，便于检查错位
+        a[i] = (i % 997) * 0.5f; // 初始化第一个向量
+        b[i] = (i % 401) * 0.25f; // 初始化第二个向量
+    } // 输入准备完成
+    float *A, *B, *C; // 保存设备内存地址
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;A), space)); // 分配所有组的 A
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;B), space)); // 分配所有组的 B
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;C), space)); // 提前分配输出，计时不含分配
+    for (int k = 0; k &lt; sets; ++k) { // 将相同输入放入不同的地址
+        check(hipMemcpy(A + k * step, a.data(), bytes, hipMemcpyHostToDevice)); // 上传 A
+        check(hipMemcpy(B + k * step, b.data(), bytes, hipMemcpyHostToDevice)); // 上传 B
+    } // 拷贝在计时前完成
+    auto run = [&amp;](int k) { // 把一次启动封装成可重复调用的操作
+        size_t p = k * step; // 选中第 k 组
+        vector_io&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(A + p, B + p, C + p, n); // 使用默认流启动
+    }; // 定义结束
+    for (int k = 0; k &lt; sets; ++k) run(k); // 预热各组，采集模式只发一次
+    check(hipGetLastError()); // 检查启动配置
+    check(hipDeviceSynchronize()); // 等待预热结束
+    if (argc == 1) { // 仅在正常模式下计时
+        hipEvent_t start, stop; // 用两个设备事件记录时间
+        check(hipEventCreate(&amp;start)); // 创建起点
+        check(hipEventCreate(&amp;stop)); // 创建终点
+        std::vector&lt;double&gt; times(rounds); // 保存每轮单次平均时间
+        for (int r = 0; r &lt; rounds; ++r) { // 重复多轮降低抖动
+            check(hipEventRecord(start)); // 在默认流中插入起点
+            for (int j = 0; j &lt; reps; ++j) run((r + j) % sets); // 轮换输入输出地址
+            check(hipEventRecord(stop)); // 插入终点
+            check(hipGetLastError()); // 检查启动是否成功
+            check(hipEventSynchronize(stop)); // 等待本轮完成
+            float ms; // HIP 返回毫秒
+            check(hipEventElapsedTime(&amp;ms, start, stop)); // 取两个事件的时间差
+            times[r] = ms * 1000.0 / reps; // 换算为单次调用的微秒数
+        } // 全部轮次完成
+        std::sort(times.begin(), times.end()); // 从小到大排序
+        double us = times[rounds / 2]; // 奇数轮的中间值就是中位数
+        std::printf(&quot;%.2f us  %.2f GB/s\n&quot;, us, 12.0 * n / us / 1000); // 每项两读一写共 12 字节
+        check(hipEventDestroy(start)); // 释放起点
+        check(hipEventDestroy(stop)); // 释放终点
+    } // 计时结束
+    check(hipMemcpy(c.data(), C, bytes, hipMemcpyDeviceToHost)); // 取回第一组的全部结果
+    for (int i = 0; i &lt; n; ++i) { // 与 CPU 上的加法逐项核对
+        if (c[i] != a[i] + b[i]) return 2; // 发现错误时返回非零状态
+    } // 校验结束
+    std::puts(&quot;PASS&quot;); // 打印校验通过
+    check(hipFree(A)); // 释放设备输入 A
+    check(hipFree(B)); // 释放设备输入 B
+    check(hipFree(C)); // 释放设备输出 C
+    return 0; // 正常结束
+} // 主程序结束
+SOURCE
+hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v0.hip -o v0 &amp;&amp; ./v0 # 运行示例并校验
+)
+</pre>
+  <pre class="source-view" tabindex="0" id="src-0" aria-label="V0 基线 带注释源码">#include &lt;hip/hip_runtime.h&gt; <span class="comment">// 使用海光 DTK 的 HIP 接口</span>
+#include &lt;cstdio&gt; <span class="comment">// 打印结果和错误</span>
+#include &lt;cstdlib&gt; <span class="comment">// 出错时退出进程</span>
+#include &lt;vector&gt; <span class="comment">// 管理主机上的三个数组</span>
+#include &lt;algorithm&gt; <span class="comment">// 排序后取中位数</span>
+
+void check(hipError_t e) { <span class="comment">// 每次调用 HIP 后检查状态</span>
+    if (e == hipSuccess) return; <span class="comment">// 成功时继续</span>
+    std::fprintf(stderr, &quot;%s\n&quot;, hipGetErrorString(e)); <span class="comment">// 打印失败原因</span>
+    std::exit(1); <span class="comment">// 停止本次测试</span>
+} <span class="comment">// 错误处理结束</span>
+
+__global__ void vector_io(const float* A, const float* B, float* C, int n) { <span class="comment">// 每个 GPU 线程执行这里的代码</span>
+    int i = blockIdx.x * blockDim.x + threadIdx.x; <span class="comment">// 算出全局线程号</span>
+<span class="core">    if (i &lt; n) C[i] = A[i] + B[i]; </span><span class="comment">// 只让对应到有效元素的线程读写</span>
+} <span class="comment">// 核函数结束</span>
+
+int main(int argc, char**) { <span class="comment">// 不带参数时计时，带一个参数时只执行一次以便采集</span>
+<span class="core">    constexpr int n = 10000000; </span><span class="comment">// 每个向量的元素数</span>
+<span class="core">    constexpr int threads = 128; </span><span class="comment">// 每块线程数</span>
+    constexpr int span = threads * 1; <span class="comment">// 一个块处理的元素数</span>
+    constexpr int blocks = (n + span - 1) / span; <span class="comment">// 向上取整，覆盖最后一项</span>
+    constexpr int rounds = 25, reps = 32; <span class="comment">// 测量轮数和每轮调用次数</span>
+    int sets = argc &gt; 1 ? 1 : 8; <span class="comment">// 正常计时轮换八组数据，采集时只用一组</span>
+    size_t step = (n + 255u) / 256u * 256u; <span class="comment">// 对齐相邻数组的起点，单位是 float</span>
+    size_t bytes = n * sizeof(float); <span class="comment">// 单个向量的有效字节数</span>
+    size_t space = step * sets * sizeof(float); <span class="comment">// 单个设备缓冲区的总字节数</span>
+    std::vector&lt;float&gt; a(n), b(n), c(n); <span class="comment">// 准备 CPU 端输入与校验空间</span>
+    for (int i = 0; i &lt; n; ++i) { <span class="comment">// 输入随下标变化，便于检查错位</span>
+        a[i] = (i % 997) * 0.5f; <span class="comment">// 初始化第一个向量</span>
+        b[i] = (i % 401) * 0.25f; <span class="comment">// 初始化第二个向量</span>
+    } <span class="comment">// 输入准备完成</span>
+    float *A, *B, *C; <span class="comment">// 保存设备内存地址</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;A), space)); <span class="comment">// 分配所有组的 A</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;B), space)); <span class="comment">// 分配所有组的 B</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;C), space)); <span class="comment">// 提前分配输出，计时不含分配</span>
+    for (int k = 0; k &lt; sets; ++k) { <span class="comment">// 将相同输入放入不同的地址</span>
+        check(hipMemcpy(A + k * step, a.data(), bytes, hipMemcpyHostToDevice)); <span class="comment">// 上传 A</span>
+        check(hipMemcpy(B + k * step, b.data(), bytes, hipMemcpyHostToDevice)); <span class="comment">// 上传 B</span>
+    } <span class="comment">// 拷贝在计时前完成</span>
+    auto run = [&amp;](int k) { <span class="comment">// 把一次启动封装成可重复调用的操作</span>
+        size_t p = k * step; <span class="comment">// 选中第 k 组</span>
+<span class="core">        vector_io&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(A + p, B + p, C + p, n); </span><span class="comment">// 使用默认流启动</span>
+    }; <span class="comment">// 定义结束</span>
+    for (int k = 0; k &lt; sets; ++k) run(k); <span class="comment">// 预热各组，采集模式只发一次</span>
+    check(hipGetLastError()); <span class="comment">// 检查启动配置</span>
+    check(hipDeviceSynchronize()); <span class="comment">// 等待预热结束</span>
+    if (argc == 1) { <span class="comment">// 仅在正常模式下计时</span>
+        hipEvent_t start, stop; <span class="comment">// 用两个设备事件记录时间</span>
+        check(hipEventCreate(&amp;start)); <span class="comment">// 创建起点</span>
+        check(hipEventCreate(&amp;stop)); <span class="comment">// 创建终点</span>
+        std::vector&lt;double&gt; times(rounds); <span class="comment">// 保存每轮单次平均时间</span>
+        for (int r = 0; r &lt; rounds; ++r) { <span class="comment">// 重复多轮降低抖动</span>
+            check(hipEventRecord(start)); <span class="comment">// 在默认流中插入起点</span>
+            for (int j = 0; j &lt; reps; ++j) run((r + j) % sets); <span class="comment">// 轮换输入输出地址</span>
+            check(hipEventRecord(stop)); <span class="comment">// 插入终点</span>
+            check(hipGetLastError()); <span class="comment">// 检查启动是否成功</span>
+            check(hipEventSynchronize(stop)); <span class="comment">// 等待本轮完成</span>
+            float ms; <span class="comment">// HIP 返回毫秒</span>
+            check(hipEventElapsedTime(&amp;ms, start, stop)); <span class="comment">// 取两个事件的时间差</span>
+            times[r] = ms * 1000.0 / reps; <span class="comment">// 换算为单次调用的微秒数</span>
+        } <span class="comment">// 全部轮次完成</span>
+        std::sort(times.begin(), times.end()); <span class="comment">// 从小到大排序</span>
+        double us = times[rounds / 2]; <span class="comment">// 奇数轮的中间值就是中位数</span>
+        std::printf(&quot;%.2f us  %.2f GB/s\n&quot;, us, 12.0 * n / us / 1000); <span class="comment">// 每项两读一写共 12 字节</span>
+        check(hipEventDestroy(start)); <span class="comment">// 释放起点</span>
+        check(hipEventDestroy(stop)); <span class="comment">// 释放终点</span>
+    } <span class="comment">// 计时结束</span>
+    check(hipMemcpy(c.data(), C, bytes, hipMemcpyDeviceToHost)); <span class="comment">// 取回第一组的全部结果</span>
+    for (int i = 0; i &lt; n; ++i) { <span class="comment">// 与 CPU 上的加法逐项核对</span>
+        if (c[i] != a[i] + b[i]) return 2; <span class="comment">// 发现错误时返回非零状态</span>
+    } <span class="comment">// 校验结束</span>
+    std::puts(&quot;PASS&quot;); <span class="comment">// 打印校验通过</span>
+    check(hipFree(A)); <span class="comment">// 释放设备输入 A</span>
+    check(hipFree(B)); <span class="comment">// 释放设备输入 B</span>
+    check(hipFree(C)); <span class="comment">// 释放设备输出 C</span>
+    return 0; <span class="comment">// 正常结束</span>
+} <span class="comment">// 主程序结束</span>
+</pre>
+  <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
+  <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v0.hip -o v0 &amp;&amp; ./v0</pre>
+ </div>
+ <div class="code-panel" hidden id="code-1" role="region" aria-label="V1 增大块 独立示例">
+  <div class="toolrow"><b>V1 增大块　·　v1.hip</b>
+   <button class="copy run" data-copy="shell-1">复制终端命令</button>
+   <button class="copy" data-copy="src-1">复制源码</button>
+   <a class="save-src" download="v1.hip">下载源码</a>
+   <button class="close-src">收起代码 ↑</button>
+  </div>
+  <p class="minor">DTK · hipcc · gfx938 · 约 960 MB 设备内存。复制终端命令到 Bash 即可生成文件并运行。看到 PASS 表示校验通过。单独运行的耗时会随设备和负载变化。</p>
+  <pre class="terminal" hidden id="shell-1">( # 在子终端运行，不影响当前目录
+set -eu # 遇到错误就停止
+work=$(mktemp -d) # 新建一个独立目录
+cd &quot;$work&quot; # 进入示例目录
+echo &quot;$work&quot; # 打印源码和程序所在路径
+cat &gt; v1.hip &lt;&lt;&#x27;SOURCE&#x27; # 写入完整源码
+#include &lt;hip/hip_runtime.h&gt; // 使用海光 DTK 的 HIP 接口
+#include &lt;cstdio&gt; // 打印结果和错误
+#include &lt;cstdlib&gt; // 出错时退出进程
+#include &lt;vector&gt; // 管理主机上的三个数组
+#include &lt;algorithm&gt; // 排序后取中位数
+
+void check(hipError_t e) { // 每次调用 HIP 后检查状态
+    if (e == hipSuccess) return; // 成功时继续
+    std::fprintf(stderr, &quot;%s\n&quot;, hipGetErrorString(e)); // 打印失败原因
+    std::exit(1); // 停止本次测试
+} // 错误处理结束
+
+__global__ void vector_io(const float* A, const float* B, float* C, int n) { // 每个 GPU 线程执行这里的代码
+    int i = blockIdx.x * blockDim.x + threadIdx.x; // 算出全局线程号
+    if (i &lt; n) C[i] = A[i] + B[i]; // 只让对应到有效元素的线程读写
+} // 核函数结束
+
+int main(int argc, char**) { // 不带参数时计时，带一个参数时只执行一次以便采集
+    constexpr int n = 10000000; // 每个向量的元素数
+    constexpr int threads = 256; // 每块线程数
+    constexpr int span = threads * 1; // 一个块处理的元素数
+    constexpr int blocks = (n + span - 1) / span; // 向上取整，覆盖最后一项
+    constexpr int rounds = 25, reps = 32; // 测量轮数和每轮调用次数
+    int sets = argc &gt; 1 ? 1 : 8; // 正常计时轮换八组数据，采集时只用一组
+    size_t step = (n + 255u) / 256u * 256u; // 对齐相邻数组的起点，单位是 float
+    size_t bytes = n * sizeof(float); // 单个向量的有效字节数
+    size_t space = step * sets * sizeof(float); // 单个设备缓冲区的总字节数
+    std::vector&lt;float&gt; a(n), b(n), c(n); // 准备 CPU 端输入与校验空间
+    for (int i = 0; i &lt; n; ++i) { // 输入随下标变化，便于检查错位
+        a[i] = (i % 997) * 0.5f; // 初始化第一个向量
+        b[i] = (i % 401) * 0.25f; // 初始化第二个向量
+    } // 输入准备完成
+    float *A, *B, *C; // 保存设备内存地址
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;A), space)); // 分配所有组的 A
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;B), space)); // 分配所有组的 B
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;C), space)); // 提前分配输出，计时不含分配
+    for (int k = 0; k &lt; sets; ++k) { // 将相同输入放入不同的地址
+        check(hipMemcpy(A + k * step, a.data(), bytes, hipMemcpyHostToDevice)); // 上传 A
+        check(hipMemcpy(B + k * step, b.data(), bytes, hipMemcpyHostToDevice)); // 上传 B
+    } // 拷贝在计时前完成
+    auto run = [&amp;](int k) { // 把一次启动封装成可重复调用的操作
+        size_t p = k * step; // 选中第 k 组
+        vector_io&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(A + p, B + p, C + p, n); // 使用默认流启动
+    }; // 定义结束
+    for (int k = 0; k &lt; sets; ++k) run(k); // 预热各组，采集模式只发一次
+    check(hipGetLastError()); // 检查启动配置
+    check(hipDeviceSynchronize()); // 等待预热结束
+    if (argc == 1) { // 仅在正常模式下计时
+        hipEvent_t start, stop; // 用两个设备事件记录时间
+        check(hipEventCreate(&amp;start)); // 创建起点
+        check(hipEventCreate(&amp;stop)); // 创建终点
+        std::vector&lt;double&gt; times(rounds); // 保存每轮单次平均时间
+        for (int r = 0; r &lt; rounds; ++r) { // 重复多轮降低抖动
+            check(hipEventRecord(start)); // 在默认流中插入起点
+            for (int j = 0; j &lt; reps; ++j) run((r + j) % sets); // 轮换输入输出地址
+            check(hipEventRecord(stop)); // 插入终点
+            check(hipGetLastError()); // 检查启动是否成功
+            check(hipEventSynchronize(stop)); // 等待本轮完成
+            float ms; // HIP 返回毫秒
+            check(hipEventElapsedTime(&amp;ms, start, stop)); // 取两个事件的时间差
+            times[r] = ms * 1000.0 / reps; // 换算为单次调用的微秒数
+        } // 全部轮次完成
+        std::sort(times.begin(), times.end()); // 从小到大排序
+        double us = times[rounds / 2]; // 奇数轮的中间值就是中位数
+        std::printf(&quot;%.2f us  %.2f GB/s\n&quot;, us, 12.0 * n / us / 1000); // 每项两读一写共 12 字节
+        check(hipEventDestroy(start)); // 释放起点
+        check(hipEventDestroy(stop)); // 释放终点
+    } // 计时结束
+    check(hipMemcpy(c.data(), C, bytes, hipMemcpyDeviceToHost)); // 取回第一组的全部结果
+    for (int i = 0; i &lt; n; ++i) { // 与 CPU 上的加法逐项核对
+        if (c[i] != a[i] + b[i]) return 2; // 发现错误时返回非零状态
+    } // 校验结束
+    std::puts(&quot;PASS&quot;); // 打印校验通过
+    check(hipFree(A)); // 释放设备输入 A
+    check(hipFree(B)); // 释放设备输入 B
+    check(hipFree(C)); // 释放设备输出 C
+    return 0; // 正常结束
+} // 主程序结束
+SOURCE
+hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v1.hip -o v1 &amp;&amp; ./v1 # 运行示例并校验
+)
+</pre>
+  <pre class="source-view" tabindex="0" id="src-1" aria-label="V1 增大块 带注释源码">#include &lt;hip/hip_runtime.h&gt; <span class="comment">// 使用海光 DTK 的 HIP 接口</span>
+#include &lt;cstdio&gt; <span class="comment">// 打印结果和错误</span>
+#include &lt;cstdlib&gt; <span class="comment">// 出错时退出进程</span>
+#include &lt;vector&gt; <span class="comment">// 管理主机上的三个数组</span>
+#include &lt;algorithm&gt; <span class="comment">// 排序后取中位数</span>
+
+void check(hipError_t e) { <span class="comment">// 每次调用 HIP 后检查状态</span>
+    if (e == hipSuccess) return; <span class="comment">// 成功时继续</span>
+    std::fprintf(stderr, &quot;%s\n&quot;, hipGetErrorString(e)); <span class="comment">// 打印失败原因</span>
+    std::exit(1); <span class="comment">// 停止本次测试</span>
+} <span class="comment">// 错误处理结束</span>
+
+__global__ void vector_io(const float* A, const float* B, float* C, int n) { <span class="comment">// 每个 GPU 线程执行这里的代码</span>
+    int i = blockIdx.x * blockDim.x + threadIdx.x; <span class="comment">// 算出全局线程号</span>
+<span class="core">    if (i &lt; n) C[i] = A[i] + B[i]; </span><span class="comment">// 只让对应到有效元素的线程读写</span>
+} <span class="comment">// 核函数结束</span>
+
+int main(int argc, char**) { <span class="comment">// 不带参数时计时，带一个参数时只执行一次以便采集</span>
+<span class="core">    constexpr int n = 10000000; </span><span class="comment">// 每个向量的元素数</span>
+<span class="core">    constexpr int threads = 256; </span><span class="comment">// 每块线程数</span>
+    constexpr int span = threads * 1; <span class="comment">// 一个块处理的元素数</span>
+    constexpr int blocks = (n + span - 1) / span; <span class="comment">// 向上取整，覆盖最后一项</span>
+    constexpr int rounds = 25, reps = 32; <span class="comment">// 测量轮数和每轮调用次数</span>
+    int sets = argc &gt; 1 ? 1 : 8; <span class="comment">// 正常计时轮换八组数据，采集时只用一组</span>
+    size_t step = (n + 255u) / 256u * 256u; <span class="comment">// 对齐相邻数组的起点，单位是 float</span>
+    size_t bytes = n * sizeof(float); <span class="comment">// 单个向量的有效字节数</span>
+    size_t space = step * sets * sizeof(float); <span class="comment">// 单个设备缓冲区的总字节数</span>
+    std::vector&lt;float&gt; a(n), b(n), c(n); <span class="comment">// 准备 CPU 端输入与校验空间</span>
+    for (int i = 0; i &lt; n; ++i) { <span class="comment">// 输入随下标变化，便于检查错位</span>
+        a[i] = (i % 997) * 0.5f; <span class="comment">// 初始化第一个向量</span>
+        b[i] = (i % 401) * 0.25f; <span class="comment">// 初始化第二个向量</span>
+    } <span class="comment">// 输入准备完成</span>
+    float *A, *B, *C; <span class="comment">// 保存设备内存地址</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;A), space)); <span class="comment">// 分配所有组的 A</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;B), space)); <span class="comment">// 分配所有组的 B</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;C), space)); <span class="comment">// 提前分配输出，计时不含分配</span>
+    for (int k = 0; k &lt; sets; ++k) { <span class="comment">// 将相同输入放入不同的地址</span>
+        check(hipMemcpy(A + k * step, a.data(), bytes, hipMemcpyHostToDevice)); <span class="comment">// 上传 A</span>
+        check(hipMemcpy(B + k * step, b.data(), bytes, hipMemcpyHostToDevice)); <span class="comment">// 上传 B</span>
+    } <span class="comment">// 拷贝在计时前完成</span>
+    auto run = [&amp;](int k) { <span class="comment">// 把一次启动封装成可重复调用的操作</span>
+        size_t p = k * step; <span class="comment">// 选中第 k 组</span>
+<span class="core">        vector_io&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(A + p, B + p, C + p, n); </span><span class="comment">// 使用默认流启动</span>
+    }; <span class="comment">// 定义结束</span>
+    for (int k = 0; k &lt; sets; ++k) run(k); <span class="comment">// 预热各组，采集模式只发一次</span>
+    check(hipGetLastError()); <span class="comment">// 检查启动配置</span>
+    check(hipDeviceSynchronize()); <span class="comment">// 等待预热结束</span>
+    if (argc == 1) { <span class="comment">// 仅在正常模式下计时</span>
+        hipEvent_t start, stop; <span class="comment">// 用两个设备事件记录时间</span>
+        check(hipEventCreate(&amp;start)); <span class="comment">// 创建起点</span>
+        check(hipEventCreate(&amp;stop)); <span class="comment">// 创建终点</span>
+        std::vector&lt;double&gt; times(rounds); <span class="comment">// 保存每轮单次平均时间</span>
+        for (int r = 0; r &lt; rounds; ++r) { <span class="comment">// 重复多轮降低抖动</span>
+            check(hipEventRecord(start)); <span class="comment">// 在默认流中插入起点</span>
+            for (int j = 0; j &lt; reps; ++j) run((r + j) % sets); <span class="comment">// 轮换输入输出地址</span>
+            check(hipEventRecord(stop)); <span class="comment">// 插入终点</span>
+            check(hipGetLastError()); <span class="comment">// 检查启动是否成功</span>
+            check(hipEventSynchronize(stop)); <span class="comment">// 等待本轮完成</span>
+            float ms; <span class="comment">// HIP 返回毫秒</span>
+            check(hipEventElapsedTime(&amp;ms, start, stop)); <span class="comment">// 取两个事件的时间差</span>
+            times[r] = ms * 1000.0 / reps; <span class="comment">// 换算为单次调用的微秒数</span>
+        } <span class="comment">// 全部轮次完成</span>
+        std::sort(times.begin(), times.end()); <span class="comment">// 从小到大排序</span>
+        double us = times[rounds / 2]; <span class="comment">// 奇数轮的中间值就是中位数</span>
+        std::printf(&quot;%.2f us  %.2f GB/s\n&quot;, us, 12.0 * n / us / 1000); <span class="comment">// 每项两读一写共 12 字节</span>
+        check(hipEventDestroy(start)); <span class="comment">// 释放起点</span>
+        check(hipEventDestroy(stop)); <span class="comment">// 释放终点</span>
+    } <span class="comment">// 计时结束</span>
+    check(hipMemcpy(c.data(), C, bytes, hipMemcpyDeviceToHost)); <span class="comment">// 取回第一组的全部结果</span>
+    for (int i = 0; i &lt; n; ++i) { <span class="comment">// 与 CPU 上的加法逐项核对</span>
+        if (c[i] != a[i] + b[i]) return 2; <span class="comment">// 发现错误时返回非零状态</span>
+    } <span class="comment">// 校验结束</span>
+    std::puts(&quot;PASS&quot;); <span class="comment">// 打印校验通过</span>
+    check(hipFree(A)); <span class="comment">// 释放设备输入 A</span>
+    check(hipFree(B)); <span class="comment">// 释放设备输入 B</span>
+    check(hipFree(C)); <span class="comment">// 释放设备输出 C</span>
+    return 0; <span class="comment">// 正常结束</span>
+} <span class="comment">// 主程序结束</span>
+</pre>
+  <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
+  <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v1.hip -o v1 &amp;&amp; ./v1</pre>
+ </div>
+ <div class="code-panel" hidden id="code-2" role="region" aria-label="V2 向量读写 独立示例">
+  <div class="toolrow"><b>V2 向量读写　·　v2.hip</b>
+   <button class="copy run" data-copy="shell-2">复制终端命令</button>
+   <button class="copy" data-copy="src-2">复制源码</button>
+   <a class="save-src" download="v2.hip">下载源码</a>
+   <button class="close-src">收起代码 ↑</button>
+  </div>
+  <p class="minor">DTK · hipcc · gfx938 · 约 960 MB 设备内存。复制终端命令到 Bash 即可生成文件并运行。看到 PASS 表示校验通过。单独运行的耗时会随设备和负载变化。</p>
+  <pre class="terminal" hidden id="shell-2">( # 在子终端运行，不影响当前目录
+set -eu # 遇到错误就停止
+work=$(mktemp -d) # 新建一个独立目录
+cd &quot;$work&quot; # 进入示例目录
+echo &quot;$work&quot; # 打印源码和程序所在路径
+cat &gt; v2.hip &lt;&lt;&#x27;SOURCE&#x27; # 写入完整源码
+#include &lt;hip/hip_runtime.h&gt; // 使用海光 DTK 的 HIP 接口
+#include &lt;cstdio&gt; // 打印结果和错误
+#include &lt;cstdlib&gt; // 出错时退出进程
+#include &lt;vector&gt; // 管理主机上的三个数组
+#include &lt;algorithm&gt; // 排序后取中位数
+
+void check(hipError_t e) { // 每次调用 HIP 后检查状态
+    if (e == hipSuccess) return; // 成功时继续
+    std::fprintf(stderr, &quot;%s\n&quot;, hipGetErrorString(e)); // 打印失败原因
+    std::exit(1); // 停止本次测试
+} // 错误处理结束
+
+using Float4 = float __attribute__((ext_vector_type(4))); // 4 个 float 组成 16 字节的向量，支持逐项加法
+__global__ void vector_io(const float* A, const float* B, float* C, int n) { // 每个 GPU 线程执行这里的代码
+    int i = blockIdx.x * blockDim.x + threadIdx.x; // 算出全局线程号
+    if (i &gt;= (n + 3) / 4) return; // 超出最后一组的线程直接结束
+    if (i &lt; n / 4) { // 这一组有完整的四项
+        auto a = reinterpret_cast&lt;const Float4*&gt;(A); // A 按 16 字节对齐的四元组读取
+        auto b = reinterpret_cast&lt;const Float4*&gt;(B); // B 使用相同的分组方式
+        auto c = reinterpret_cast&lt;Float4*&gt;(C); // C 也按四项一组写回
+        Float4 x = a[i]; // 一次读取 A 的四项
+        Float4 y = b[i]; // 一次读取 B 的四项
+        Float4 z = x + y; // 对应位置做四次加法
+        c[i] = z; // 一次写回四个结果
+    } else { // 末组若不足四项，就逐个处理
+        for (int j = i * 4; j &lt; n; ++j) C[j] = A[j] + B[j]; // 避免访问数组之外
+    } // 完成这一组
+} // 核函数结束
+
+int main(int argc, char**) { // 不带参数时计时，带一个参数时只执行一次以便采集
+    constexpr int n = 10000000; // 每个向量的元素数
+    constexpr int threads = 256; // 每块线程数
+    constexpr int span = threads * 4; // 一个块处理的元素数
+    constexpr int blocks = (n + span - 1) / span; // 向上取整，覆盖最后一项
+    constexpr int rounds = 25, reps = 32; // 测量轮数和每轮调用次数
+    int sets = argc &gt; 1 ? 1 : 8; // 正常计时轮换八组数据，采集时只用一组
+    size_t step = (n + 255u) / 256u * 256u; // 对齐相邻数组的起点，单位是 float
+    size_t bytes = n * sizeof(float); // 单个向量的有效字节数
+    size_t space = step * sets * sizeof(float); // 单个设备缓冲区的总字节数
+    std::vector&lt;float&gt; a(n), b(n), c(n); // 准备 CPU 端输入与校验空间
+    for (int i = 0; i &lt; n; ++i) { // 输入随下标变化，便于检查错位
+        a[i] = (i % 997) * 0.5f; // 初始化第一个向量
+        b[i] = (i % 401) * 0.25f; // 初始化第二个向量
+    } // 输入准备完成
+    float *A, *B, *C; // 保存设备内存地址
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;A), space)); // 分配所有组的 A
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;B), space)); // 分配所有组的 B
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;C), space)); // 提前分配输出，计时不含分配
+    for (int k = 0; k &lt; sets; ++k) { // 将相同输入放入不同的地址
+        check(hipMemcpy(A + k * step, a.data(), bytes, hipMemcpyHostToDevice)); // 上传 A
+        check(hipMemcpy(B + k * step, b.data(), bytes, hipMemcpyHostToDevice)); // 上传 B
+    } // 拷贝在计时前完成
+    auto run = [&amp;](int k) { // 把一次启动封装成可重复调用的操作
+        size_t p = k * step; // 选中第 k 组
+        vector_io&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(A + p, B + p, C + p, n); // 使用默认流启动
+    }; // 定义结束
+    for (int k = 0; k &lt; sets; ++k) run(k); // 预热各组，采集模式只发一次
+    check(hipGetLastError()); // 检查启动配置
+    check(hipDeviceSynchronize()); // 等待预热结束
+    if (argc == 1) { // 仅在正常模式下计时
+        hipEvent_t start, stop; // 用两个设备事件记录时间
+        check(hipEventCreate(&amp;start)); // 创建起点
+        check(hipEventCreate(&amp;stop)); // 创建终点
+        std::vector&lt;double&gt; times(rounds); // 保存每轮单次平均时间
+        for (int r = 0; r &lt; rounds; ++r) { // 重复多轮降低抖动
+            check(hipEventRecord(start)); // 在默认流中插入起点
+            for (int j = 0; j &lt; reps; ++j) run((r + j) % sets); // 轮换输入输出地址
+            check(hipEventRecord(stop)); // 插入终点
+            check(hipGetLastError()); // 检查启动是否成功
+            check(hipEventSynchronize(stop)); // 等待本轮完成
+            float ms; // HIP 返回毫秒
+            check(hipEventElapsedTime(&amp;ms, start, stop)); // 取两个事件的时间差
+            times[r] = ms * 1000.0 / reps; // 换算为单次调用的微秒数
+        } // 全部轮次完成
+        std::sort(times.begin(), times.end()); // 从小到大排序
+        double us = times[rounds / 2]; // 奇数轮的中间值就是中位数
+        std::printf(&quot;%.2f us  %.2f GB/s\n&quot;, us, 12.0 * n / us / 1000); // 每项两读一写共 12 字节
+        check(hipEventDestroy(start)); // 释放起点
+        check(hipEventDestroy(stop)); // 释放终点
+    } // 计时结束
+    check(hipMemcpy(c.data(), C, bytes, hipMemcpyDeviceToHost)); // 取回第一组的全部结果
+    for (int i = 0; i &lt; n; ++i) { // 与 CPU 上的加法逐项核对
+        if (c[i] != a[i] + b[i]) return 2; // 发现错误时返回非零状态
+    } // 校验结束
+    std::puts(&quot;PASS&quot;); // 打印校验通过
+    check(hipFree(A)); // 释放设备输入 A
+    check(hipFree(B)); // 释放设备输入 B
+    check(hipFree(C)); // 释放设备输出 C
+    return 0; // 正常结束
+} // 主程序结束
+SOURCE
+hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v2.hip -o v2 &amp;&amp; ./v2 # 运行示例并校验
+)
+</pre>
+  <pre class="source-view" tabindex="0" id="src-2" aria-label="V2 向量读写 带注释源码">#include &lt;hip/hip_runtime.h&gt; <span class="comment">// 使用海光 DTK 的 HIP 接口</span>
+#include &lt;cstdio&gt; <span class="comment">// 打印结果和错误</span>
+#include &lt;cstdlib&gt; <span class="comment">// 出错时退出进程</span>
+#include &lt;vector&gt; <span class="comment">// 管理主机上的三个数组</span>
+#include &lt;algorithm&gt; <span class="comment">// 排序后取中位数</span>
+
+void check(hipError_t e) { <span class="comment">// 每次调用 HIP 后检查状态</span>
+    if (e == hipSuccess) return; <span class="comment">// 成功时继续</span>
+    std::fprintf(stderr, &quot;%s\n&quot;, hipGetErrorString(e)); <span class="comment">// 打印失败原因</span>
+    std::exit(1); <span class="comment">// 停止本次测试</span>
+} <span class="comment">// 错误处理结束</span>
+
+<span class="core">using Float4 = float __attribute__((ext_vector_type(4))); </span><span class="comment">// 4 个 float 组成 16 字节的向量，支持逐项加法</span>
+__global__ void vector_io(const float* A, const float* B, float* C, int n) { <span class="comment">// 每个 GPU 线程执行这里的代码</span>
+    int i = blockIdx.x * blockDim.x + threadIdx.x; <span class="comment">// 算出全局线程号</span>
+    if (i &gt;= (n + 3) / 4) return; <span class="comment">// 超出最后一组的线程直接结束</span>
+    if (i &lt; n / 4) { <span class="comment">// 这一组有完整的四项</span>
+<span class="core">        auto a = reinterpret_cast&lt;const Float4*&gt;(A); </span><span class="comment">// A 按 16 字节对齐的四元组读取</span>
+<span class="core">        auto b = reinterpret_cast&lt;const Float4*&gt;(B); </span><span class="comment">// B 使用相同的分组方式</span>
+<span class="core">        auto c = reinterpret_cast&lt;Float4*&gt;(C); </span><span class="comment">// C 也按四项一组写回</span>
+<span class="core">        Float4 x = a[i]; </span><span class="comment">// 一次读取 A 的四项</span>
+<span class="core">        Float4 y = b[i]; </span><span class="comment">// 一次读取 B 的四项</span>
+<span class="core">        Float4 z = x + y; </span><span class="comment">// 对应位置做四次加法</span>
+        c[i] = z; <span class="comment">// 一次写回四个结果</span>
+    } else { <span class="comment">// 末组若不足四项，就逐个处理</span>
+        for (int j = i * 4; j &lt; n; ++j) C[j] = A[j] + B[j]; <span class="comment">// 避免访问数组之外</span>
+    } <span class="comment">// 完成这一组</span>
+} <span class="comment">// 核函数结束</span>
+
+int main(int argc, char**) { <span class="comment">// 不带参数时计时，带一个参数时只执行一次以便采集</span>
+<span class="core">    constexpr int n = 10000000; </span><span class="comment">// 每个向量的元素数</span>
+<span class="core">    constexpr int threads = 256; </span><span class="comment">// 每块线程数</span>
+    constexpr int span = threads * 4; <span class="comment">// 一个块处理的元素数</span>
+    constexpr int blocks = (n + span - 1) / span; <span class="comment">// 向上取整，覆盖最后一项</span>
+    constexpr int rounds = 25, reps = 32; <span class="comment">// 测量轮数和每轮调用次数</span>
+    int sets = argc &gt; 1 ? 1 : 8; <span class="comment">// 正常计时轮换八组数据，采集时只用一组</span>
+    size_t step = (n + 255u) / 256u * 256u; <span class="comment">// 对齐相邻数组的起点，单位是 float</span>
+    size_t bytes = n * sizeof(float); <span class="comment">// 单个向量的有效字节数</span>
+    size_t space = step * sets * sizeof(float); <span class="comment">// 单个设备缓冲区的总字节数</span>
+    std::vector&lt;float&gt; a(n), b(n), c(n); <span class="comment">// 准备 CPU 端输入与校验空间</span>
+    for (int i = 0; i &lt; n; ++i) { <span class="comment">// 输入随下标变化，便于检查错位</span>
+        a[i] = (i % 997) * 0.5f; <span class="comment">// 初始化第一个向量</span>
+        b[i] = (i % 401) * 0.25f; <span class="comment">// 初始化第二个向量</span>
+    } <span class="comment">// 输入准备完成</span>
+    float *A, *B, *C; <span class="comment">// 保存设备内存地址</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;A), space)); <span class="comment">// 分配所有组的 A</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;B), space)); <span class="comment">// 分配所有组的 B</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;C), space)); <span class="comment">// 提前分配输出，计时不含分配</span>
+    for (int k = 0; k &lt; sets; ++k) { <span class="comment">// 将相同输入放入不同的地址</span>
+        check(hipMemcpy(A + k * step, a.data(), bytes, hipMemcpyHostToDevice)); <span class="comment">// 上传 A</span>
+        check(hipMemcpy(B + k * step, b.data(), bytes, hipMemcpyHostToDevice)); <span class="comment">// 上传 B</span>
+    } <span class="comment">// 拷贝在计时前完成</span>
+    auto run = [&amp;](int k) { <span class="comment">// 把一次启动封装成可重复调用的操作</span>
+        size_t p = k * step; <span class="comment">// 选中第 k 组</span>
+<span class="core">        vector_io&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(A + p, B + p, C + p, n); </span><span class="comment">// 使用默认流启动</span>
+    }; <span class="comment">// 定义结束</span>
+    for (int k = 0; k &lt; sets; ++k) run(k); <span class="comment">// 预热各组，采集模式只发一次</span>
+    check(hipGetLastError()); <span class="comment">// 检查启动配置</span>
+    check(hipDeviceSynchronize()); <span class="comment">// 等待预热结束</span>
+    if (argc == 1) { <span class="comment">// 仅在正常模式下计时</span>
+        hipEvent_t start, stop; <span class="comment">// 用两个设备事件记录时间</span>
+        check(hipEventCreate(&amp;start)); <span class="comment">// 创建起点</span>
+        check(hipEventCreate(&amp;stop)); <span class="comment">// 创建终点</span>
+        std::vector&lt;double&gt; times(rounds); <span class="comment">// 保存每轮单次平均时间</span>
+        for (int r = 0; r &lt; rounds; ++r) { <span class="comment">// 重复多轮降低抖动</span>
+            check(hipEventRecord(start)); <span class="comment">// 在默认流中插入起点</span>
+            for (int j = 0; j &lt; reps; ++j) run((r + j) % sets); <span class="comment">// 轮换输入输出地址</span>
+            check(hipEventRecord(stop)); <span class="comment">// 插入终点</span>
+            check(hipGetLastError()); <span class="comment">// 检查启动是否成功</span>
+            check(hipEventSynchronize(stop)); <span class="comment">// 等待本轮完成</span>
+            float ms; <span class="comment">// HIP 返回毫秒</span>
+            check(hipEventElapsedTime(&amp;ms, start, stop)); <span class="comment">// 取两个事件的时间差</span>
+            times[r] = ms * 1000.0 / reps; <span class="comment">// 换算为单次调用的微秒数</span>
+        } <span class="comment">// 全部轮次完成</span>
+        std::sort(times.begin(), times.end()); <span class="comment">// 从小到大排序</span>
+        double us = times[rounds / 2]; <span class="comment">// 奇数轮的中间值就是中位数</span>
+        std::printf(&quot;%.2f us  %.2f GB/s\n&quot;, us, 12.0 * n / us / 1000); <span class="comment">// 每项两读一写共 12 字节</span>
+        check(hipEventDestroy(start)); <span class="comment">// 释放起点</span>
+        check(hipEventDestroy(stop)); <span class="comment">// 释放终点</span>
+    } <span class="comment">// 计时结束</span>
+    check(hipMemcpy(c.data(), C, bytes, hipMemcpyDeviceToHost)); <span class="comment">// 取回第一组的全部结果</span>
+    for (int i = 0; i &lt; n; ++i) { <span class="comment">// 与 CPU 上的加法逐项核对</span>
+        if (c[i] != a[i] + b[i]) return 2; <span class="comment">// 发现错误时返回非零状态</span>
+    } <span class="comment">// 校验结束</span>
+    std::puts(&quot;PASS&quot;); <span class="comment">// 打印校验通过</span>
+    check(hipFree(A)); <span class="comment">// 释放设备输入 A</span>
+    check(hipFree(B)); <span class="comment">// 释放设备输入 B</span>
+    check(hipFree(C)); <span class="comment">// 释放设备输出 C</span>
+    return 0; <span class="comment">// 正常结束</span>
+} <span class="comment">// 主程序结束</span>
+</pre>
+  <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
+  <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v2.hip -o v2 &amp;&amp; ./v2</pre>
+ </div>
+ <div class="code-panel" hidden id="code-3" role="region" aria-label="V3 缓存提示 独立示例">
+  <div class="toolrow"><b>V3 缓存提示　·　v3.hip</b>
+   <button class="copy run" data-copy="shell-3">复制终端命令</button>
+   <button class="copy" data-copy="src-3">复制源码</button>
+   <a class="save-src" download="v3.hip">下载源码</a>
+   <button class="close-src">收起代码 ↑</button>
+  </div>
+  <p class="minor">DTK · hipcc · gfx938 · 约 960 MB 设备内存。复制终端命令到 Bash 即可生成文件并运行。看到 PASS 表示校验通过。单独运行的耗时会随设备和负载变化。</p>
+  <pre class="terminal" hidden id="shell-3">( # 在子终端运行，不影响当前目录
+set -eu # 遇到错误就停止
+work=$(mktemp -d) # 新建一个独立目录
+cd &quot;$work&quot; # 进入示例目录
+echo &quot;$work&quot; # 打印源码和程序所在路径
+cat &gt; v3.hip &lt;&lt;&#x27;SOURCE&#x27; # 写入完整源码
+#include &lt;hip/hip_runtime.h&gt; // 使用海光 DTK 的 HIP 接口
+#include &lt;cstdio&gt; // 打印结果和错误
+#include &lt;cstdlib&gt; // 出错时退出进程
+#include &lt;vector&gt; // 管理主机上的三个数组
+#include &lt;algorithm&gt; // 排序后取中位数
+
+void check(hipError_t e) { // 每次调用 HIP 后检查状态
+    if (e == hipSuccess) return; // 成功时继续
+    std::fprintf(stderr, &quot;%s\n&quot;, hipGetErrorString(e)); // 打印失败原因
+    std::exit(1); // 停止本次测试
+} // 错误处理结束
+
+using Float4 = float __attribute__((ext_vector_type(4))); // 4 个 float 组成 16 字节的向量，支持逐项加法
+__global__ void vector_io(const float* A, const float* B, float* C, int n) { // 每个 GPU 线程执行这里的代码
+    int i = blockIdx.x * blockDim.x + threadIdx.x; // 算出全局线程号
+    if (i &gt;= (n + 3) / 4) return; // 超出最后一组的线程直接结束
+    if (i &lt; n / 4) { // 这一组有完整的四项
+        auto a = reinterpret_cast&lt;const Float4*&gt;(A); // A 按 16 字节对齐的四元组读取
+        auto b = reinterpret_cast&lt;const Float4*&gt;(B); // B 使用相同的分组方式
+        auto c = reinterpret_cast&lt;Float4*&gt;(C); // C 也按四项一组写回
+        Float4 x = __builtin_nontemporal_load(a + i); // 读取 A 的四项，提示近期不会重用
+        Float4 y = __builtin_nontemporal_load(b + i); // 同样读取 B 的四项
+        Float4 z = x + y; // 对应位置做四次加法
+        __builtin_nontemporal_store(z, c + i); // 写回四项并附带同类提示
+    } else { // 末组若不足四项，就逐个处理
+        for (int j = i * 4; j &lt; n; ++j) C[j] = A[j] + B[j]; // 避免访问数组之外
+    } // 完成这一组
+} // 核函数结束
+
+int main(int argc, char**) { // 不带参数时计时，带一个参数时只执行一次以便采集
+    constexpr int n = 10000000; // 每个向量的元素数
+    constexpr int threads = 256; // 每块线程数
+    constexpr int span = threads * 4; // 一个块处理的元素数
+    constexpr int blocks = (n + span - 1) / span; // 向上取整，覆盖最后一项
+    constexpr int rounds = 25, reps = 32; // 测量轮数和每轮调用次数
+    int sets = argc &gt; 1 ? 1 : 8; // 正常计时轮换八组数据，采集时只用一组
+    size_t step = (n + 255u) / 256u * 256u; // 对齐相邻数组的起点，单位是 float
+    size_t bytes = n * sizeof(float); // 单个向量的有效字节数
+    size_t space = step * sets * sizeof(float); // 单个设备缓冲区的总字节数
+    std::vector&lt;float&gt; a(n), b(n), c(n); // 准备 CPU 端输入与校验空间
+    for (int i = 0; i &lt; n; ++i) { // 输入随下标变化，便于检查错位
+        a[i] = (i % 997) * 0.5f; // 初始化第一个向量
+        b[i] = (i % 401) * 0.25f; // 初始化第二个向量
+    } // 输入准备完成
+    float *A, *B, *C; // 保存设备内存地址
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;A), space)); // 分配所有组的 A
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;B), space)); // 分配所有组的 B
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;C), space)); // 提前分配输出，计时不含分配
+    for (int k = 0; k &lt; sets; ++k) { // 将相同输入放入不同的地址
+        check(hipMemcpy(A + k * step, a.data(), bytes, hipMemcpyHostToDevice)); // 上传 A
+        check(hipMemcpy(B + k * step, b.data(), bytes, hipMemcpyHostToDevice)); // 上传 B
+    } // 拷贝在计时前完成
+    auto run = [&amp;](int k) { // 把一次启动封装成可重复调用的操作
+        size_t p = k * step; // 选中第 k 组
+        vector_io&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(A + p, B + p, C + p, n); // 使用默认流启动
+    }; // 定义结束
+    for (int k = 0; k &lt; sets; ++k) run(k); // 预热各组，采集模式只发一次
+    check(hipGetLastError()); // 检查启动配置
+    check(hipDeviceSynchronize()); // 等待预热结束
+    if (argc == 1) { // 仅在正常模式下计时
+        hipEvent_t start, stop; // 用两个设备事件记录时间
+        check(hipEventCreate(&amp;start)); // 创建起点
+        check(hipEventCreate(&amp;stop)); // 创建终点
+        std::vector&lt;double&gt; times(rounds); // 保存每轮单次平均时间
+        for (int r = 0; r &lt; rounds; ++r) { // 重复多轮降低抖动
+            check(hipEventRecord(start)); // 在默认流中插入起点
+            for (int j = 0; j &lt; reps; ++j) run((r + j) % sets); // 轮换输入输出地址
+            check(hipEventRecord(stop)); // 插入终点
+            check(hipGetLastError()); // 检查启动是否成功
+            check(hipEventSynchronize(stop)); // 等待本轮完成
+            float ms; // HIP 返回毫秒
+            check(hipEventElapsedTime(&amp;ms, start, stop)); // 取两个事件的时间差
+            times[r] = ms * 1000.0 / reps; // 换算为单次调用的微秒数
+        } // 全部轮次完成
+        std::sort(times.begin(), times.end()); // 从小到大排序
+        double us = times[rounds / 2]; // 奇数轮的中间值就是中位数
+        std::printf(&quot;%.2f us  %.2f GB/s\n&quot;, us, 12.0 * n / us / 1000); // 每项两读一写共 12 字节
+        check(hipEventDestroy(start)); // 释放起点
+        check(hipEventDestroy(stop)); // 释放终点
+    } // 计时结束
+    check(hipMemcpy(c.data(), C, bytes, hipMemcpyDeviceToHost)); // 取回第一组的全部结果
+    for (int i = 0; i &lt; n; ++i) { // 与 CPU 上的加法逐项核对
+        if (c[i] != a[i] + b[i]) return 2; // 发现错误时返回非零状态
+    } // 校验结束
+    std::puts(&quot;PASS&quot;); // 打印校验通过
+    check(hipFree(A)); // 释放设备输入 A
+    check(hipFree(B)); // 释放设备输入 B
+    check(hipFree(C)); // 释放设备输出 C
+    return 0; // 正常结束
+} // 主程序结束
+SOURCE
+hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v3.hip -o v3 &amp;&amp; ./v3 # 运行示例并校验
+)
+</pre>
+  <pre class="source-view" tabindex="0" id="src-3" aria-label="V3 缓存提示 带注释源码">#include &lt;hip/hip_runtime.h&gt; <span class="comment">// 使用海光 DTK 的 HIP 接口</span>
+#include &lt;cstdio&gt; <span class="comment">// 打印结果和错误</span>
+#include &lt;cstdlib&gt; <span class="comment">// 出错时退出进程</span>
+#include &lt;vector&gt; <span class="comment">// 管理主机上的三个数组</span>
+#include &lt;algorithm&gt; <span class="comment">// 排序后取中位数</span>
+
+void check(hipError_t e) { <span class="comment">// 每次调用 HIP 后检查状态</span>
+    if (e == hipSuccess) return; <span class="comment">// 成功时继续</span>
+    std::fprintf(stderr, &quot;%s\n&quot;, hipGetErrorString(e)); <span class="comment">// 打印失败原因</span>
+    std::exit(1); <span class="comment">// 停止本次测试</span>
+} <span class="comment">// 错误处理结束</span>
+
+<span class="core">using Float4 = float __attribute__((ext_vector_type(4))); </span><span class="comment">// 4 个 float 组成 16 字节的向量，支持逐项加法</span>
+__global__ void vector_io(const float* A, const float* B, float* C, int n) { <span class="comment">// 每个 GPU 线程执行这里的代码</span>
+    int i = blockIdx.x * blockDim.x + threadIdx.x; <span class="comment">// 算出全局线程号</span>
+    if (i &gt;= (n + 3) / 4) return; <span class="comment">// 超出最后一组的线程直接结束</span>
+    if (i &lt; n / 4) { <span class="comment">// 这一组有完整的四项</span>
+<span class="core">        auto a = reinterpret_cast&lt;const Float4*&gt;(A); </span><span class="comment">// A 按 16 字节对齐的四元组读取</span>
+<span class="core">        auto b = reinterpret_cast&lt;const Float4*&gt;(B); </span><span class="comment">// B 使用相同的分组方式</span>
+<span class="core">        auto c = reinterpret_cast&lt;Float4*&gt;(C); </span><span class="comment">// C 也按四项一组写回</span>
+<span class="core">        Float4 x = __builtin_nontemporal_load(a + i); </span><span class="comment">// 读取 A 的四项，提示近期不会重用</span>
+<span class="core">        Float4 y = __builtin_nontemporal_load(b + i); </span><span class="comment">// 同样读取 B 的四项</span>
+<span class="core">        Float4 z = x + y; </span><span class="comment">// 对应位置做四次加法</span>
+<span class="core">        __builtin_nontemporal_store(z, c + i); </span><span class="comment">// 写回四项并附带同类提示</span>
+    } else { <span class="comment">// 末组若不足四项，就逐个处理</span>
+        for (int j = i * 4; j &lt; n; ++j) C[j] = A[j] + B[j]; <span class="comment">// 避免访问数组之外</span>
+    } <span class="comment">// 完成这一组</span>
+} <span class="comment">// 核函数结束</span>
+
+int main(int argc, char**) { <span class="comment">// 不带参数时计时，带一个参数时只执行一次以便采集</span>
+<span class="core">    constexpr int n = 10000000; </span><span class="comment">// 每个向量的元素数</span>
+<span class="core">    constexpr int threads = 256; </span><span class="comment">// 每块线程数</span>
+    constexpr int span = threads * 4; <span class="comment">// 一个块处理的元素数</span>
+    constexpr int blocks = (n + span - 1) / span; <span class="comment">// 向上取整，覆盖最后一项</span>
+    constexpr int rounds = 25, reps = 32; <span class="comment">// 测量轮数和每轮调用次数</span>
+    int sets = argc &gt; 1 ? 1 : 8; <span class="comment">// 正常计时轮换八组数据，采集时只用一组</span>
+    size_t step = (n + 255u) / 256u * 256u; <span class="comment">// 对齐相邻数组的起点，单位是 float</span>
+    size_t bytes = n * sizeof(float); <span class="comment">// 单个向量的有效字节数</span>
+    size_t space = step * sets * sizeof(float); <span class="comment">// 单个设备缓冲区的总字节数</span>
+    std::vector&lt;float&gt; a(n), b(n), c(n); <span class="comment">// 准备 CPU 端输入与校验空间</span>
+    for (int i = 0; i &lt; n; ++i) { <span class="comment">// 输入随下标变化，便于检查错位</span>
+        a[i] = (i % 997) * 0.5f; <span class="comment">// 初始化第一个向量</span>
+        b[i] = (i % 401) * 0.25f; <span class="comment">// 初始化第二个向量</span>
+    } <span class="comment">// 输入准备完成</span>
+    float *A, *B, *C; <span class="comment">// 保存设备内存地址</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;A), space)); <span class="comment">// 分配所有组的 A</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;B), space)); <span class="comment">// 分配所有组的 B</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;C), space)); <span class="comment">// 提前分配输出，计时不含分配</span>
+    for (int k = 0; k &lt; sets; ++k) { <span class="comment">// 将相同输入放入不同的地址</span>
+        check(hipMemcpy(A + k * step, a.data(), bytes, hipMemcpyHostToDevice)); <span class="comment">// 上传 A</span>
+        check(hipMemcpy(B + k * step, b.data(), bytes, hipMemcpyHostToDevice)); <span class="comment">// 上传 B</span>
+    } <span class="comment">// 拷贝在计时前完成</span>
+    auto run = [&amp;](int k) { <span class="comment">// 把一次启动封装成可重复调用的操作</span>
+        size_t p = k * step; <span class="comment">// 选中第 k 组</span>
+<span class="core">        vector_io&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(A + p, B + p, C + p, n); </span><span class="comment">// 使用默认流启动</span>
+    }; <span class="comment">// 定义结束</span>
+    for (int k = 0; k &lt; sets; ++k) run(k); <span class="comment">// 预热各组，采集模式只发一次</span>
+    check(hipGetLastError()); <span class="comment">// 检查启动配置</span>
+    check(hipDeviceSynchronize()); <span class="comment">// 等待预热结束</span>
+    if (argc == 1) { <span class="comment">// 仅在正常模式下计时</span>
+        hipEvent_t start, stop; <span class="comment">// 用两个设备事件记录时间</span>
+        check(hipEventCreate(&amp;start)); <span class="comment">// 创建起点</span>
+        check(hipEventCreate(&amp;stop)); <span class="comment">// 创建终点</span>
+        std::vector&lt;double&gt; times(rounds); <span class="comment">// 保存每轮单次平均时间</span>
+        for (int r = 0; r &lt; rounds; ++r) { <span class="comment">// 重复多轮降低抖动</span>
+            check(hipEventRecord(start)); <span class="comment">// 在默认流中插入起点</span>
+            for (int j = 0; j &lt; reps; ++j) run((r + j) % sets); <span class="comment">// 轮换输入输出地址</span>
+            check(hipEventRecord(stop)); <span class="comment">// 插入终点</span>
+            check(hipGetLastError()); <span class="comment">// 检查启动是否成功</span>
+            check(hipEventSynchronize(stop)); <span class="comment">// 等待本轮完成</span>
+            float ms; <span class="comment">// HIP 返回毫秒</span>
+            check(hipEventElapsedTime(&amp;ms, start, stop)); <span class="comment">// 取两个事件的时间差</span>
+            times[r] = ms * 1000.0 / reps; <span class="comment">// 换算为单次调用的微秒数</span>
+        } <span class="comment">// 全部轮次完成</span>
+        std::sort(times.begin(), times.end()); <span class="comment">// 从小到大排序</span>
+        double us = times[rounds / 2]; <span class="comment">// 奇数轮的中间值就是中位数</span>
+        std::printf(&quot;%.2f us  %.2f GB/s\n&quot;, us, 12.0 * n / us / 1000); <span class="comment">// 每项两读一写共 12 字节</span>
+        check(hipEventDestroy(start)); <span class="comment">// 释放起点</span>
+        check(hipEventDestroy(stop)); <span class="comment">// 释放终点</span>
+    } <span class="comment">// 计时结束</span>
+    check(hipMemcpy(c.data(), C, bytes, hipMemcpyDeviceToHost)); <span class="comment">// 取回第一组的全部结果</span>
+    for (int i = 0; i &lt; n; ++i) { <span class="comment">// 与 CPU 上的加法逐项核对</span>
+        if (c[i] != a[i] + b[i]) return 2; <span class="comment">// 发现错误时返回非零状态</span>
+    } <span class="comment">// 校验结束</span>
+    std::puts(&quot;PASS&quot;); <span class="comment">// 打印校验通过</span>
+    check(hipFree(A)); <span class="comment">// 释放设备输入 A</span>
+    check(hipFree(B)); <span class="comment">// 释放设备输入 B</span>
+    check(hipFree(C)); <span class="comment">// 释放设备输出 C</span>
+    return 0; <span class="comment">// 正常结束</span>
+} <span class="comment">// 主程序结束</span>
+</pre>
+  <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
+  <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v3.hip -o v3 &amp;&amp; ./v3</pre>
+ </div>
+ <div class="code-panel" hidden id="code-4" role="region" aria-label="torch.add 独立示例">
+  <div class="toolrow"><b>torch.add　·　pytorch_add.py</b>
+   <button class="copy run" data-copy="shell-4">复制终端命令</button>
+   <button class="copy" data-copy="src-4">复制源码</button>
+   <a class="save-src" download="pytorch_add.py">下载源码</a>
+   <button class="close-src">收起代码 ↑</button>
+  </div>
+  <p class="minor">HIP 版 PyTorch · Python 3 · 约 960 MB 设备内存。复制终端命令到 Bash 即可生成文件并运行。看到 PASS 表示校验通过。单独运行的耗时会随设备和负载变化。</p>
+  <pre class="terminal" hidden id="shell-4">( # 在子终端运行，不影响当前目录
+set -eu # 遇到错误就停止
+work=$(mktemp -d) # 新建一个独立目录
+cd &quot;$work&quot; # 进入示例目录
+echo &quot;$work&quot; # 打印源码和程序所在路径
+cat &gt; pytorch_add.py &lt;&lt;&#x27;SOURCE&#x27; # 写入完整源码
+import statistics  # 计算多轮耗时的中位数
+import torch  # 使用支持 HIP 的 PyTorch
+
+if not torch.version.hip or not torch.cuda.is_available():  # 检查 HIP 和设备是否可用
+    raise RuntimeError(&quot;需要 HIP 版 PyTorch 和可见的海光设备&quot;)  # 给出环境提示
+n = 10_000_000  # 向量长度
+sets, rounds, reps = 8, 25, 32  # 缓冲组数、测量轮数和每轮调用次数
+i = torch.arange(n, dtype=torch.int32)  # 先在 CPU 生成下标
+a = (i % 997).float() * 0.5  # 创建 FP32 向量 A
+b = (i % 401).float() * 0.25  # 创建 FP32 向量 B
+A = a.repeat(sets, 1).to(&quot;cuda&quot;)  # HIP 版 PyTorch 也使用 cuda 设备名
+B = b.repeat(sets, 1).to(&quot;cuda&quot;)  # 上传八组输入 B
+C = torch.empty_like(A)  # 提前分配输出，计时不含分配
+data = list(zip(A, B, C))  # 每组保存三个一维视图
+def run(k):  # 一次向量相加
+    x, y, z = data[k]  # 取出本组的两个输入和一个输出
+    torch.add(x, y, out=z)  # 直接把和写入预分配的输出
+
+for k in range(sets):  # 预热全部数据
+    run(k)  # 执行一次加法
+torch.cuda.synchronize()  # 等待预热完成
+start = torch.cuda.Event(enable_timing=True)  # 创建设备计时起点
+stop = torch.cuda.Event(enable_timing=True)  # 创建设备计时终点
+times = []  # 保存每轮耗时
+for r in range(rounds):  # 重复 25 轮
+    start.record()  # 在当前流中记录起点
+    for j in range(reps):  # 每轮执行 32 次
+        run((r + j) % sets)  # 轮换八组地址
+    stop.record()  # 在当前流中记录终点
+    stop.synchronize()  # 等待本轮完成
+    times.append(start.elapsed_time(stop) * 1000 / reps)  # 毫秒换成单次微秒数
+us = statistics.median(times)  # 取中位数
+print(f&quot;{us:.2f} us  {12 * n / us / 1000:.2f} GB/s&quot;)  # 有效带宽按每项 12 字节计算
+if not torch.equal(C[0].cpu(), a + b):  # 逐项比较第一组结果和 CPU 计算结果
+    raise RuntimeError(&quot;结果不一致&quot;)  # 有差异就停止
+print(&quot;PASS&quot;)  # 全部校验通过
+SOURCE
+python3 pytorch_add.py # 运行示例并校验
+)
+</pre>
+  <pre class="source-view" tabindex="0" id="src-4" aria-label="torch.add 带注释源码">import statistics  <span class="comment"># 计算多轮耗时的中位数</span>
+import torch  <span class="comment"># 使用支持 HIP 的 PyTorch</span>
+
+if not torch.version.hip or not torch.cuda.is_available():  <span class="comment"># 检查 HIP 和设备是否可用</span>
+    raise RuntimeError(&quot;需要 HIP 版 PyTorch 和可见的海光设备&quot;)  <span class="comment"># 给出环境提示</span>
+n = 10_000_000  <span class="comment"># 向量长度</span>
+sets, rounds, reps = 8, 25, 32  <span class="comment"># 缓冲组数、测量轮数和每轮调用次数</span>
+i = torch.arange(n, dtype=torch.int32)  <span class="comment"># 先在 CPU 生成下标</span>
+a = (i % 997).float() * 0.5  <span class="comment"># 创建 FP32 向量 A</span>
+b = (i % 401).float() * 0.25  <span class="comment"># 创建 FP32 向量 B</span>
+A = a.repeat(sets, 1).to(&quot;cuda&quot;)  <span class="comment"># HIP 版 PyTorch 也使用 cuda 设备名</span>
+B = b.repeat(sets, 1).to(&quot;cuda&quot;)  <span class="comment"># 上传八组输入 B</span>
+C = torch.empty_like(A)  <span class="comment"># 提前分配输出，计时不含分配</span>
+data = list(zip(A, B, C))  <span class="comment"># 每组保存三个一维视图</span>
+def run(k):  <span class="comment"># 一次向量相加</span>
+    x, y, z = data[k]  <span class="comment"># 取出本组的两个输入和一个输出</span>
+<span class="core">    torch.add(x, y, out=z)  </span><span class="comment"># 直接把和写入预分配的输出</span>
+
+for k in range(sets):  <span class="comment"># 预热全部数据</span>
+    run(k)  <span class="comment"># 执行一次加法</span>
+torch.cuda.synchronize()  <span class="comment"># 等待预热完成</span>
+start = torch.cuda.Event(enable_timing=True)  <span class="comment"># 创建设备计时起点</span>
+stop = torch.cuda.Event(enable_timing=True)  <span class="comment"># 创建设备计时终点</span>
+times = []  <span class="comment"># 保存每轮耗时</span>
+for r in range(rounds):  <span class="comment"># 重复 25 轮</span>
+    start.record()  <span class="comment"># 在当前流中记录起点</span>
+    for j in range(reps):  <span class="comment"># 每轮执行 32 次</span>
+        run((r + j) % sets)  <span class="comment"># 轮换八组地址</span>
+    stop.record()  <span class="comment"># 在当前流中记录终点</span>
+    stop.synchronize()  <span class="comment"># 等待本轮完成</span>
+    times.append(start.elapsed_time(stop) * 1000 / reps)  <span class="comment"># 毫秒换成单次微秒数</span>
+us = statistics.median(times)  <span class="comment"># 取中位数</span>
+print(f&quot;{us:.2f} us  {12 * n / us / 1000:.2f} GB/s&quot;)  <span class="comment"># 有效带宽按每项 12 字节计算</span>
+if not torch.equal(C[0].cpu(), a + b):  <span class="comment"># 逐项比较第一组结果和 CPU 计算结果</span>
+    raise RuntimeError(&quot;结果不一致&quot;)  <span class="comment"># 有差异就停止</span>
+print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
+</pre>
+  <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
+  <pre class="terminal" tabindex="0">python3 pytorch_add.py</pre>
+ </div>
+ <div class="code-panel" hidden id="code-5" role="region" aria-label="大数组相加 独立示例">
+  <div class="toolrow"><b>大数组相加　·　large.hip</b>
+   <button class="copy run" data-copy="shell-5">复制终端命令</button>
+   <button class="copy" data-copy="src-5">复制源码</button>
+   <a class="save-src" download="large.hip">下载源码</a>
+   <button class="close-src">收起代码 ↑</button>
+  </div>
+  <p class="minor">DTK · hipcc · gfx938 · 约 6.15 GB 设备内存。复制终端命令到 Bash 即可生成文件并运行。看到 PASS 表示校验通过。单独运行的耗时会随设备和负载变化。</p>
+  <pre class="terminal" hidden id="shell-5">( # 在子终端运行，不影响当前目录
+set -eu # 遇到错误就停止
+work=$(mktemp -d) # 新建一个独立目录
+cd &quot;$work&quot; # 进入示例目录
+echo &quot;$work&quot; # 打印源码和程序所在路径
+cat &gt; large.hip &lt;&lt;&#x27;SOURCE&#x27; # 写入完整源码
+#include &lt;hip/hip_runtime.h&gt; // 使用海光 DTK 的 HIP 接口
+#include &lt;cstdio&gt; // 打印结果和错误
+#include &lt;cstdlib&gt; // 出错时退出进程
+#include &lt;vector&gt; // 管理主机上的三个数组
+#include &lt;algorithm&gt; // 排序后取中位数
+
+void check(hipError_t e) { // 每次调用 HIP 后检查状态
+    if (e == hipSuccess) return; // 成功时继续
+    std::fprintf(stderr, &quot;%s\n&quot;, hipGetErrorString(e)); // 打印失败原因
+    std::exit(1); // 停止本次测试
+} // 错误处理结束
+
+using Float4 = float __attribute__((ext_vector_type(4))); // 4 个 float 组成 16 字节的向量，支持逐项加法
+__global__ void vector_io(const float* A, const float* B, float* C, int n) { // 每个 GPU 线程执行这里的代码
+    int i = blockIdx.x * blockDim.x + threadIdx.x; // 算出全局线程号
+    if (i &gt;= (n + 3) / 4) return; // 超出最后一组的线程直接结束
+    if (i &lt; n / 4) { // 这一组有完整的四项
+        auto a = reinterpret_cast&lt;const Float4*&gt;(A); // A 按 16 字节对齐的四元组读取
+        auto b = reinterpret_cast&lt;const Float4*&gt;(B); // B 使用相同的分组方式
+        auto c = reinterpret_cast&lt;Float4*&gt;(C); // C 也按四项一组写回
+        Float4 x = __builtin_nontemporal_load(a + i); // 读取 A 的四项，提示近期不会重用
+        Float4 y = __builtin_nontemporal_load(b + i); // 同样读取 B 的四项
+        Float4 z = x + y; // 对应位置做四次加法
+        __builtin_nontemporal_store(z, c + i); // 写回四项并附带同类提示
+    } else { // 末组若不足四项，就逐个处理
+        for (int j = i * 4; j &lt; n; ++j) C[j] = A[j] + B[j]; // 避免访问数组之外
+    } // 完成这一组
+} // 核函数结束
+
+int main(int argc, char**) { // 不带参数时计时，带一个参数时只执行一次以便采集
+    constexpr int n = 64000000; // 每个向量的元素数
+    constexpr int threads = 256; // 每块线程数
+    constexpr int span = threads * 4; // 一个块处理的元素数
+    constexpr int blocks = (n + span - 1) / span; // 向上取整，覆盖最后一项
+    constexpr int rounds = 13, reps = 24; // 测量轮数和每轮调用次数
+    int sets = argc &gt; 1 ? 1 : 8; // 正常计时轮换八组数据，采集时只用一组
+    size_t step = (n + 255u) / 256u * 256u; // 对齐相邻数组的起点，单位是 float
+    size_t bytes = n * sizeof(float); // 单个向量的有效字节数
+    size_t space = step * sets * sizeof(float); // 单个设备缓冲区的总字节数
+    std::vector&lt;float&gt; a(n), b(n), c(n); // 准备 CPU 端输入与校验空间
+    for (int i = 0; i &lt; n; ++i) { // 输入随下标变化，便于检查错位
+        a[i] = (i % 997) * 0.5f; // 初始化第一个向量
+        b[i] = (i % 401) * 0.25f; // 初始化第二个向量
+    } // 输入准备完成
+    float *A, *B, *C; // 保存设备内存地址
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;A), space)); // 分配所有组的 A
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;B), space)); // 分配所有组的 B
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;C), space)); // 提前分配输出，计时不含分配
+    for (int k = 0; k &lt; sets; ++k) { // 将相同输入放入不同的地址
+        check(hipMemcpy(A + k * step, a.data(), bytes, hipMemcpyHostToDevice)); // 上传 A
+        check(hipMemcpy(B + k * step, b.data(), bytes, hipMemcpyHostToDevice)); // 上传 B
+    } // 拷贝在计时前完成
+    auto run = [&amp;](int k) { // 把一次启动封装成可重复调用的操作
+        size_t p = k * step; // 选中第 k 组
+        vector_io&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(A + p, B + p, C + p, n); // 使用默认流启动
+    }; // 定义结束
+    for (int k = 0; k &lt; sets; ++k) run(k); // 预热各组，采集模式只发一次
+    check(hipGetLastError()); // 检查启动配置
+    check(hipDeviceSynchronize()); // 等待预热结束
+    if (argc == 1) { // 仅在正常模式下计时
+        hipEvent_t start, stop; // 用两个设备事件记录时间
+        check(hipEventCreate(&amp;start)); // 创建起点
+        check(hipEventCreate(&amp;stop)); // 创建终点
+        std::vector&lt;double&gt; times(rounds); // 保存每轮单次平均时间
+        for (int r = 0; r &lt; rounds; ++r) { // 重复多轮降低抖动
+            check(hipEventRecord(start)); // 在默认流中插入起点
+            for (int j = 0; j &lt; reps; ++j) run((r + j) % sets); // 轮换输入输出地址
+            check(hipEventRecord(stop)); // 插入终点
+            check(hipGetLastError()); // 检查启动是否成功
+            check(hipEventSynchronize(stop)); // 等待本轮完成
+            float ms; // HIP 返回毫秒
+            check(hipEventElapsedTime(&amp;ms, start, stop)); // 取两个事件的时间差
+            times[r] = ms * 1000.0 / reps; // 换算为单次调用的微秒数
+        } // 全部轮次完成
+        std::sort(times.begin(), times.end()); // 从小到大排序
+        double us = times[rounds / 2]; // 奇数轮的中间值就是中位数
+        std::printf(&quot;%.2f us  %.2f GB/s\n&quot;, us, 12.0 * n / us / 1000); // 每项两读一写共 12 字节
+        check(hipEventDestroy(start)); // 释放起点
+        check(hipEventDestroy(stop)); // 释放终点
+    } // 计时结束
+    check(hipMemcpy(c.data(), C, bytes, hipMemcpyDeviceToHost)); // 取回第一组的全部结果
+    for (int i = 0; i &lt; n; ++i) { // 与 CPU 上的加法逐项核对
+        if (c[i] != a[i] + b[i]) return 2; // 发现错误时返回非零状态
+    } // 校验结束
+    std::puts(&quot;PASS&quot;); // 打印校验通过
+    check(hipFree(A)); // 释放设备输入 A
+    check(hipFree(B)); // 释放设备输入 B
+    check(hipFree(C)); // 释放设备输出 C
+    return 0; // 正常结束
+} // 主程序结束
+SOURCE
+hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 large.hip -o large &amp;&amp; ./large # 运行示例并校验
+)
+</pre>
+  <pre class="source-view" tabindex="0" id="src-5" aria-label="大数组相加 带注释源码">#include &lt;hip/hip_runtime.h&gt; <span class="comment">// 使用海光 DTK 的 HIP 接口</span>
+#include &lt;cstdio&gt; <span class="comment">// 打印结果和错误</span>
+#include &lt;cstdlib&gt; <span class="comment">// 出错时退出进程</span>
+#include &lt;vector&gt; <span class="comment">// 管理主机上的三个数组</span>
+#include &lt;algorithm&gt; <span class="comment">// 排序后取中位数</span>
+
+void check(hipError_t e) { <span class="comment">// 每次调用 HIP 后检查状态</span>
+    if (e == hipSuccess) return; <span class="comment">// 成功时继续</span>
+    std::fprintf(stderr, &quot;%s\n&quot;, hipGetErrorString(e)); <span class="comment">// 打印失败原因</span>
+    std::exit(1); <span class="comment">// 停止本次测试</span>
+} <span class="comment">// 错误处理结束</span>
+
+<span class="core">using Float4 = float __attribute__((ext_vector_type(4))); </span><span class="comment">// 4 个 float 组成 16 字节的向量，支持逐项加法</span>
+__global__ void vector_io(const float* A, const float* B, float* C, int n) { <span class="comment">// 每个 GPU 线程执行这里的代码</span>
+    int i = blockIdx.x * blockDim.x + threadIdx.x; <span class="comment">// 算出全局线程号</span>
+    if (i &gt;= (n + 3) / 4) return; <span class="comment">// 超出最后一组的线程直接结束</span>
+    if (i &lt; n / 4) { <span class="comment">// 这一组有完整的四项</span>
+<span class="core">        auto a = reinterpret_cast&lt;const Float4*&gt;(A); </span><span class="comment">// A 按 16 字节对齐的四元组读取</span>
+<span class="core">        auto b = reinterpret_cast&lt;const Float4*&gt;(B); </span><span class="comment">// B 使用相同的分组方式</span>
+<span class="core">        auto c = reinterpret_cast&lt;Float4*&gt;(C); </span><span class="comment">// C 也按四项一组写回</span>
+<span class="core">        Float4 x = __builtin_nontemporal_load(a + i); </span><span class="comment">// 读取 A 的四项，提示近期不会重用</span>
+<span class="core">        Float4 y = __builtin_nontemporal_load(b + i); </span><span class="comment">// 同样读取 B 的四项</span>
+<span class="core">        Float4 z = x + y; </span><span class="comment">// 对应位置做四次加法</span>
+<span class="core">        __builtin_nontemporal_store(z, c + i); </span><span class="comment">// 写回四项并附带同类提示</span>
+    } else { <span class="comment">// 末组若不足四项，就逐个处理</span>
+        for (int j = i * 4; j &lt; n; ++j) C[j] = A[j] + B[j]; <span class="comment">// 避免访问数组之外</span>
+    } <span class="comment">// 完成这一组</span>
+} <span class="comment">// 核函数结束</span>
+
+int main(int argc, char**) { <span class="comment">// 不带参数时计时，带一个参数时只执行一次以便采集</span>
+<span class="core">    constexpr int n = 64000000; </span><span class="comment">// 每个向量的元素数</span>
+<span class="core">    constexpr int threads = 256; </span><span class="comment">// 每块线程数</span>
+    constexpr int span = threads * 4; <span class="comment">// 一个块处理的元素数</span>
+    constexpr int blocks = (n + span - 1) / span; <span class="comment">// 向上取整，覆盖最后一项</span>
+    constexpr int rounds = 13, reps = 24; <span class="comment">// 测量轮数和每轮调用次数</span>
+    int sets = argc &gt; 1 ? 1 : 8; <span class="comment">// 正常计时轮换八组数据，采集时只用一组</span>
+    size_t step = (n + 255u) / 256u * 256u; <span class="comment">// 对齐相邻数组的起点，单位是 float</span>
+    size_t bytes = n * sizeof(float); <span class="comment">// 单个向量的有效字节数</span>
+    size_t space = step * sets * sizeof(float); <span class="comment">// 单个设备缓冲区的总字节数</span>
+    std::vector&lt;float&gt; a(n), b(n), c(n); <span class="comment">// 准备 CPU 端输入与校验空间</span>
+    for (int i = 0; i &lt; n; ++i) { <span class="comment">// 输入随下标变化，便于检查错位</span>
+        a[i] = (i % 997) * 0.5f; <span class="comment">// 初始化第一个向量</span>
+        b[i] = (i % 401) * 0.25f; <span class="comment">// 初始化第二个向量</span>
+    } <span class="comment">// 输入准备完成</span>
+    float *A, *B, *C; <span class="comment">// 保存设备内存地址</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;A), space)); <span class="comment">// 分配所有组的 A</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;B), space)); <span class="comment">// 分配所有组的 B</span>
+    check(hipMalloc(reinterpret_cast&lt;void**&gt;(&amp;C), space)); <span class="comment">// 提前分配输出，计时不含分配</span>
+    for (int k = 0; k &lt; sets; ++k) { <span class="comment">// 将相同输入放入不同的地址</span>
+        check(hipMemcpy(A + k * step, a.data(), bytes, hipMemcpyHostToDevice)); <span class="comment">// 上传 A</span>
+        check(hipMemcpy(B + k * step, b.data(), bytes, hipMemcpyHostToDevice)); <span class="comment">// 上传 B</span>
+    } <span class="comment">// 拷贝在计时前完成</span>
+    auto run = [&amp;](int k) { <span class="comment">// 把一次启动封装成可重复调用的操作</span>
+        size_t p = k * step; <span class="comment">// 选中第 k 组</span>
+<span class="core">        vector_io&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(A + p, B + p, C + p, n); </span><span class="comment">// 使用默认流启动</span>
+    }; <span class="comment">// 定义结束</span>
+    for (int k = 0; k &lt; sets; ++k) run(k); <span class="comment">// 预热各组，采集模式只发一次</span>
+    check(hipGetLastError()); <span class="comment">// 检查启动配置</span>
+    check(hipDeviceSynchronize()); <span class="comment">// 等待预热结束</span>
+    if (argc == 1) { <span class="comment">// 仅在正常模式下计时</span>
+        hipEvent_t start, stop; <span class="comment">// 用两个设备事件记录时间</span>
+        check(hipEventCreate(&amp;start)); <span class="comment">// 创建起点</span>
+        check(hipEventCreate(&amp;stop)); <span class="comment">// 创建终点</span>
+        std::vector&lt;double&gt; times(rounds); <span class="comment">// 保存每轮单次平均时间</span>
+        for (int r = 0; r &lt; rounds; ++r) { <span class="comment">// 重复多轮降低抖动</span>
+            check(hipEventRecord(start)); <span class="comment">// 在默认流中插入起点</span>
+            for (int j = 0; j &lt; reps; ++j) run((r + j) % sets); <span class="comment">// 轮换输入输出地址</span>
+            check(hipEventRecord(stop)); <span class="comment">// 插入终点</span>
+            check(hipGetLastError()); <span class="comment">// 检查启动是否成功</span>
+            check(hipEventSynchronize(stop)); <span class="comment">// 等待本轮完成</span>
+            float ms; <span class="comment">// HIP 返回毫秒</span>
+            check(hipEventElapsedTime(&amp;ms, start, stop)); <span class="comment">// 取两个事件的时间差</span>
+            times[r] = ms * 1000.0 / reps; <span class="comment">// 换算为单次调用的微秒数</span>
+        } <span class="comment">// 全部轮次完成</span>
+        std::sort(times.begin(), times.end()); <span class="comment">// 从小到大排序</span>
+        double us = times[rounds / 2]; <span class="comment">// 奇数轮的中间值就是中位数</span>
+        std::printf(&quot;%.2f us  %.2f GB/s\n&quot;, us, 12.0 * n / us / 1000); <span class="comment">// 每项两读一写共 12 字节</span>
+        check(hipEventDestroy(start)); <span class="comment">// 释放起点</span>
+        check(hipEventDestroy(stop)); <span class="comment">// 释放终点</span>
+    } <span class="comment">// 计时结束</span>
+    check(hipMemcpy(c.data(), C, bytes, hipMemcpyDeviceToHost)); <span class="comment">// 取回第一组的全部结果</span>
+    for (int i = 0; i &lt; n; ++i) { <span class="comment">// 与 CPU 上的加法逐项核对</span>
+        if (c[i] != a[i] + b[i]) return 2; <span class="comment">// 发现错误时返回非零状态</span>
+    } <span class="comment">// 校验结束</span>
+    std::puts(&quot;PASS&quot;); <span class="comment">// 打印校验通过</span>
+    check(hipFree(A)); <span class="comment">// 释放设备输入 A</span>
+    check(hipFree(B)); <span class="comment">// 释放设备输入 B</span>
+    check(hipFree(C)); <span class="comment">// 释放设备输出 C</span>
+    return 0; <span class="comment">// 正常结束</span>
+} <span class="comment">// 主程序结束</span>
+</pre>
+  <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
+  <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 large.hip -o large &amp;&amp; ./large</pre>
+ </div>
  <div class="opt-context">
-  <p class="insight"><span>V3 相对 V0 的加速比为 <strong>4.13×</strong>，有效带宽比 <code>torch.add</code> 高 <strong>1.3%</strong>，达到大数组相加实测值的 <strong>94%</strong>。</span></p>
+  <p class="insight"><span>同样一千万项，V0 用了 291.87 微秒，V3 只用 <strong>70.72 微秒</strong>。加速比为 <strong>4.13×</strong>，带宽达到大数组实测值的 <strong>94%</strong>。</span></p>
   <details>
    <summary>展开看 V0–V3 的活跃束数、访存吞吐和实验方法</summary>
    <p><strong>怎样读这张表？</strong>　活跃束数表示每个 CU 平均有多少束已经驻留、尚未结束，其中也包括等数据的束。吞吐按 L2 缓存与芯片互连（Fabric）之间每秒读写的字节数计算，单位为 GB/s。</p>
@@ -907,37 +2066,81 @@ nav{gap:clamp(12px,1.9vw,30px)}
      <tr><th scope="row">V3</th><td>4</td><td>32.64</td><td class="extra-metric">1,138.97</td><td class="extra-metric">569.48</td><td>1,708.45</td><td>0.11%</td></tr>
     </tbody>
    </table>
-   <p><strong>V0 → V1</strong>　同一个核函数，块数从 78,125 减到 39,063。XCompute 给出的每 CU 理论上限从 32 束变为 40 束，实际平均活跃束数从 8.16 增至 19.41。某些束等数据时，调度器更有机会找到就绪的束。两版都执行了 468,750 条向量访存指令，7 轮读写吞吐分别为 411–413 和 807–813 GB/s。结果符合这个解释，块数变化也可能影响耗时。</p>
-   <p><strong>V1 → V2</strong>　把连续四项打包，两条读指令加一条写指令就能搬完四项。分析器记录的读指令从 312,500 降至 78,126 条，写指令从 156,250 降至 39,063 条。三个数组的起始地址需 16 字节对齐，末尾不足四项时逐项处理。</p>
-   <p><strong>V2 → V3</strong>　V2 的 L2 命中率只有 0.14%，说明很少能直接从 L2 读到数据。加入缓存提示后，两版每次仍各读约 80 MB、写约 40 MB。两版读写吞吐范围有重叠（1,674–1,705 与 1,693–1,720 GB/s），用下述独立计时判断这点小幅收益。</p>
-   <p><strong>采集</strong>　30 节点的设备 0。每轮开始前确认计算占用为 0%，用 XCompute 4.9.1 单独采集 7 轮，表中各列取中位数。读写合计先逐轮相加。上方柱图按逻辑数据量和独立计时计算，所以数值与表中的硬件吞吐略有不同。</p>
+   <p><strong>V1　为什么活跃束数变成 2.38 倍？</strong>　两版用同一段机器代码，块数从 78,125 减至 39,063。按采集期间的耗时（291.04 和 147.68 微秒）折算，整个设备每微秒派发约 268 和 265 个块。每块从 2 束增到 4 束，束的派发速率升到 1.97 倍。V1 末块多派的 2 束跳过了读写。</p>
+   <p>一束从进入 CU 到结束，等待数据也算活跃。用平均活跃束数除以每个 CU 每微秒接收的束数，估算每束平均停留时间从 0.97 增至 1.17 微秒。进入得更快、停留得更久，合起来约为 <strong>1.97 × 1.21 ≈ 2.38 倍</strong>。这是对测量结果的拆解，单凭这些值还不能断定派发是唯一瓶颈。</p>
+   <p><strong>V2　指令少了，字节没少。</strong>　每块仍为 256 个线程，每个线程从算一项改成算四项。四个相邻 float 放在 16 字节对齐的地址上。向量读指令从 312,500 减至 78,126，写指令从 156,250 减至 39,063。这里数的是按束执行的访存指令。剩下不足四项时，示例逐项处理。</p>
+   <p><strong>V3　怎样判断小幅收益？</strong>　V2 与 V3 的读写指令条数相同。分析器记录的吞吐范围有重叠，独立计时中 V3 在 25 轮里每轮都比 V2 快。缓存提示可能减少无效缓存占用，但这组数据没有直接测到缓存替换次数。</p>
+   <p><strong>采集</strong>　每轮开始前确认同一设备的计算占用为 0%，用 XCompute 4.9.1 单独采集 7 轮，表中各列取中位数。读写合计先逐轮相加。上方柱图按逻辑数据量和独立计时计算，所以数值与表中的硬件吞吐略有不同。</p>
    <p><strong>计时</strong>　同一 gfx938 设备，DCC 26.04，PyTorch 2.11.0（HIP 7.2）。V0–V3 与 torch.add 共用一条流和 8 套轮换的 A/B/C（约 960 MB）。预热后交替测 25 轮，每轮每版用 HIP 事件计时 32 次，取各轮单次平均耗时的中位数。差值与比值用未舍入的数据计算。torch.add 使用 eager 模式。输出预先分配，不计主机拷贝。</p>
    <p><strong>边界</strong>　V1 启动 39,063 × 256 个线程，多出的 128 个线程跳过读写。各版逐项比对 CPU 结果，另测 9,999,997 项的尾部及输出区外哨兵。</p>
    <p><strong>参照</strong>　同设备的 6,400 万项相加按 768 MB 计，轮换大缓冲区，每个候选测 13 轮、每轮 24 次。同设备流式复制为 1,805 GB/s，按一次读、一次写计算。</p>
-   <p><strong>其他尝试</strong>　每块 256 线程时，另测 9 轮、每轮 24 次，float2 为 1,570 GB/s，float4 加网格步进为 1,666 GB/s。上方柱图的 25 轮计时中，V3 每轮都快于 V2 和 torch.add。</p>
+   <p><strong>其他尝试</strong>　每块 256 线程时，另测 9 轮、每轮 24 次，float2 为 1,570 GB/s，float4 加网格步进为 1,666 GB/s。独立示例沿用对应的计算方法，方便单独运行和校验。图中数值来自原始对照实验，复现时请保证输入规模、设备和测量条件一致。</p>
   </details>
  </div>
  <div class="foot">
-  <a class="next" href="#qa">Q&amp;A · 为什么 V1 更快？ <span>→</span></a>
+  <a class="next" href="#summary">本节总结 <span>→</span></a>
  </div>
 </div></section>
-
-<section id="qa"><div class="wrap">
+<section id="summary"><div class="wrap">
  <div>
-  <div class="tag">10 / 10　 Q&amp;A</div>
-  <h2>做加法的 warp 一样多，为什么 V1 比 V0 快？</h2>
-  <p class="lead">同样用 156,250 束做加法，V1 每个 CU 能同时驻留的块更少，<strong>但每块的束数翻倍，实际活跃的束也更多。</strong></p>
+  <div class="tag">10 / 10　 课程总结</div>
+  <h2>从一项加法，看懂 GPU 怎么分工</h2>
+  <p class="lead">先看谁来算，再看有多少工作能一起推进，最后看每条指令能搬多少数据。</p>
  </div>
- <div class="paper answer">
-  <p><strong>V0</strong>　每块 128 个线程，分成 2 束。XCompute 给出的每个 CU 理论上限是 32 束，最多同时驻留 <strong>32 ÷ 2 = 16&nbsp;个块</strong>。</p>
-  <p><strong>V1</strong>　每块 256 个线程，分成 4 束。每个 CU 的理论上限是 40 束，最多同时驻留 <strong>40 ÷ 4 = 10&nbsp;个块</strong>。</p>
-  <p><b>运行时呢？</b>　这次 7 轮实测，每个 CU 的平均活跃束数取中位数，V0 为 <strong>8.16 束</strong>，V1 为 <strong>19.41 束</strong>。同一个块里的束可能先后结束，单看活跃束数，无法还原每一刻驻留了几个块。</p>
-  <p>一束在等 A 和 B 的数据时，调度器有更多机会找到另一束先读数据或做加法。实测读写吞吐从 412 增至 813 GB/s，同样读写 120 MB，<strong>用时从 291.87&nbsp;微秒降到 147.60&nbsp;微秒</strong>。</p>
-  <p class="minor">按实际启动数算，V0 有 156,250 束，V1 有 156,252 束。V1 最后一块多出的 2 束没有对应的元素，跳过读写和加法。</p>
+ <div class="recap">
+  <article>
+   <h3><span>01</span> 同一个下标，两种分工</h3>
+   <p>一个 CPU 线程在循环中依次取下标。GPU 把下标分给许多线程，每个线程负责自己的位置。各项互不依赖，所以可以并行计算。</p>
+   <p>这台设备有 <strong>64 个 CU</strong>。每 64 个线程组成一束（warp，也叫 wavefront）。一束等待读取结果时，调度器可以选择另一束先执行。</p>
+  </article>
+  <article>
+   <h3><span>02</span> 一个 CU 能容纳多少工作？</h3>
+   <p>对本例每块含多束的配置，XCompute 给出两道上限，<strong>每 CU 最多 16 个块、40 束</strong>。块要整块放入，还要有足够的寄存器和共享内存。</p>
+   <p>V0 每块 2 束，先满 16 个块，共 32 束。V1 每块 4 束，放入 10 个块就满 40 束。实测平均活跃的是 <strong>8.16 束和 19.41 束</strong>。</p>
+  </article>
+  <article>
+   <h3><span>03</span> 让每次读写搬得更多</h3>
+   <p>V2 把四个连续的 float 打包。<code>global_load_dwordx4</code> 和 <code>global_store_dwordx4</code> 让每个有效线程一次读或写 <strong>16 字节</strong>。</p>
+   <p>相同的 120 MB，用约四分之一的访存指令就能搬完。地址计算和指令开销减少，更多时间可以用来传数据。四个结果仍要分别相加。</p>
+  </article>
+  <article>
+   <h3><span>04</span> 一次性数据，少占缓存</h3>
+   <p>V3 用 <code>__builtin_nontemporal_load</code> 和 <code>__builtin_nontemporal_store</code> 提示近期不会重用数据。本次编译在向量读写指令上加了 <strong><code>glc slc</code></strong> 修饰。</p>
+   <p>硬件可调整缓存策略，减少一次性数据挤走有用数据的机会。提示不保证绕过所有缓存。本例只省了 <strong>0.70 微秒</strong>，其他场景要重新测量。</p>
+  </article>
  </div>
- <div class="foot">
-  <a class="next" href="#intro">回到开头 <span>↑</span></a>
- </div>
+ <details class="lesson-fold">
+  <summary>实际驻留数为什么会变？</summary>
+  <div class="fold-body">
+   <p><b>能放多少</b>　把每块线程数除以 64 并向上取整，得到每块的束数。把 CU 的束容量除以每块束数并向下取整，再与块数、向量寄存器（VGPR）、标量寄存器（SGPR）和共享内存（LDS）的块数限制取最小值。</p>
+   <p><b>实际有多少</b>　还要看总共派了多少块、派发有多快，以及先到的束多久结束。块刚开始进入 CU 或最后几批陆续完成时，空位可能来不及补上。等数据的束仍算活跃，但此时不一定能执行下一条指令。</p>
+   <p><b>为什么不能直接反推块数</b>　同一块里的束可能先后结束。只要还有一束没完成，块就可能仍在驻留。平均活跃束数除以每块的束数，无法得到准确的驻留块数。</p>
+  </div>
+ </details>
+ <details class="lesson-fold" id="xcu-guide">
+  <summary>用 XCompute 复查驻留上限、活跃束数和机器指令</summary>
+  <div class="fold-body">
+   <p><b>第一步　准备程序。</b>在上一节复制 V1 的终端命令，运行后进入它打印的目录。以下采用 XCompute 4.9.1，设备 0 需空闲。可换成其他 HIP 示例的程序名。加上 <code>profile</code> 参数时，示例只启动一次向量相加。</p>
+   <div class="toolrow"><b>Bash · 采集 V1</b><button class="copy" data-copy="xcu-cmd">复制命令</button></div>
+   <pre class="terminal" tabindex="0" id="xcu-cmd">xcu=/opt/dtk/XCompute-Light-4.9.1/bin/xcu  # 指向本机分析器
+out=$(mktemp -d)  # 新建一个报告目录
+"$xcu" profile --devices 0 -K vector_io -S occupancy,scheduler_statistics,memory_workload,memory_chart,instruction_statistics --isa -F csv -D "$out/run" ./v1 profile  # 采集计数器和指令
+find "$out" -name 'xcd_0.csv' -o -name 'dispatch_summary.csv'  # 找到指标和耗时
+find "$out" -path '*/isa/*.csv'  # 找到机器指令清单</pre>
+   <p><b>第二步　读懂指标。</b>打开该次启动对应的 <code>metrics/xcd_0.csv</code>。表中的 TG（thread group）就是线程块。这里列出原实验 V0 和 V1 的结果，单次采集会有波动。</p>
+   <table class="measure"><thead><tr><th>原始字段</th><th>怎么读</th></tr></thead><tbody>
+    <tr><td>thread group limit CU(no single-wave TG)</td><td>对多束块，CU 的块数上限为 16。</td></tr>
+    <tr><td>thread group limit waves / VGPR / SGPR / LDS</td><td>分别看这四行。仅按束容量可放 20 / 10 块，综合所有限制后为 16 / 10 块。</td></tr>
+    <tr><td>theoretical active waves per CU</td><td>每个 CU 最多可驻留 32 / 40 束。</td></tr>
+    <tr><td>achieved active waves per CU</td><td>每个 CU 平均活跃 8.16 / 19.41 束。这里没有逐时刻的驻留块数。</td></tr>
+    <tr><td>Dispatched Workgroups<br>Dispatched Wavefronts</td><td>整个设备累计派发的块数和束数。分别除以同次采集耗时，得到平均派发速率。</td></tr>
+    <tr><td>Reached CU Workgroup Limit<br>Reached CU Wavefront Limit</td><td>检查是否因块数或束数达到上限而受阻。两项在两版中都显示 0.00%。</td></tr>
+    <tr><td>TD-Load Instr / TD-Store Instr<br>L2_Fabric-Rd BW / L2_Fabric-Wr BW</td><td>前两项相加得到向量读写指令数，后两项相加得到 L2 与芯片互连之间的读写吞吐。</td></tr>
+   </tbody></table>
+   <p><b>第三步　核对指令。</b>打开 <code>isa/</code> 下对应的 CSV，查看 <code>Opcode</code> 和 <code>Operands</code>。V1 搜 <code>global_load_dword</code>，V2 看有没有 <code>x4</code>，V3 再看读写指令末尾有没有 <code>glc slc</code>。采集结果用于解释原因，正式计时请关闭分析器。</p>
+  </div>
+ </details>
+ <div class="foot"><a class="next" href="#intro">回到开头 <span>↑</span></a></div>
 </div></section>
 </main>
 <script>
@@ -1036,7 +2239,8 @@ pickers.forEach(field=>{
     cell.onkeydown=e=>{
       if (pages[currentPage()] !== grid.closest("section") || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
       const width=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-      const d=({ArrowLeft:-1,ArrowRight:1,ArrowUp:-width,ArrowDown:width})[e.key];
+      if(e.target.closest('.source-view,.terminal'))return;
+  const d=({ArrowLeft:-1,ArrowRight:1,ArrowUp:-width,ArrowDown:width})[e.key];
       if(!d)return;
       e.preventDefault();
       e.stopPropagation();
@@ -1233,49 +2437,165 @@ residencySteps.forEach((button,index)=>{
 });
 
 const optimizationVersions=[
-  {
-    title:'V0 · 每线程算一项',
-    motive:'先量出最简单的连续读写要多久，后面每次只改一处，才能看出哪一步有用。',
-    change:'每块 128 个线程，每个线程处理一项。相邻线程读写相邻地址。',
-    rows:[['线程 0','A[0] + B[0]','写 C[0]'],['线程 1','A[1] + B[1]','写 C[1]']],
-    snippet:'if (i < n) C[i] = A[i] + B[i];',
-    result:'291.87 µs · 有效带宽 411 GB/s'
-  },
-  {
-    title:'V1 · 每块从 128 增到 256 个线程',
-    motive:'有的束在等数据。如果一个 CU 里有更多束，调度器就更有机会选到能继续执行的束。',
-    change:'每块从 2 束增到 4 束，核函数不变。每个 CU 平均多了约 11 束，读写吞吐接近翻倍。',
-    labels:true,
-    rows:[['实测','活跃束 / CU','读写吞吐'],['V0','8.16 束','412.32 GB/s'],['V1','19.41 束','812.58 GB/s']],
-    snippet:'XCompute · L2 ↔ Fabric · 7 轮中位数',
-    result:'147.60 µs · 813 GB/s · 较 V0 提升 97.7%'
-  },
-  {
-    title:'V2 · 每线程打包处理四项',
-    motive:'V1 每算一项就要读两次、写一次。能不能用同样三条指令搬四项？',
-    change:'每块仍用 256 个线程。每个线程用 float4 分两次读入 A、B 各四项，算完一次写回。总量仍是 120 MB。',
-    rows:[['线程 0','A[0–3] + B[0–3]','写 C[0–3]'],['线程 1','A[4–7] + B[4–7]','写 C[4–7]']],
-    snippet:'实测读写指令合计　468,750 → 117,189 条（约 1/4）',
-    result:'71.42 µs · 1,680 GB/s · 较 V1 提升 106.7%'
-  },
-  {
-    title:'V3 · 加入非临时访问提示',
-    motive:'每项只用一次，V2 的 L2 缓存命中率仅 0.14%。少占用缓存，能再省一点时间吗？',
-    change:'保留 float4 和块大小，给读写加上短期内不会复用数据的提示。用关闭分析器的计时判断收益。',
-    rows:[['V2','默认读写','71.42 µs'],['V3','加缓存提示','70.72 µs']],
-    snippet:'__builtin_nontemporal_load / __builtin_nontemporal_store',
-    result:'每次省 0.70 µs · 1,697 GB/s · 较 V2 提升 1.0%'
-  },
-  {
-    title:'torch.add · PyTorch 2.11.0',
-    motive:'比最初的写法快了四倍，和直接用 PyTorch 相比，手写代码能省多少时间？',
-    change:'在同一条流上交替测量。两边使用同一批输入，都提前分配好输出 C。',
-    rows:[['Torch','1,674 GB/s','71.66 µs'],['V3','1,697 GB/s','70.72 µs']],
-    snippet:'torch.add(A, B, out=C)',
-    result:'V3 每次少用 0.95 µs · 有效带宽高 1.3%'
-  }
+ {
+  "tag": "V0 基线",
+  "bw": "411",
+  "title": "V0　一个线程算一项",
+  "motive": "先测最直接的写法。每个线程只做一次加法，大部分工作是把数据读进来、写回去。",
+  "change": "每块 128 个线程，分成 2 束。相邻线程访问连续地址，78,125 个块刚好覆盖一千万项。",
+  "rows": [
+   [
+    "线程 0",
+    "A[0] + B[0]",
+    "写 C[0]"
+   ],
+   [
+    "线程 1",
+    "A[1] + B[1]",
+    "写 C[1]"
+   ]
+  ],
+  "snippet": "C[i] = A[i] + B[i];",
+  "result": "291.87 µs　·　411 GB/s",
+  "labels": false
+ },
+ {
+  "tag": "V1 增大块",
+  "bw": "813",
+  "title": "V1　一次派发带来更多线程束",
+  "motive": "V0 每个 CU 最多能放 32 束，平均却只有 8.16 束。能让一束等数据时，其他束先干活吗？",
+  "change": "每块从 128 增到 256 个线程。派发块的速度几乎不变，每块却能送入 4 束，原来只有 2 束。更多读请求可以同时等待返回，读写吞吐接近翻倍。",
+  "rows": [
+   [
+    "版本",
+    "块 / 微秒",
+    "束 / 微秒"
+   ],
+   [
+    "V0",
+    "268",
+    "537"
+   ],
+   [
+    "V1",
+    "265",
+    "1,058"
+   ]
+  ],
+  "snippet": "每 CU 平均活跃束数　8.16 → 19.41",
+  "result": "147.60 µs　·　813 GB/s　·　相对 V0 加速 1.98×",
+  "labels": true
+ },
+ {
+  "tag": "V2 向量读写",
+  "bw": "1,680",
+  "title": "V2　一条指令搬四个数",
+  "motive": "V1 每个线程要读 A、读 B、写 C。能让这三条访存指令一次处理四项吗？",
+  "change": "每块仍用 256 个线程。每线程连续读入两组 float4，逐项相加后整组写回。读写量仍是 120 MB，访存指令只剩约四分之一，发指令和算地址的开销随之减少。",
+  "rows": [
+   [
+    "每线程",
+    "读取 A 和 B",
+    "写回 C"
+   ],
+   [
+    "V1",
+    "各 1 项",
+    "1 项"
+   ],
+   [
+    "V2",
+    "各 4 项",
+    "4 项"
+   ]
+  ],
+  "snippet": "向量访存指令　468,750 → 117,189 条",
+  "result": "71.42 µs　·　1,680 GB/s　·　相对 V1 加速 2.07×",
+  "labels": true
+ },
+ {
+  "tag": "V3 缓存提示",
+  "bw": "1,697",
+  "title": "V3　告诉硬件数据只用一次",
+  "motive": "V2 的 L2 命中率只有 0.14%。刚读过的数据很少再用，值得一直留在缓存里吗？",
+  "change": "保留四项一组的读写，增加非临时访问提示。硬件可以减少对这批数据的缓存保留，少占用缓存空间。这次收益很小，读写量和指令数都没变。",
+  "rows": [
+   [
+    "版本",
+    "L2 命中率",
+    "耗时"
+   ],
+   [
+    "V2",
+    "0.14%",
+    "71.42 µs"
+   ],
+   [
+    "V3",
+    "0.11%",
+    "70.72 µs"
+   ]
+  ],
+  "snippet": "向量读写指令增加 glc slc 修饰",
+  "result": "70.72 µs　·　1,697 GB/s　·　带宽提高 1.0%",
+  "labels": true
+ },
+ {
+  "tag": "torch.add",
+  "bw": "1,674",
+  "title": "torch.add　和框架比一比",
+  "motive": "从 V0 到 V3 快了四倍。对已有 PyTorch 程序，改成手写核函数还有多少收益？",
+  "change": "让两者使用相同的输入、同一条流，提前分配好输出 C。torch.add 直接把结果写到 C，计时不含创建张量的开销。",
+  "rows": [
+   [
+    "版本",
+    "带宽 GB/s",
+    "耗时"
+   ],
+   [
+    "Torch",
+    "1,674",
+    "71.66 µs"
+   ],
+   [
+    "V3",
+    "1,697",
+    "70.72 µs"
+   ]
+  ],
+  "snippet": "torch.add(A, B, out=C)",
+  "result": "本次 V3 省 0.95 µs，带宽高 1.3%",
+  "labels": true
+ },
+ {
+  "tag": "大数组相加",
+  "bw": "1,810",
+  "title": "大数组　为什么带宽更高？",
+  "motive": "沿用 V3 的核函数，将长度增到 6,400 万项，看看连续读写更久时能达到多高的带宽。",
+  "change": "数据量增至 6.4 倍，耗时只增至约 6 倍。更多块能持续供给工作，启动和最后几批块收尾的开销也能摊到更多元素上。这是可能的解释，未单独测量各段耗时。",
+  "rows": [
+   [
+    "规模",
+    "读写总量",
+    "耗时"
+   ],
+   [
+    "V3",
+    "120 MB",
+    "70.72 µs"
+   ],
+   [
+    "大数组",
+    "768 MB",
+    "424.31 µs"
+   ]
+  ],
+  "snippet": "每百万项耗时　7.07 → 6.63 µs",
+  "result": "1,810 GB/s　·　带宽高 6.7%，总用时更长",
+  "labels": true
+ }
 ];
-const optimizationButtons=all('.opt-steps button');
+const optimizationButtons=all('.opt-choice .opt-row');
 function showVersion(index){
   choose(optimizationButtons,index);
   const version=optimizationVersions[index];
@@ -1298,7 +2618,71 @@ function showVersion(index){
   });
   $('#opt-map').replaceChildren(...rows);
 }
-optimizationButtons.forEach((button,index)=>button.onclick=()=>showVersion(index));
+const codeButtons=all('.code-open');
+const panels=all('.code-panel');
+function codePanel(index){
+  codeButtons.forEach((b,i)=>{
+    b.setAttribute('aria-expanded',String(i===index));
+    panels[i].hidden=i!==index;
+  });
+}
+optimizationButtons.forEach((button,index)=>{
+  button.onclick=()=>{
+    showVersion(index);
+    if(panels[index].hidden)codePanel(-1);
+    if(matchMedia('(max-width:960px)').matches && $('#opt-detail').getBoundingClientRect().top>innerHeight-110){
+      $('#opt-detail').scrollIntoView({block:'start'});
+    }
+  };
+  codeButtons[index].onclick=()=>{
+    const opening=panels[index].hidden;
+    showVersion(index);
+    codePanel(opening?index:-1);
+    if(opening){
+      panels[index].scrollIntoView({block:'start'});
+      panels[index].querySelector('.copy').focus({preventScroll:true});
+    }
+  };
+  panels[index].querySelector('.close-src').onclick=()=>{
+    codePanel(-1);
+    $('#optimize').scrollIntoView({block:'start'});
+    codeButtons[index].focus({preventScroll:true});
+  };
+  const src=panels[index].querySelector('.source-view');
+  const save=panels[index].querySelector('.save-src');
+  save.href=URL.createObjectURL(new Blob([src.textContent],{type:'text/plain;charset=utf-8'}));
+});
+function selectAndCopy(text){
+  const box=document.createElement('textarea');
+  box.value=text;
+  box.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0';
+  const active=document.activeElement;
+  document.body.append(box);
+  box.focus({preventScroll:true});
+  box.select();
+  let ok=false;
+  try {ok=document.execCommand('copy')} catch(e) {}
+  box.remove();active.focus({preventScroll:true});
+  return ok;
+}
+all('[data-copy]').forEach(button=>{
+  const label=button.textContent;
+  let timer;
+  button.onclick=async()=>{
+    const target=document.getElementById(button.dataset.copy);
+    const text=target.textContent;
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){ok=selectAndCopy(text)}
+    if(!ok){
+      target.hidden=false;
+      const range=document.createRange();range.selectNodeContents(target);
+      const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+    }
+    button.textContent=ok?'已复制':'已选中，请手动复制';
+    clearTimeout(timer);
+    timer=setTimeout(()=>button.textContent=label,2200);
+  };
+});
 showVersion(0);
 
 const links=all('nav a');
@@ -1326,6 +2710,7 @@ addEventListener('pageshow',markPage);
 addEventListener('hashchange',markPage);
 addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  if(e.target.closest('.source-view,.terminal'))return;
   const d=({ArrowLeft:-1,ArrowRight:1,PageUp:-1,PageDown:1})[e.key];
   if(!d)return;
   const activePage=currentPage();
