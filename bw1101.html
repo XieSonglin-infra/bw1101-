@@ -616,9 +616,10 @@ header .screen span{display:none}
 .grouping,.tasks,.bench,.outcome{display:flex;flex-direction:column;justify-content:space-between;gap:1em;min-width:0;padding:clamp(20px,2vw,32px)}
 .grouping h3,.bench h3,.tasks h3,.outcome h3{font-size:1.2em;line-height:1.4}
 .segments{display:grid;gap:6px;grid-template-rows:repeat(4,1fr)}
-.segments div,.group-numbers>div,.calc{background:var(--bg);border-radius:8px}
-.segments div{display:flex;justify-content:space-between;padding:.34em .8em}
-.segments .target,.alt b,.alt div,.alt div b{color:#075e50;background:var(--mint)}
+.segments button,.group-numbers>div,.calc{background:var(--bg);border-radius:8px}
+.segments button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.segments button{display:flex;justify-content:space-between;padding:.34em .8em}
+.segments button[aria-pressed=true],.alt b,.alt div,.alt div b{color:#075e50;background:var(--mint)}
 #groups-eqn{font-weight:600;color:var(--blue)}
 .group-numbers,.stream{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .group-numbers>div{background:#203d62;color:#d7e6ff;padding:1em 0;font-size:.9em}
@@ -825,19 +826,19 @@ header .screen span{display:none}
  <p class="lead">下标告诉线程该算哪一项。硬件分配任务时，可以把一组线程一起交给一个计算单元，不同组可以交给不同的计算单元。这一组叫<strong>线程块</strong>。</p></div>
  <div class="group-grid">
   <div class="paper grouping">
-   <div class="caption">把 16,384 项切成等长的段</div>
-   <div class="steps" id="group-width" aria-label="选择每块线程数"><button aria-pressed="true">256 线程</button><button aria-pressed="false">128 线程</button></div>
-   <div class="segments" aria-label="前几个块和 256 号元素的位置"></div>
-   <p id="groups-eqn"></p>
+   <div class="caption">每块 256 个线程，各算一项</div>
+   <p class="minor">点选前四个块，查看每块负责的第一项。</p>
+   <div class="segments" role="group" aria-label="线程块和对应的数组下标"></div>
+   <p id="groups-eqn">64 个块 × 256 个线程 = 16,384 个线程</p>
   </div>
-  <div class="dark grouping">
-   <h3>盯住同一个位置 <span class="sum">C[256]</span></h3>
-   <div class="group-numbers" aria-live="polite"><div>块号<b id="group-id"></b></div><div>每块线程数<b id="group-size"></b></div><div>块内线程号<b>0</b></div></div>
-   <p id="group-formula"></p>
-   <p>块内从 0 编号。用块号算出起点，再加上块内编号。</p>
+  <div class="dark grouping" aria-live="polite">
+   <h3>这个块从 <span class="sum" id="group-first">C[256]</span> 开始</h3>
+   <div class="group-numbers"><div>块号<b id="group-id">1</b></div><div>每块线程数<b>256</b></div><div>块内线程号<b>0</b></div></div>
+   <p id="group-formula">1 × 256 + 0 = 256</p>
+   <p>块内线程从 0 编号。块号乘以 256，就是该块的起始下标。</p>
   </div>
  </div>
- <p class="insight"><span>两种分法都算得对。区别是每次分出去的工作有多少。先用每块 256 个线程，后面再实测哪种更快。</span></p>
+ <p class="insight"><span>0 号块的 255 号线程算 <strong>C[255]</strong>，1 号块的 0 号线程算 <strong>C[256]</strong>。</span></p>
  <div class="foot"><a class="next" href="#gpu">把分工写成代码 <span>→</span></a></div>
 </div></section>
 <section id="gpu"><div class="wrap">
@@ -2941,25 +2942,22 @@ function showVersion(index){
   });
   $('#opt-map').replaceChildren(...rows);
 }
-// 同一个全局下标可用不同的块大小表示。
-const groupControls=all('#group-width button');
-function groupDemo(k){
-  choose(groupControls,k);
-  const size=k?128:256, block=256/size;
-  $('#group-size').textContent=size;
-  $('#group-id').textContent=block;
-  $('#groups-eqn').textContent=(16384/size)+' 个块 × '+size+' 个线程 = 16,384 个线程';
-  $('#group-formula').textContent=block+' × '+size+' + 0 = 256';
-  $('.segments').replaceChildren();
-  for(let j=0;j<4;j++){
-    const el=document.createElement('div');
-    el.className=j===block?'target':'';
-    el.innerHTML='<b>'+j+' 号块</b><span>'+j*size+' – '+((j+1)*size-1)+'</span>';
-    $('.segments').append(el);
-  }
-}
-groupControls.forEach((b,i)=>b.onclick=()=>groupDemo(i));
-groupDemo(0);
+// 每块固定 256 个线程，点选块号查看起始下标。
+const groupControls=Array.from({length:4},(_,block)=>{
+  const first=block*256;
+  const row=document.createElement('button');
+  row.type='button';
+  row.innerHTML='<b>'+block+' 号块</b><span>'+first+' – '+(first+255)+'</span>';
+  row.onclick=()=>{
+    choose(groupControls,block);
+    $('#group-id').textContent=block;
+    $('#group-first').textContent='C['+first+']';
+    $('#group-formula').textContent=block+' × 256 + 0 = '+first;
+  };
+  return row;
+});
+$('.segments').replaceChildren(...groupControls);
+choose(groupControls,1);
 
 // 每个实验独立保存当次预测。选择不显示正误，揭晓后才能看实测。
 const feedback={
