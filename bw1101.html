@@ -858,10 +858,10 @@ header .screen span{display:none}
  <div>
   <div class="tag">05 / 14　 线程束 · Wavefront</div>
   <h2>为什么要把线程编成束？</h2>
-  <p class="lead">许多线程在做同一个加法，只是数据不同。把它们编成一束，硬件就能发出一条指令，让多个线程处理各自的数据。</p>
+  <p class="lead">这台 BW1101 的计算单元（CU）里，SIMD 硬件按束执行指令。<strong>每束 64 个线程共享一条指令流</strong>，可以想成共用一个指令队列。做加法时，64 个线程执行同一条指令，各自处理不同的数据。</p>
  </div>
  <figure class="paper">
-  <figcaption class="caption">0 号块 · 256 个线程，4 束<small>这台 BW1101 每束 64 个线程。点选一束看范围</small></figcaption>
+  <figcaption class="caption">0 号块 · 256 个线程，4 束<small>点选一束，看看它处理哪些数据</small></figcaption>
   <div id="warps" style="display:contents"></div>
   <output id="warpResult"></output>
  </figure>
@@ -2451,7 +2451,7 @@ for(let n=0;n<threadsPerBlock/wavefrontSize;n++){
   row.innerHTML='<b>Wave '+n+'</b><span class="lanes" aria-hidden="true">'+'<i></i>'.repeat(wavefrontSize)+'</span><span class="range">'+first+' – '+last+'</span>';
   row.onclick=()=>{
     choose(all('.warp'),n);
-    $('#warpResult').textContent='Wave '+n+' 的 64 个线程分别计算 C['+first+'] 到 C['+last+']。';
+    $('#warpResult').textContent=`Wave ${n} 里，线程 ${first} 算 A[${first}] + B[${first}]，线程 ${first+1} 算 A[${first+1}] + B[${first+1}]。这一束负责 C[${first}] 到 C[${last}]。`;
   };
   $('#warps').append(row);
 }
