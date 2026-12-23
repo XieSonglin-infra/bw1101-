@@ -350,13 +350,6 @@ button:disabled{color:#a9b7c7;cursor:default}
 #dispatch .dispatch-partitions small{display:block;margin-top:3px;color:#daebff;font-size:.96em}
 #dispatch .magnified small{color:#87f1d4}
 #dispatch .insight{font-size:1em;line-height:1.5}
-#dispatch .lesson-fold summary{padding:.45em .85em}
-.issue-example{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.issue-example div{display:grid;gap:4px;padding:.7em .9em;background:var(--sky);border-radius:8px}
-.issue-example b{color:var(--blue)}
-.issue-example div:nth-child(2){background:var(--mint)}
-.issue-example div:nth-child(2) b{color:var(--teal)}
-@media(max-width:680px){.issue-example{grid-template-columns:1fr}}
 @media(min-width:961px) and (max-height:800px){
  #dispatch .dispatch-demo{padding:10px 14px;gap:8px}
  #dispatch .dispatch-launch{padding:5px 12px}
@@ -975,8 +968,8 @@ header .screen span{display:none}
     <div class="dispatch-scheduler">
      <h3>放大 SIMD 0 · 调度器从就绪的束中选择</h3>
      <div id="dispatch-result" role="status" aria-atomic="true">
-      <strong id="dispatch-pick">选择 Wave 4</strong>
-      <p id="dispatch-reason">Wave 0 等待读取结果。Wave 4 的数据已到，先发出它的加法指令。</p>
+      <strong id="dispatch-pick">切到 Wave 4</strong>
+      <p id="dispatch-reason">Wave 0 从全局内存（Global Memory）读取 A、B，数据还没到。调度器让 SIMD 0 切到已就绪的 Wave 4，先做它的加法。</p>
      </div>
     </div>
     <div class="dispatch-instruction"><span aria-hidden="true">↓</span> 发出浮点加法指令</div>
@@ -987,24 +980,11 @@ header .screen span{display:none}
    </div>
   </div>
   <div class="steps" role="group" aria-label="切换两个调度时刻">
-   <button type="button" aria-pressed="true" aria-controls="dispatch-result">① Wave 0 等数据</button>
-   <button type="button" aria-pressed="false" aria-controls="dispatch-result">② Wave 0 的数据到了</button>
+   <button type="button" aria-pressed="true" aria-controls="dispatch-result">① Wave 0 等全局内存返回数据</button>
+   <button type="button" aria-pressed="false" aria-controls="dispatch-result">② 数据返回，切回 Wave 0</button>
   </div>
  </figure>
- <p class="insight"><span><strong>为什么换束开销很低？</strong>每束都有独立的指令流，就像各有一个指令队列。状态寄存器记录各束的执行进度，向量寄存器（VGPR）保留各自的计算数据。两束同时驻留时，调度器换束无需搬动这些数据。</span></p>
- <details class="lesson-fold" id="issue-time">
-  <summary>换一束能比等 ADD 出结果更快吗？看一个相隔 1 个周期的例子</summary>
-  <div class="fold-body">
-   <p><strong>教学假设，非 BW1101 实测。</strong>假设同一个 SIMD 每个时钟周期能接收一条独立的加法指令，一条 ADD 从发出到结果可用需要 4 个周期。</p>
-   <div class="issue-example">
-    <div><b>第 0 周期</b><span>Wave 0 还在等数据。调度器发出 Wave 4 的 ADD。</span></div>
-    <div><b>第 1 周期</b><span>Wave 0 的数据到了。调度器发出 Wave 0 的 ADD。</span></div>
-    <div><b>第 4 周期</b><span>Wave 4 的加法结果现在可以用了。</span></div>
-   </div>
-   <p>Wave 0 只需要自己的输入，等 <strong>1 个周期（1 cycle）</strong>就能发出加法指令，无需等满 4 个周期。这里的 1 和 4 分别表示<strong>两次发指令的间隔</strong>和<strong>一次加法的延迟</strong>。换束本身不一定额外占用一个周期。</p>
-   <p>如果下一次可以发指令时没有就绪的束，这次机会就会空过去。</p>
-  </div>
- </details>
+ <p class="insight"><span><strong>为什么换束开销很低？</strong>每束都有独立的指令流，就像各有一个指令队列。状态寄存器记录各束的执行进度，向量寄存器（VGPR）保留各自的计算数据。两束同时驻留时，调度器换束无需搬动这些数据。<strong>本例假设只需 1 个时钟周期（1 cycle）就能发出另一束的指令，比等上一条 ADD 出结果更快。</strong></span></p>
  <div class="foot">
   <a class="next" href="#block-residency">方案二 · 增加块数 <span>→</span></a>
  </div>
@@ -2594,10 +2574,10 @@ dispatchSteps.forEach((button,step)=>{
       warp.dataset.state=state;
       warp.querySelector('small').textContent=label;
     });
-    $('#dispatch-pick').textContent=step===0?'选择 Wave 4':'选择 Wave 0';
+    $('#dispatch-pick').textContent=step===0?'切到 Wave 4':'切回 Wave 0';
     $('#dispatch-reason').textContent=step===0
-      ? 'Wave 0 等待读取结果。Wave 4 的数据已到，先发出它的加法指令。'
-      : 'Wave 0 的数据到了。它从上次停下的位置继续，不用等 Wave 4 算完。';
+      ? 'Wave 0 从全局内存（Global Memory）读取 A、B，数据还没到。调度器让 SIMD 0 切到已就绪的 Wave 4，先做它的加法。'
+      : 'Wave 0 需要的数据已从全局内存返回。SIMD 0 切回 Wave 0 执行加法，不用等 Wave 4 算完。';
     $('#dispatch-range').textContent=step===0?'Wave 4 · 下标 256–319':'Wave 0 · 下标 0–63';
     dispatchExecution.classList.remove('run');
     dispatchExecution.getBoundingClientRect();
