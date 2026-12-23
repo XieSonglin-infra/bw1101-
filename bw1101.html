@@ -18,7 +18,7 @@ button{background:none;border:0;padding:0}
 code,pre,.math,.num,.vec,.range,.core-label{font:500 1em/1.5 var(--mono);font-variant-numeric:tabular-nums}
 b,strong,h1,h2,h3{font-weight:650}
 .wrap{width:min(90%,1320px);margin:auto}
-.row,header .wrap,nav,.logo,.next,.foot,.picker,.select,.steps,.caption{display:flex;align-items:center;gap:12px}
+.row,header .wrap,nav,.logo,.next,.foot,.steps,.caption{display:flex;align-items:center;gap:12px}
 .row,header .wrap,.foot,.caption{justify-content:space-between}
 header{position:sticky;top:0;z-index:5;background:#fffe;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
 header .wrap{height:calc(var(--bar) - 1px);font-size:15px}
@@ -113,6 +113,7 @@ pre{line-height:1.8;font-size:clamp(16px,1.55vw,24px);white-space:pre-wrap;overf
 #gpu .function{display:grid;gap:8px}
 #gpu .function h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:.96em}
 #gpu .function h3 code{font-weight:700;background:#264773;color:#deebff;border-radius:5px;padding:0 6px}
+#gpu .function .comment{color:#a6c9c8}
 #gpu .function .kw{font-weight:650;color:#b3ceff}
 #gpu .function.divider{padding-top:12px}
 #gpu .function small{font-size:.91em}
@@ -124,33 +125,12 @@ pre{line-height:1.8;font-size:clamp(16px,1.55vw,24px);white-space:pre-wrap;overf
 .block{display:flex;align-items:center;justify-content:space-between;background:var(--sky);color:var(--blue);padding:.68em .9em;border-radius:9px;gap:6px}
 .block code{font-size:.94em}
 .ellipsis{text-align:center;color:var(--sub);line-height:1}
-#idx .split{grid-template-columns:minmax(0,13fr) minmax(0,16fr)}
-#idx .paper{padding:clamp(18px,1.8vw,28px)}
-.select{justify-content:space-between;gap:8px}
-.picker{gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;color:var(--blue);font:600 1.06em var(--mono)}
-.picker button{width:2em;height:2em;background:var(--bg)}
-.picker input{width:3.1em;text-align:center;appearance:textfield;-moz-appearance:textfield;border:0;background:transparent}
-input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.picker :focus-visible{outline-offset:-3px}
 button:disabled{color:#a9b7c7;cursor:default}
-.cells{display:grid;gap:4px;margin-top:16px}
-#blocks{grid-template-columns:repeat(8,1fr)}
-#threads{grid-template-columns:repeat(16,1fr);max-height:calc((clamp(22px,3.22vh,36px) + 4px)*8 - 4px);overflow-y:auto}
-.cells button{font:500 clamp(12px,1.02vw,16px)/1 var(--mono);border-radius:5px;min-width:0;height:clamp(22px,3.22vh,36px);background:#edf2f9;color:#405673}
-
-#threads button{background:#e5f3f1;color:#21645d}
-.cells button:hover,.picker button:enabled:hover,.steps button:hover{box-shadow:inset 0 0 0 2px var(--blue)}
-#blocks button[aria-pressed=true],.steps button[aria-pressed=true]{color:white;background:var(--blue)}
-#threads button[aria-pressed=true]{background:var(--teal);color:white}
-#idx .paper:nth-child(2) .picker{color:var(--teal)}
-.result{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap;padding:20px 12px}
-#formula{font-size:clamp(22px,2vw,32px)}
-#assignment{font-size:clamp(16px,1.42vw,23px)}
+.steps button:hover{box-shadow:inset 0 0 0 2px var(--blue)}
+.steps button[aria-pressed=true]{color:white;background:var(--blue)}
 .steps{flex-wrap:wrap;gap:8px}
 .steps button,.replay{font-size:.92em;border:1px solid var(--line);background:white;padding:6px 16px;border-radius:9px;color:var(--blue);font-weight:600}
 .steps button{font-family:var(--mono)}
-.steps .minor{margin-right:5px}
-#idx .wrap{gap:calc(var(--gap)*.7)}
 #warp .paper{display:grid;gap:12px;background:var(--bg)}
 .warp{display:grid;grid-template-columns:5em 1fr 6em;align-items:center;gap:2em;text-align:left;background:white;border:1px solid var(--line);padding:.72em 1.25em;border-radius:10px}
 .warp[aria-pressed=true],.warp:hover{border-color:var(--blue);color:var(--blue)}
@@ -189,9 +169,9 @@ button:disabled{color:#a9b7c7;cursor:default}
  :root{--bar:56px;--gap:15px}
  section{padding:16px 0 10px}.tag{margin-bottom:6px}.lead{margin-top:7px}
  h1{font-size:50px}h2{font-size:40px}
- .paper,.dark,#idx .paper{padding:20px 24px}.stack{gap:16px}
+ .paper,.dark{padding:20px 24px}.stack{gap:16px}
  .chip{gap:10px}.zoom{padding-top:10px}
- .diagram{height:254px}.result{padding:14px}.divider{padding-top:14px}
+ .diagram{height:254px}.divider{padding-top:14px}
 }
 @media(min-width:961px) and (max-height:710px){
  :root{--bar:48px;--gap:14px}
@@ -199,12 +179,11 @@ button:disabled{color:#a9b7c7;cursor:default}
  section{padding:10px 0}
  .tag{margin-bottom:2px}.lead{margin-top:4px}
  h2{font-size:34px}
- .paper,.dark,#idx .paper{padding:14px 20px}
+ .paper,.dark{padding:14px 20px}
  .diagram{height:240px}
- .cells{margin-top:10px}
 }
 @media(max-width:1100px){
- .wrap{width:93%}.paper,.dark{padding:20px}.cells{gap:3px}
+ .wrap{width:93%}.paper,.dark{padding:20px}
  .warp{gap:1em}
 }
 @media(max-width:960px){
@@ -212,7 +191,7 @@ button:disabled{color:#a9b7c7;cursor:default}
  .wrap{width:min(92%,760px)}
  nav{gap:2.5vw}.screen span{display:none}
  section{padding:18px 0 10px}
- .split,#gpu .split,#idx .split,#hardware .split{grid-template-columns:minmax(0,1fr)}
+ .split,#gpu .split,#hardware .split{grid-template-columns:minmax(0,1fr)}
  .stack{gap:18px}.lead{font-size:1.04em}
  .warp{grid-template-columns:4em 1fr 5em;padding:.8em;gap:.6em}
  .diagram{height:auto;max-height:340px}.lanes{gap:3px}
@@ -223,20 +202,13 @@ button:disabled{color:#a9b7c7;cursor:default}
  .logo,.screen{display:none}nav{width:100%;justify-content:space-between;font-size:14px;gap:0}
  :root{--bar:50px;--gap:15px}
  section{padding:16px 0 10px}.tag{font-size:14px}h1{font-size:clamp(28px,7.8vw,43px)}h2{font-size:clamp(25px,6.4vw,34px)}
- .lead,.insight{font-size:1em}.paper,.dark,#idx .paper{padding:16px;border-radius:14px}
+ .lead,.insight{font-size:1em}.paper,.dark{padding:16px;border-radius:14px}
  .caption{flex-wrap:wrap;gap:5px}
 
  .foot{display:block}.next{margin:0 0 0 auto;justify-content:flex-end;width:fit-content}
  pre,#gpu pre{font-size:clamp(12px,3.34vw,16px)}
- .cells{gap:2px}.cells button{font-size:clamp(10px,2.5vw,13px);height:27px;border-radius:3px}
- #threads{grid-template-columns:repeat(8,1fr);max-height:114px}
- #blocks button{height:27px}
- .cells{max-height:114px;overflow-y:auto}
- .cells button{font-size:12px}
  #blocks{grid-template-columns:repeat(10,1fr)}
- .select h3{font-size:.92em}.picker{font-size:15px}
- .steps{gap:6px}.steps button{padding:6px 10px}.steps .minor{width:100%}
- #formula{font-size:clamp(17px,5.1vw,24px)}#assignment{font-size:clamp(13px,3.7vw,18px)}
+ .steps{gap:6px}.steps button{padding:6px 10px}
  .warp{grid-template-columns:auto auto;gap:8px}.lanes{grid-column:1/-1;grid-row:2;gap:2px}.lanes i{border-radius:2px;height:18px}
  #warpResult{font-size:.95em}.chip{display:grid;grid-template-columns:1fr}.zoom{grid-row:auto;grid-column:auto}
  .diagram{max-height:none}.replay{padding:4px 8px}
@@ -597,12 +569,17 @@ nav{gap:clamp(12px,1.9vw,30px)}
  #summary .wrap{gap:7px}
  #summary .recap p{line-height:1.4}
 }
-/* 15 节，窄屏按 5 × 3 排列。 */
+/* 14 节，平板两行，手机三行。 */
 header nav{display:flex;gap:0;flex:1;justify-content:space-between;white-space:nowrap;font-size:clamp(13px,1.03vw,15px)}
 header .wrap{gap:clamp(12px,2vw,34px);width:min(95%,1450px)}
 header .screen span{display:none}
 @media(max-width:1140px){header .logo{display:none}}
-@media(max-width:890px){
+@media(min-width:560px) and (max-width:890px){
+ :root{--bar:66px}
+ header nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(2,1fr);font-size:13px}
+ header .screen{display:none}
+}
+@media(max-width:559px){
  :root{--bar:92px}
  header nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,1fr);font-size:13px}
  header .screen{display:none}
@@ -610,7 +587,7 @@ header .screen span{display:none}
 [hidden]{display:none!important}
 #groups .wrap,.lab .wrap{gap:clamp(12px,1.9vh,22px)}
 #groups h2,.lab h2{font-size:clamp(29px,3vw,50px);text-wrap:balance}
-#groups .lead,.lab .lead,#idx .lead,#warp .lead,#gpu .lead{font-size:1.04em;margin-top:8px}
+#groups .lead,.lab .lead,#warp .lead,#gpu .lead{font-size:1.04em;margin-top:8px}
 #groups .tag,.lab .tag{margin-bottom:6px}
 .group-grid,.lab-grid,.test-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,26px)}
 .grouping,.tasks,.bench,.outcome{display:flex;flex-direction:column;justify-content:space-between;gap:1em;min-width:0;padding:clamp(20px,2vw,32px)}
@@ -625,10 +602,8 @@ header .screen span{display:none}
 .group-numbers>div{background:#203d62;color:#d7e6ff;padding:1em 0;font-size:.9em}
 .group-numbers b,.stream b{display:block;font:700 1.8em/1.5 var(--mono);color:#7ff3d5}
 #group-formula{font:600 1.55em/1.35 var(--mono);text-align:center}
-.idx-actions,.code-buttons,.review,.reveal-line,.waveset{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.idx-actions,.review,.reveal-line{justify-content:space-between}
-#shrink{background:var(--sky);color:var(--blue);padding:.4em .75em;border-radius:8px;font-size:.94em;font-weight:650}
-#shrink[aria-pressed=true]{background:var(--mint);color:var(--teal)}
+.code-buttons,.review,.reveal-line,.waveset{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.review,.reveal-line{justify-content:space-between}
 .lab .bench{font-size:.98em}
 .lab .bench strong,.calc b,.tasks a{color:var(--blue)}
 .lab-grid{min-height:clamp(360px,46vh,505px)}
@@ -687,17 +662,12 @@ header .screen span{display:none}
  .pick{padding:.4em .72em}
  .predict,.outcome-content{gap:9px}
  .lab .lesson-fold summary{padding:.48em 1em}
- #idx .wrap{gap:8px}
- #idx .cells{margin-top:8px}
- #idx .paper{padding:13px 20px}
 }
 @media(max-width:960px){
  .lab-grid,.group-grid,.test-grid{grid-template-columns:minmax(0,1fr)}
  .pick{padding:.65em}
  .lab .wrap{gap:12px}
  .bench,.outcome,.tasks,.grouping{padding:17px;gap:14px}
- .idx-actions{justify-content:flex-start}
- .idx-actions .steps{order:3}
 }
 @media(max-width:600px){
  header nav{font-size:12px}
@@ -730,7 +700,7 @@ header .screen span{display:none}
  <div class="wrap">
   <a href="#intro" class="logo"><svg aria-hidden="true" viewBox="0 0 32 30" width="31" height="30" fill="none" stroke-width="6" stroke-linecap="round"><path d="M4 5H27M4 15H17" stroke="#2155d9"/><path d="M4 25H27" stroke="#007661"/><circle cx="27" cy="15" r="3" fill="#2155d9"/></svg>BW1101 · HIP 入门</a>
   <nav aria-label="章节导航">
-<a href="#intro" aria-current="step">开场</a><a href="#cpu">向量相加</a><a href="#groups">线程块</a><a href="#gpu">核函数</a><a href="#idx">下标</a><a href="#warp">线程束</a><a href="#hardware">硬件</a><a href="#dispatch">块内并发</a><a href="#block-residency">多块驻留</a><a href="#optimize">V0 基线</a><a href="#v1">V1</a><a href="#v2">V2</a><a href="#v3">V3</a><a href="#compare">对照</a><a href="#summary">总结</a>
+<a href="#intro" aria-current="step">开场</a><a href="#cpu">向量相加</a><a href="#groups">线程块</a><a href="#gpu">核函数</a><a href="#warp">线程束</a><a href="#hardware">硬件</a><a href="#dispatch">块内并发</a><a href="#block-residency">多块驻留</a><a href="#optimize">V0 基线</a><a href="#v1">V1</a><a href="#v2">V2</a><a href="#v3">V3</a><a href="#compare">对照</a><a href="#summary">总结</a>
   </nav>
   <button class="screen" title="切换全屏" aria-label="切换全屏"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>全屏</span></button>
  </div>
@@ -738,7 +708,7 @@ header .screen span{display:none}
 <main>
 <section id="intro"><div class="wrap">
  <div>
-  <div class="tag">01 / 15　 从画画说起</div>
+  <div class="tag">01 / 14　 从画画说起</div>
   <h2>画好 16,384 个点，怎么分工？</h2>
   <p class="lead">把《蒙娜丽莎》拆成 128 × 128 个点。每个点的位置和颜色已知，可以独立绘制。</p>
  </div>
@@ -783,7 +753,7 @@ header .screen span{display:none}
 
 <section id="cpu"><div class="wrap">
  <div>
-  <div class="tag">02 / 15　 CPU 与 GPU</div>
+  <div class="tag">02 / 14　 CPU 与 GPU</div>
   <h1>向量相加，怎样分工？</h1>
   <p class="lead">A 和 B 各有 <strong>16,384</strong> 个 <code>float</code>。算 C[1] 只用 A[1] 和 B[1]，不用等 C[0]。每个线程写自己的位置，互不干扰。</p>
  </div>
@@ -821,7 +791,7 @@ header .screen span{display:none}
 </div></section>
 
 <section id="groups"><div class="wrap">
- <div><div class="tag">03 / 15　 线程块</div>
+ <div><div class="tag">03 / 14　 线程块</div>
  <h2>有了数组下标，为什么还需要线程块？</h2>
  <p class="lead">下标告诉线程该算哪一项。硬件分配任务时，可以把一组线程一起交给一个计算单元，不同组可以交给不同的计算单元。这一组叫<strong>线程块</strong>。</p></div>
  <div class="group-grid">
@@ -843,7 +813,7 @@ header .screen span{display:none}
 </div></section>
 <section id="gpu"><div class="wrap">
  <div>
-  <div class="tag">04 / 15　 HIP C++</div>
+  <div class="tag">04 / 14　 HIP C++</div>
   <h2>把一项加法写成核函数</h2>
   <p class="lead">先看下面的启动语句。CPU 在尖括号里指定块数和每块线程数。上面的 <code>add</code> 是核函数，每个 GPU 线程都执行同一段代码。</p>
  </div>
@@ -854,6 +824,7 @@ header .screen span{display:none}
     <pre><code><span class="kw">__global__</span> void add(const float* A, const float* B,
                     float* C, int n) {
     int i = <span class="lit">blockIdx.x * blockDim.x + threadIdx.x</span>;
+    <span class="comment">// 通用写法，防止线程越界读写数组</span>
     <span class="kw">if (i &lt; n)</span> <span class="sum">C[i] = A[i] + B[i];</span>
 }</code></pre>
    </div>
@@ -877,45 +848,15 @@ header .screen span{display:none}
    <b><code>add&lt;&lt;&lt;64, 256&gt;&gt;&gt;</code> 启动 16,384 个线程</b>
   </figure>
  </div>
- <p class="insight"><span><code>n</code> 是元素总数。块数要向上取整，最后一块可能多出几个线程。把 <code>if (i &lt; n)</code> 去掉会怎样？</span></p>
+ <p class="insight"><span><code>n</code> 是元素总数。每块 256 个线程，块数按 <code>n ÷ 256</code> 向上取整。这里刚好需要 64 个块。</span></p>
  <div class="foot">
-  <a class="next" href="#idx">试算下标 <span>→</span></a>
- </div>
-</div></section>
-
-<section id="idx"><div class="wrap">
- <div>
-  <div class="tag">05 / 15　 计算下标</div>
-  <h2>数组少一项，最后一个线程怎么办？</h2>
-  <p class="lead">选一个线程试算下标，再点“少一项”。两种长度都启动 64 个块，看看最后一个线程能不能写入。</p>
- </div>
- <div class="split">
-  <div class="paper">
-   <div class="select"><h3><label for="block">块号</label>　<code>blockIdx.x</code></h3>
-    <div class="picker"><button aria-label="上一个块">−</button><input type="number" id="block" min="0" max="63" value="0" inputmode="numeric"><button aria-label="下一个块">＋</button></div>
-   </div>
-   <div id="blocks" class="cells" role="group" aria-label="选择块号"></div>
-  </div>
-  <div class="paper">
-   <div class="select"><h3><label for="thread">块内线程号</label>　<code>threadIdx.x</code></h3>
-    <div class="picker"><button aria-label="上一个线程">−</button><input type="number" id="thread" min="0" max="255" value="0" inputmode="numeric"><button aria-label="下一个线程">＋</button></div>
-   </div>
-   <div id="threads" class="cells" role="group" aria-label="滚动选择块内线程号 0 到 255"></div>
-  </div>
- </div>
- <div class="dark result" aria-live="polite" aria-atomic="true">
-  <div id="formula" class="math">i = <b class="kw" id="b">0</b> × 256 + <b class="sum" id="t">0</b> = <b class="lit" id="i">0</b></div>
-  <div class="math" id="assignment"></div>
- </div>
- <div class="idx-actions"><span id="bound-state" class="minor"></span><div class="steps"><span class="minor">跳到下标</span><button>0</button><button>255</button><button>256</button><button>16383</button></div><button id="shrink" type="button" aria-pressed="false">少一项 · 试试 16,383</button></div>
- <div class="foot">
-  <a class="next" href="#warp">看 0 号块怎样分组 <span>→</span></a>
+  <a class="next" href="#warp">看 0 号块怎样分成线程束 <span>→</span></a>
  </div>
 </div></section>
 
 <section id="warp"><div class="wrap">
  <div>
-  <div class="tag">06 / 15　 线程束 · Wavefront</div>
+  <div class="tag">05 / 14　 线程束 · Wavefront</div>
   <h2>为什么要把线程编成束？</h2>
   <p class="lead">许多线程在做同一个加法，只是数据不同。把它们编成一束，硬件就能发出一条指令，让多个线程处理各自的数据。</p>
  </div>
@@ -932,7 +873,7 @@ header .screen span{display:none}
 
 <section id="hardware"><div class="wrap">
  <div>
-  <div class="tag">07 / 15　 海光 BW1101 · gfx938</div>
+  <div class="tag">06 / 14　 海光 BW1101 · gfx938</div>
   <h2>谁来算 A[0] + B[0]？</h2>
   <p class="lead">计算单元（CU）接收整个线程块。放大一个 CU，里面有 4 个 SIMD 单元，负责执行束内各个线程的加法。</p>
  </div>
@@ -978,7 +919,7 @@ header .screen span{display:none}
 
 <section id="dispatch"><div class="wrap">
  <div>
-  <div class="tag">08 / 15　 并发与调度 · 方案一</div>
+  <div class="tag">07 / 14　 并发与调度 · 方案一</div>
   <h2>同一个 SIMD 上，哪一束先算？</h2>
   <p class="lead">向量长度翻倍，<strong>n = 32,768</strong>。仍用 64 个块，每块从 256 增到 512 个线程，分成 8 束。</p>
  </div>
@@ -1040,7 +981,7 @@ header .screen span{display:none}
 
 <section id="block-residency"><div class="wrap">
  <div>
-  <div class="tag">09 / 15　 并发与调度 · 方案二</div>
+  <div class="tag">08 / 14　 并发与调度 · 方案二</div>
   <h2>一个 CU 能同时驻留两个块吗？</h2>
   <p class="lead">仍算 <strong>32,768</strong> 项。改用 128 个块，每块 256 个线程。假设 0 号块和 1 号块恰好同时驻留在一个 CU 上。</p>
  </div>
@@ -1098,7 +1039,7 @@ header .screen span{display:none}
 
 <section id="optimize" class="lab" data-correct="2"><div class="wrap">
  <div class="lab-head">
-  <div class="tag">10 / 15　 性能分析 · V0</div>
+  <div class="tag">09 / 14　 性能分析 · V0</div>
   <h2>一千万项用 291.87 微秒，算快吗？</h2><p class="lead">把长度改成一千万项。先用每块 128 个线程的版本做基线，记为 V0。结果和 CPU 逐项相同，接下来要找一个比较对象。</p>
  </div>
  <div class="lab-grid">
@@ -1402,7 +1343,7 @@ print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
 
 <section id="v1" class="lab" data-correct="1"><div class="wrap">
  <div class="lab-head">
-  <div class="tag">11 / 15　 优化一 · V1</div>
+  <div class="tag">10 / 14　 优化一 · V1</div>
   <h2>只改每块的线程数，能快多少？</h2><p class="lead">XCompute 记录的 V0 平均活跃束数是每 CU 8.16 束，离上限 32 束还很远。如果每次派发一个块都能送进来更多束，等数据的时间能用起来吗？</p>
  </div>
  <div class="lab-grid">
@@ -1615,7 +1556,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
 
 <section id="v2" class="lab" data-correct="1"><div class="wrap">
  <div class="lab-head">
-  <div class="tag">12 / 15　 优化二 · V2</div>
+  <div class="tag">11 / 14　 优化二 · V2</div>
   <h2>数据量没变，少发指令有用吗？</h2><p class="lead">V1 达到 813 GB/s。每个线程读 A、读 B、写 C。既然相邻的数就放在一起，这三条读写指令能不能一次管四项？</p>
  </div>
  <div class="lab-grid">
@@ -1850,7 +1791,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
 
 <section id="v3" class="lab" data-correct="0"><div class="wrap">
  <div class="lab-head">
-  <div class="tag">13 / 15　 优化三 · V3</div>
+  <div class="tag">12 / 14　 优化三 · V3</div>
   <h2>缓存命中率只有 0.14%，还要留吗？</h2><p class="lead">XCompute 显示，V2 很少能直接从 L2 缓存读到数据。这并不奇怪，每个输入只读一次，写完 C 就结束了。</p>
  </div>
  <div class="lab-grid">
@@ -2083,7 +2024,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
 
 <section id="compare" class="lab" data-correct="0"><div class="wrap">
  <div class="lab-head">
-  <div class="tag">14 / 15　 对照实验 · 大数组</div>
+  <div class="tag">13 / 14　 对照实验 · 大数组</div>
   <h2>再多算几倍，带宽还会上升吗？</h2><p class="lead">一千万项时，V3 跑到了 1,697 GB/s。保持代码不变，只把向量换成 6,400 万项，看看同一设备连续搬更多数据的表现。</p>
  </div>
  <div class="lab-grid">
@@ -2382,7 +2323,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
 </div></section>
 <section id="summary"><div class="wrap">
  <div>
-  <div class="tag">15 / 15　 总结与自测</div>
+  <div class="tag">14 / 14　 总结与自测</div>
   <h2>换一组数据，你会从哪里查起？</h2>
   <p class="lead">一个 CPU 线程依次处理各项。GPU 把独立的项分给很多线程。知道每个线程做什么之后，还要看它把时间花在了哪里。</p>
  </div>
@@ -2401,7 +2342,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
     <p>本例一束 64 个线程，每块 4 束。一个 CU 最多容纳 40 束，能放 10 个这样的块。它也符合多束块最多 16 个的限制。其他核函数还要检查寄存器和共享内存是否足够。</p>
     <p>调度器会选就绪的束发指令，等数据的束仍占位置。实际活跃束数可以远低于理论上限。</p>
    </details>
-   <p class="minor">点题目核对答案。卡住时回看<a href="#idx">下标实验</a>或<a href="#block-residency">多块驻留</a>。</p>
+   <p class="minor">点题目核对答案。卡住时回看<a href="#gpu">核函数</a>或<a href="#block-residency">多块驻留</a>。</p>
   </div>
   <div class="dark tasks">
    <h3>03　读一段没见过的报告</h3>
@@ -2431,7 +2372,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
  <details class="lesson-fold" id="xcu-guide">
   <summary>用 XCompute 复查驻留上限、活跃束数和机器指令</summary>
   <div class="fold-body">
-   <p><b>第一步　准备程序。</b>在<a href="#v1">第 11 节</a>复制 V1 的终端命令，运行后进入它打印的目录。以下采用 XCompute 4.9.1，设备 0 需空闲。可换成其他 HIP 示例的程序名。加上 <code>profile</code> 参数时，示例只启动一次向量相加。</p>
+   <p><b>第一步　准备程序。</b>在<a href="#v1">第 10 节</a>复制 V1 的终端命令，运行后进入它打印的目录。以下采用 XCompute 4.9.1，设备 0 需空闲。可换成其他 HIP 示例的程序名。加上 <code>profile</code> 参数时，示例只启动一次向量相加。</p>
    <div class="toolrow"><b>Bash · 采集 V1</b><button class="copy" data-copy="xcu-cmd">复制命令</button></div>
    <pre class="terminal" tabindex="0" id="xcu-cmd">xcu=/opt/dtk/XCompute-Light-4.9.1/bin/xcu  # 指向本机分析器
 out=$(mktemp -d)  # 新建一个报告目录
@@ -2501,87 +2442,8 @@ all('.work').forEach((group,side)=>{
 });
 showExample(0);
 
-// 块内和块间使用同一套选择逻辑，方向键可在编号表中移动。
-const pickers = [$('#block'),$('#thread')];
-const shortcuts=all('#idx .steps button');
-const shrink=$('#shrink');
-const threadsPerBlock=Number(pickers[1].max)+1;
+const threadsPerBlock=256;
 const wavefrontSize=64;
-function render() {
-  const [block,thread]=pickers.map(field=>Number(field.value));
-  const index=block*threadsPerBlock+thread;
-  $('#b').textContent=block;
-  $('#t').textContent=thread;
-  $('#i').textContent=index;
-  const n=shrink.getAttribute('aria-pressed')==='true'?16383:16384;
-  $('#assignment').textContent=index<n?'C['+index+'] = A['+index+'] + B['+index+'];':'16383 < 16383 不成立，跳过读写';
-  $('#assignment').classList.toggle('lit',index>=n);
-  $('#bound-state').textContent='n = '+n+'　·　合法下标 0 到 '+(n-1);
-  choose(shortcuts,shortcuts.findIndex(btn=>Number(btn.textContent)===index));
-  pickers.forEach(field=>{
-    const n=Number(field.value);
-    const grid=$('#'+field.id+'s');
-    const prev=grid.querySelector('[aria-pressed=true]');
-    if(prev){prev.tabIndex=-1;prev.setAttribute('aria-pressed',false)}
-    const current=grid.children[n];
-    if(grid.scrollHeight>grid.clientHeight){
-      const top=current.getBoundingClientRect().top-grid.getBoundingClientRect().top;
-      if(top<0||top+current.offsetHeight>grid.clientHeight)
-        grid.scrollTop+=top-(grid.clientHeight-current.offsetHeight)/2;
-    }
-    current.tabIndex=0;
-    current.setAttribute('aria-pressed',true);
-    field.previousElementSibling.disabled=n===0;
-    field.nextElementSibling.disabled=n===Number(field.max);
-  });
-}
-pickers.forEach(field=>{
-  const grid=$('#'+field.id+'s');
-  const max=Number(field.max);
-  function update(n) {
-    field.value=Math.max(0,Math.min(max,Math.trunc(n)));
-    render();
-  }
-  field.previousElementSibling.onclick=()=>update(Number(field.value)-1);
-  field.nextElementSibling.onclick=()=>update(Number(field.value)+1);
-  field.oninput=()=>{if(field.value!=='')update(Number(field.value))};
-  field.onblur=()=>update(Number(field.value));
-  field.onkeydown=e=>{if(e.key==='Enter')field.blur()};
-  for(let n=0;n<=max;n++){
-    const cell=document.createElement('button');
-    cell.textContent=n;
-    cell.tabIndex=-1;
-    cell.setAttribute('aria-pressed',false);
-    cell.setAttribute('aria-label',field.labels[0].textContent+' '+n);
-    cell.onclick=()=>update(n);
-    cell.onkeydown=e=>{
-      if (pages[currentPage()] !== grid.closest("section") || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-      const width=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-      if(e.target.closest('.source-view,.terminal,select,textarea'))return;
-  const d=({ArrowLeft:-1,ArrowRight:1,ArrowUp:-width,ArrowDown:width})[e.key];
-      if(!d)return;
-      e.preventDefault();
-      e.stopPropagation();
-      update(n+d);
-      grid.children[Number(field.value)].focus();
-    };
-    grid.append(cell);
-  }
-});
-shrink.onclick=()=>{
-  const on=shrink.getAttribute('aria-pressed')!=='true';
-  shrink.setAttribute('aria-pressed',String(on));
-  shrink.textContent=on?'恢复 16,384 项':'少一项 · 试试 16,383';
-  shortcuts[3].click();
-};
-shortcuts.forEach(btn=>btn.onclick=()=>{
-  const index=Number(btn.textContent);
-  pickers[0].value=Math.floor(index/threadsPerBlock);
-  pickers[1].value=index%threadsPerBlock;
-  render();
-});
-render();
-
 for(let n=0;n<threadsPerBlock/wavefrontSize;n++){
   const row=document.createElement('button');
   row.className='warp';
