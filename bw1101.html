@@ -343,7 +343,26 @@ button:disabled{color:#a9b7c7;cursor:default}
 .dispatch-execution.run .dispatch-operation{animation:reveal .4s ease-out}
 .dispatch-demo .steps button{padding:5px 12px;border-color:#718cb1;background:#203d62;color:white;font:600 .84em/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 .dispatch-demo .steps button[aria-pressed=true]{border-color:#bed2fa;background:#eaf1ff;color:#17386b}
-#dispatch .insight{font-size:1em}
+#dispatch h2{font-size:clamp(27px,3vw,48px);text-wrap:balance}
+#dispatch .lead{margin-top:6px;font-size:1.03em}
+#dispatch .tag{margin-bottom:5px}
+#dispatch .resident-warps{grid-template-columns:repeat(4,minmax(0,1fr))}
+#dispatch .dispatch-partitions small{display:block;margin-top:3px;color:#daebff;font-size:.96em}
+#dispatch .magnified small{color:#87f1d4}
+#dispatch .insight{font-size:1em;line-height:1.5}
+#dispatch .lesson-fold summary{padding:.45em .85em}
+.issue-example{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.issue-example div{display:grid;gap:4px;padding:.7em .9em;background:var(--sky);border-radius:8px}
+.issue-example b{color:var(--blue)}
+.issue-example div:nth-child(2){background:var(--mint)}
+.issue-example div:nth-child(2) b{color:var(--teal)}
+@media(max-width:680px){.issue-example{grid-template-columns:1fr}}
+@media(min-width:961px) and (max-height:800px){
+ #dispatch .dispatch-demo{padding:10px 14px;gap:8px}
+ #dispatch .dispatch-launch{padding:5px 12px}
+ #dispatch .dispatch-sm,#dispatch .resident-block{padding:5px 9px}
+ #dispatch .dispatch-focus{padding:7px 9px}
+}
 .residency-demo .residency-sm{display:grid;gap:7px;min-width:0;padding:9px 11px;border:1px solid #6b91c6;border-radius:8px;background:#173151}
 .residency-demo .residency-sm .caption{font-size:.91em}
 .residency-demo .resident-warps{grid-template-columns:minmax(0,1.65fr) repeat(3,minmax(0,1fr))}
@@ -920,8 +939,8 @@ header .screen span{display:none}
 <section id="dispatch"><div class="wrap">
  <div>
   <div class="tag">07 / 14　 并发与调度 · 方案一</div>
-  <h2>同一个 SIMD 上，哪一束先算？</h2>
-  <p class="lead">向量长度翻倍，<strong>n = 32,768</strong>。仍用 64 个块，每块从 256 增到 512 个线程，分成 8 束。</p>
+  <h2>一个 SIMD 如何并发执行多个线程束？</h2>
+  <p class="lead">向量加长到 <strong>32,768 项</strong>，仍用 64 个块，每块从 256 增到 512 个线程。现在每块有 <strong>8 束</strong>，假设由 CU 内的 <strong>4 个 SIMD</strong> 各接收两束。</p>
  </div>
  <div class="dispatch-launch">
   <code>add&lt;&lt;&lt;64, 512&gt;&gt;&gt;(A, B, C, n);</code>
@@ -944,10 +963,9 @@ header .screen span{display:none}
      </div>
     </div>
     <div class="dispatch-sm">
-     <div class="caption"><b>CU 内部示意</b></div>
-     <p>假设 Wave 0 和 Wave 4 都由 SIMD 0 执行。</p>
+     <div class="caption"><b>CU 0 · 每列两束共用一个 SIMD</b></div>
      <div class="dispatch-partitions">
-      <span class="magnified">SIMD 0</span><span>SIMD 1</span><span>SIMD 2</span><span>SIMD 3</span>
+      <span class="magnified">SIMD 0<small>束 0、4</small></span><span>SIMD 1<small>束 1、5</small></span><span>SIMD 2<small>束 2、6</small></span><span>SIMD 3<small>束 3、7</small></span>
      </div>
     </div>
    </div>
@@ -955,10 +973,10 @@ header .screen span{display:none}
    <div class="dispatch-focus">
     
     <div class="dispatch-scheduler">
-     <h3>从就绪的束中选择</h3>
+     <h3>放大 SIMD 0 · 调度器从就绪的束中选择</h3>
      <div id="dispatch-result" role="status" aria-atomic="true">
       <strong id="dispatch-pick">选择 Wave 4</strong>
-      <p id="dispatch-reason">Wave 0 还在等数据，Wave 4 可以先算。</p>
+      <p id="dispatch-reason">Wave 0 等待读取结果。Wave 4 的数据已到，先发出它的加法指令。</p>
      </div>
     </div>
     <div class="dispatch-instruction"><span aria-hidden="true">↓</span> 发出浮点加法指令</div>
@@ -973,7 +991,20 @@ header .screen span{display:none}
    <button type="button" aria-pressed="false" aria-controls="dispatch-result">② Wave 0 的数据到了</button>
   </div>
  </figure>
- <p class="insight"><span><strong>Wave 4 可以先算第 256–319 项。</strong>如果这个调度器找不到任何就绪的束，这次发指令的机会就空过去了。</span></p>
+ <p class="insight"><span><strong>为什么换束开销很低？</strong>每束都有独立的指令流，就像各有一个指令队列。状态寄存器记录各束的执行进度，向量寄存器（VGPR）保留各自的计算数据。两束同时驻留时，调度器换束无需搬动这些数据。</span></p>
+ <details class="lesson-fold" id="issue-time">
+  <summary>换一束能比等 ADD 出结果更快吗？看一个相隔 1 个周期的例子</summary>
+  <div class="fold-body">
+   <p><strong>教学假设，非 BW1101 实测。</strong>假设同一个 SIMD 每个时钟周期能接收一条独立的加法指令，一条 ADD 从发出到结果可用需要 4 个周期。</p>
+   <div class="issue-example">
+    <div><b>第 0 周期</b><span>Wave 0 还在等数据。调度器发出 Wave 4 的 ADD。</span></div>
+    <div><b>第 1 周期</b><span>Wave 0 的数据到了。调度器发出 Wave 0 的 ADD。</span></div>
+    <div><b>第 4 周期</b><span>Wave 4 的加法结果现在可以用了。</span></div>
+   </div>
+   <p>Wave 0 只需要自己的输入，等 <strong>1 个周期（1 cycle）</strong>就能发出加法指令，无需等满 4 个周期。这里的 1 和 4 分别表示<strong>两次发指令的间隔</strong>和<strong>一次加法的延迟</strong>。换束本身不一定额外占用一个周期。</p>
+   <p>如果下一次可以发指令时没有就绪的束，这次机会就会空过去。</p>
+  </div>
+ </details>
  <div class="foot">
   <a class="next" href="#block-residency">方案二 · 增加块数 <span>→</span></a>
  </div>
@@ -2565,8 +2596,8 @@ dispatchSteps.forEach((button,step)=>{
     });
     $('#dispatch-pick').textContent=step===0?'选择 Wave 4':'选择 Wave 0';
     $('#dispatch-reason').textContent=step===0
-      ? 'Wave 0 还在等数据，Wave 4 可以先算。'
-      : 'Wave 0 的数据到了，可以执行加法。';
+      ? 'Wave 0 等待读取结果。Wave 4 的数据已到，先发出它的加法指令。'
+      : 'Wave 0 的数据到了。它从上次停下的位置继续，不用等 Wave 4 算完。';
     $('#dispatch-range').textContent=step===0?'Wave 4 · 下标 256–319':'Wave 0 · 下标 0–63';
     dispatchExecution.classList.remove('run');
     dispatchExecution.getBoundingClientRect();
