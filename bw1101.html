@@ -875,14 +875,14 @@ header .screen span{display:none}
  <div>
   <div class="tag">06 / 14　 海光 BW1101 · gfx938</div>
   <h2>谁来算 A[0] + B[0]？</h2>
-  <p class="lead">计算单元（CU）接收整个线程块。放大一个 CU，里面有 4 个 SIMD 单元，负责执行束内各个线程的加法。</p>
+  <p class="lead">计算单元（CU）接收整个线程块。一个 CU 里有 4 个 SIMD 单元。每个 SIMD 用一条加法指令，让<strong>一束中的 64 个线程并行计算</strong>。</p>
  </div>
  <div class="split">
   <figure class="dark chip">
    <figcaption class="caption">设备 0 · 实测 64 个 CU<small class="sum">CU 0</small></figcaption>
    <div class="silicon" id="cus" aria-hidden="true"></div>
    <p class="minor">现场型号 BW1101，HIP 报告的名称为 BW1100。</p>
-   <div class="caption zoom">CU 0 · 4 个 SIMD<small class="sum">0 号块 · 4 束</small></div>
+   <div class="caption zoom">CU 0 · 4 个 SIMD<small class="sum">0 号块 · 4 束 × 64 个线程</small></div>
    <div class="cu-simd" aria-label="示意：CU 0 的四个 SIMD 分别执行 0 号块的四束线程"><span>SIMD 0<br>Wave 0</span><span>SIMD 1<br>Wave 1</span><span>SIMD 2<br>Wave 2</span><span>SIMD 3<br>Wave 3</span></div>
   </figure>
   <figure class="paper flow">
