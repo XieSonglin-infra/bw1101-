@@ -940,7 +940,7 @@ header .screen span{display:none}
  <div>
   <div class="tag">07 / 14　 并发与调度 · 方案一</div>
   <h2>一个 SIMD 如何并发执行多个线程束？</h2>
-  <p class="lead">向量加长到 <strong>32,768 项</strong>，仍用 64 个块，每块从 256 增到 512 个线程。现在每块有 <strong>8 束</strong>，假设由 CU 内的 <strong>4 个 SIMD</strong> 各接收两束。</p>
+  <p class="lead">向量加长到 <strong>32,768 项</strong>，仍用 64 个块，每块从 256 增到 512 个线程，分成 <strong>8 束</strong>。本例中，每个 CU 的 4 个 SIMD <strong>各并发执行两个 Warp</strong>。</p>
  </div>
  <div class="dispatch-launch">
   <code>add&lt;&lt;&lt;64, 512&gt;&gt;&gt;(A, B, C, n);</code>
