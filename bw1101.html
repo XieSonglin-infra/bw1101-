@@ -388,7 +388,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 .opt-story h3{font-size:1.13em}
 .opt-steps{display:grid;gap:4px}
 .opt-row{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:.94em;padding:.38em .55em;text-align:left;border-radius:7px;border:1px solid transparent}
-.opt-row.reference{border-top:1px solid var(--line);border-radius:0;padding-top:.65em}
+
 .opt-row b{white-space:nowrap}
 .opt-row[aria-pressed=true]{background:var(--sky);border-color:#9ab9f9;color:#163eab}
 .opt-row:hover:not(.reference){border-color:var(--blue)}
@@ -444,9 +444,11 @@ nav{gap:clamp(12px,1.9vw,30px)}
   .opt-row{grid-template-columns:6em minmax(0,1fr) 3.3em;gap:5px}
   .opt-map .mapping-row{grid-template-columns:5em repeat(2,minmax(0,1fr))}
 }
-/* 桌面演示时每节独占一屏，内容较多或展开说明时允许自然滚动。 */
+/* 全屏演示时每节独占一屏，内容较多或展开说明时允许自然滚动。 */
 @media(min-width:961px){
- section{min-height:calc(100svh - var(--bar));display:flex;align-items:center}
+ section{display:flex;align-items:center}
+ :fullscreen section{min-height:calc(100svh - var(--bar))}
+ html:not(:fullscreen) main section{padding-block:clamp(20px,2.25vw,34px)}
  section .wrap{flex:none}
  .lanes{grid-template-columns:repeat(64,1fr);gap:clamp(2px,.2vw,4px)}
  .lanes i{height:clamp(23px,3.1vh,36px);border-radius:3px}
@@ -494,7 +496,7 @@ nav{gap:clamp(12px,1.9vw,30px)}
 /* 版本选择与独立代码。 */
 .opt-choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:stretch}
 .opt-row{width:100%;grid-template-columns:6.1em minmax(0,1fr) 3.2em;gap:8px}
-.opt-row.reference{border:1px solid transparent;border-radius:7px;padding:.38em .55em}
+.opt-row.reference{border:1px solid transparent;border-radius:7px}
 .opt-row.reference[aria-pressed=true],.opt-row.reference:hover{border-color:#9ab9f9}
 .opt-choice:last-child{border-top:1px solid var(--line);padding-top:6px}
 .code-open,.copy,.save-src,.close-src{font-size:.86em;line-height:1.45;font-weight:600;border-radius:7px;padding:.42em .68em;color:var(--blue);background:var(--sky);white-space:nowrap}
@@ -726,6 +728,32 @@ header .screen span{display:none}
 @media(max-width:540px){
  .measure.sizes :is(th,td){font-size:clamp(11px,3.3vw,15px);padding:7px 0;white-space:nowrap}
 }
+#groups input{display:block;width:80%;margin:4px auto;accent-color:#7ff3d5;cursor:pointer}
+#groups .group-numbers>div{padding:.55em 0}
+.index-picks,.chart-switch{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.index-picks button,.chart-switch button{border-radius:6px;padding:.3em .58em;font-weight:650;font-size:.86em}
+.index-picks button{background:#203d62;color:#e4efff}
+.index-picks button[aria-pressed=true]{color:#083e31;background:#7ff3d5}
+.dispatch-focus.idle #dispatch-pick,.dispatch-focus.idle .dispatch-operation{color:#804200}
+.dispatch-focus.idle .dispatch-execution{background:#ffedcf}
+.chart-switch{background:#eef3fb;border-radius:8px;padding:3px;color:#3a5277;font-weight:600}
+.chart-switch button[aria-pressed=true]{background:#2155d9;color:white}
+#overview .opt-row{grid-template-columns:6.1em minmax(0,1fr) 3.95em}
+.recap-path th:nth-child(1){width:18%}
+.recap-path th:nth-child(2){width:20%}
+.recap-path td:nth-child(2){font-weight:650;color:var(--teal);font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ .recap-path,.recap-path tbody{display:block}
+ .recap-path thead{display:none}
+ .recap-path tr{display:grid;grid-template-columns:auto 1fr;background:var(--bg);border-radius:8px;padding:.65em;margin:.5em 0}
+ .recap-path td{padding:0;border:0}
+ .recap-path td:nth-child(2){text-align:right;font-size:.94em}
+ .recap-path td:last-child{grid-column:1/-1;margin-top:.5em}
+}
+@media(max-width:480px){
+ .index-picks button{font-size:12px;padding:.42em .32em}
+ #overview .opt-row{grid-template-columns:5.9em minmax(0,1fr) 3.75em;gap:4px}
+}
 </style>
 </head>
 <body>
@@ -749,8 +777,8 @@ header .screen span{display:none}
   <figure class="paint-panel">
    <figcaption class="paint-copy">
     <span class="kind">单核 CPU</span>
-    <h3>一个人逐点画</h3>
-    <p>从左上角开始，画完一行再画下一行。</p>
+    <h3>一位博士逐点画</h3>
+    <p>博士能解难题。现在请他独自作画，从左上角开始，一次画一个点。</p>
     <div class="tally">已画点数<output id="solo-count" aria-live="off">0 / 16,384</output></div>
    </figcaption>
    <canvas id="solo" width="512" height="768" role="img" aria-label="一个人逐点画出蒙娜丽莎"></canvas>
@@ -758,8 +786,8 @@ header .screen span{display:none}
   <figure class="paint-panel">
    <figcaption class="paint-copy">
     <span class="kind">GPU</span>
-    <h3><button type="button" class="length-toggle" aria-label="为什么选 16,384？" aria-expanded="false" aria-controls="length-note">16,384</button> 人分工</h3>
-    <p>每人领一个编号，按编号找到自己的点。</p>
+    <h3><button type="button" class="length-toggle" aria-label="为什么选 16,384？" aria-expanded="false" aria-controls="length-note">16,384</button> 名小学生</h3>
+    <p>每人只画一个点。拿到编号和颜色，就能各自动笔。</p>
     <div class="tally">已画点数<output id="team-count" aria-live="off">0 / 16,384</output></div>
    </figcaption>
    <canvas id="team" width="512" height="768" role="img" aria-label="许多人各画一个点，拼出同一幅蒙娜丽莎"></canvas>
@@ -778,7 +806,7 @@ header .screen span{display:none}
   <div class="player">
    <button type="button" id="play-paint" disabled>播放演示</button>
    <button type="button" id="repeat-paint" disabled>重播</button>
-   <span class="player-note">动画仅示意分工，时长不代表实测性能。</span>
+   
   </div>
   <a class="next" href="#cpu">向量相加 <span>→</span></a>
  </div>
@@ -792,8 +820,8 @@ header .screen span{display:none}
  </div>
  <div class="compare">
   <article class="method">
-   <h2>CPU · 标量循环</h2>
-   <p>一个线程遍历所有下标。</p>
+   <h2>单核 CPU 上的向量相加</h2>
+   <p>一个 CPU 线程循环 16,384 次，每次算一项。</p>
    <div class="work vectors" role="group" aria-label="一个线程按下标顺序逐列计算，点击数字列查看加法">
     <div class="values labels"><i>i</i><span>A</span><span>B</span><span>C</span></div>
    </div>
@@ -805,8 +833,8 @@ header .screen span{display:none}
    </div>
   </article>
   <article class="method parallel">
-   <h2>GPU · 并行计算</h2>
-   <p>16,384 个线程各算一项。</p>
+   <h2>GPU 上的向量相加</h2>
+   <p>16,384 个 GPU 线程，每个线程算一项。</p>
    <div class="work" role="group" aria-label="不同的 GPU 线程各算一项">
     <b>一个线程</b><span></span><b>一个线程</b><span></span><b>一个线程</b><span>…</span><b>一个线程</b>
    </div>
@@ -826,19 +854,20 @@ header .screen span{display:none}
 <section id="groups"><div class="wrap">
  <div><div class="tag">03 / 14　 线程块</div>
  <h2>有了数组下标，为什么还需要线程块？</h2>
- <p class="lead">下标告诉线程该算哪一项。硬件分配任务时，可以把一组线程一起交给一个计算单元，不同组可以交给不同的计算单元。这一组叫<strong>线程块</strong>。</p></div>
+ <p class="lead">下标决定算哪一项。GPU 把一组线程交给同一个计算单元，这组线程叫<strong>线程块</strong>。16,384 项均分给 64 个块，每块用 256 个线程。</p></div>
  <div class="group-grid">
   <div class="paper grouping">
    <div class="caption">每块 256 个线程，各算一项</div>
-   <p class="minor">点选前四个块，查看每块负责的第一项。</p>
+   <p class="minor">点选一个块，再拖动滑块查看任意线程。</p>
    <div class="segments" role="group" aria-label="线程块和对应的数组下标"></div>
    <p id="groups-eqn">64 个块 × 256 个线程 = 16,384 个线程</p>
   </div>
   <div class="dark grouping" aria-live="polite">
-   <h3>这个块从 <span class="sum" id="group-first">C[256]</span> 开始</h3>
-   <div class="group-numbers"><div>块号<b id="group-id">1</b></div><div>每块线程数<b>256</b></div><div>块内线程号<b>0</b></div></div>
-   <p id="group-formula">1 × 256 + 0 = 256</p>
-   <p>块内线程从 0 编号。块号乘以 256，就是该块的起始下标。</p>
+   <h3>这个线程计算 <span class="sum" id="group-first">C[0]</span></h3>
+   <div class="group-numbers"><div><label for="block-index">块号</label><b id="group-id">0</b><input id="block-index" type="range" min="0" max="63" value="0"></div><div>每块线程数<b>256</b></div><div><label for="thread-index">块内线程号</label><b id="thread-id">0</b><input id="thread-index" type="range" min="0" max="255" value="0"></div></div>
+   <p id="group-formula">0 × 256 + 0 = 0</p>
+   <div class="index-picks" role="group" aria-label="快速查看下标"><button type="button">C[0]</button><button type="button">C[255]</button><button type="button">C[256]</button><button type="button">C[16383]</button></div>
+   <p>块号 × 256 得到起点，再加上块内线程号。</p>
   </div>
  </div>
  <p class="insight"><span>0 号块的 255 号线程算 <strong>C[255]</strong>，1 号块的 0 号线程算 <strong>C[256]</strong>。</span></p>
@@ -848,7 +877,7 @@ header .screen span{display:none}
  <div>
   <div class="tag">04 / 14　 HIP C++</div>
   <h2>把一项加法写成核函数</h2>
-  <p class="lead">先看下面的启动语句。CPU 在尖括号里指定块数和每块线程数。上面的 <code>add</code> 是核函数，每个 GPU 线程都执行同一段代码。</p>
+  <p class="lead"><code>__host__</code> 标记在 CPU 上运行的函数。这里的 <code>launch</code> 用三个尖括号指定块数和每块线程数，启动 <code>__global__</code> 标记的核函数 <code>add</code>，由 GPU 上的每个线程执行。</p>
  </div>
  <div class="split">
   <div class="dark stack">
@@ -954,11 +983,11 @@ header .screen span{display:none}
  <div>
   <div class="tag">07 / 14　 并发与调度 · 方案一</div>
   <h2>一个 SIMD 如何并发执行多个线程束？</h2>
-  <p class="lead">向量加长到 <strong>32,768 项</strong>，仍用 64 个块，每块从 256 增到 512 个线程，分成 <strong>8 束</strong>。本例中，每个 CU 的 4 个 SIMD <strong>各并发执行两个 Warp</strong>。</p>
+  <p class="lead">向量加长到 <strong>32,768 项</strong>，仍用 64 个块，每块从 256 增到 512 个线程，分成 <strong>8 束</strong>。假设一个 CU 接收一个块，4 个 SIMD <strong>各交替执行两束</strong>。</p>
  </div>
  <div class="dispatch-launch">
   <code>add&lt;&lt;&lt;64, 512&gt;&gt;&gt;(A, B, C, n);</code>
-  <b>64 块 × 8 束 = 512 束</b><small><code>__launch_bounds__(512)</code> 声明每块线程数上限，启动参数指定实际数量。</small>
+  <b>64 块 × 8 束 = 512 束</b><small>同一个 SIMD 上，两束都能驻留，调度器每次选就绪的束。</small>
  </div>
  <figure class="dispatch-demo" aria-label="从逻辑 wavefront 到 SIMD 执行的一次调度示意">
   <div class="dispatch-overview">
@@ -1000,9 +1029,10 @@ header .screen span{display:none}
     </div>
    </div>
   </div>
-  <div class="steps" role="group" aria-label="切换两个调度时刻">
-   <button type="button" aria-pressed="true" aria-controls="dispatch-result">① Wave 0 等全局内存返回数据</button>
+  <div class="steps" role="group" aria-label="查看调度器在三种情况下的选择">
+   <button type="button" aria-pressed="true" aria-controls="dispatch-result">① Wave 0 等数据</button>
    <button type="button" aria-pressed="false" aria-controls="dispatch-result">② 数据返回，切回 Wave 0</button>
+   <button type="button" aria-pressed="false" aria-controls="dispatch-result">如果两束都在等呢？</button>
   </div>
  </figure>
  <p class="insight"><span><strong>为什么换束开销很低？</strong>每束都有独立的指令流，就像各有一个指令队列。状态寄存器记录各束的执行进度，向量寄存器（VGPR）保留各自的计算数据。两束同时驻留时，调度器换束无需搬动这些数据。<strong>本例假设只需 1 个时钟周期（1 cycle）就能发出另一束的指令，比等上一条 ADD 出结果更快。</strong></span></p>
@@ -1062,7 +1092,7 @@ header .screen span{display:none}
   </div>
  </figure>
  <div class="residency-summary">
-  <p class="insight"><span><strong>还能再放一个块吗？</strong>要看块和束有没有空位，寄存器够不够。若用到共享内存，还要为整个块留够空间。</span></p>
+  <p class="insight"><span><strong>还能再放一个块吗？</strong>要看块和束有没有空位、寄存器够不够。用到的共享内存按块分配。两块都已驻留时，调度器只需选束，无需搬动整块的资源。</span></p>
  </div>
  <div class="foot">
   <a class="next" href="#optimize">一千万项，怎样判断快慢？ <span>→</span></a>
@@ -1281,7 +1311,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
  <p><b>算力上限。</b>MFU 用有效浮点运算量除以耗时，再除以同精度峰值。每次加法算 1 次运算。用实测 FP32 乘加吞吐作参照，34.26 ÷ 20,382.4 ≈ <strong>0.17%</strong>。乘加一次计 2 次运算，单独估算加法用时要用纯加法吞吐，1,000 万 ÷ 10.4558 万亿次/秒 ≈ <strong>0.96 微秒</strong>。</p>
  <p><b>带宽上限。</b>MBU 用有效读写量除以耗时，再除以显存带宽峰值。用实测流式复制带宽作参照，411.14 ÷ 1,805.447 ≈ <strong>22.8%</strong>。按这个速度搬 120 MB 约需 <strong>66.5 微秒</strong>。如果 120 MB 都要经过显存，理想情况下计算和访存可以完全重叠。估算最快用时，取 0.96 和 66.5 微秒中较大的那个。</p>
  <p><b>为什么先查带宽？</b>每搬 12 字节只做一次加法。即使每秒搬到 1,805 GB，每秒也只需做约 1,505 亿次加法，约 150.5 GFLOP/s。即便带宽用足，MFU 也会很低。</p>
- <p><b>参照怎么测？</b>未核实这台设备的标称物理峰值。第 9–13 节的 MFU 和 MBU 都按实测参照估算。设备 0 的 6,400 万项流式复制测 13 轮，每轮 24 次。算力在同节点空闲的同型号设备 3 上补测，64 CU、1,350 MHz，每线程 8 条独立累加链，11 轮取中位数。纯加法和乘加均用 FP32。</p>
+ <p><b>参照怎么测？</b>未核实这台设备的标称物理峰值。本课件的 MFU 和 MBU 都按实测参照估算。设备 0 的 6,400 万项流式复制测 13 轮，每轮 24 次。算力在同节点空闲的同型号设备 3 上补测，64 CU、1,350 MHz，每线程 8 条独立累加链，11 轮取中位数。纯加法和乘加均用 FP32。</p>
  <p>V0–V3 仍用设备 0 的原始计时。预热后交替跑 25 轮，每轮各 32 次，轮换 8 组地址，取各轮单次平均时间的中位数。有效带宽按题目要求的字节数计算，和硬件计数器记录的流量可能有差别。</p>
  </div></details></div>
  <div class="foot"><a class="next" href="#v1">只改线程块大小 <span>→</span></a></div>
@@ -1310,8 +1340,8 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
     <h3>147.60 微秒，平均活跃束从 8.16 增到 19.41</h3>
     <div class="metrics"><div><span>V0 · 411 GB/s</span><b>MBU 22.8%</b></div><div><span>V1 · 813 GB/s</span><b>MBU 45.0%</b></div></div>
-    <p>每微秒派发的块数差不多（268 和 265），每块却从 2 束变成 4 束。前面的束还在等数据，后面就有更多束进入 CU。</p>
-    <p>这些束可以先发出自己的读请求。更多请求能重叠，同样的 120 MB 用时接近减半，MBU 也接近翻倍。</p>
+    <p>每微秒派发的块数差不多（268 和 265），每块却从 2 束变成 4 束。整个设备每微秒接收的束就从 537 增到 1,058。</p>
+    <p>前面的束还没结束，更多新束已进入 CU，能先发起自己的读取。更多请求可以重叠，搬完 120 MB 的用时接近减半，MBU 也接近翻倍。</p>
    </div>
   </div>
  </div>
@@ -1523,8 +1553,8 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
     <h3>147.60 → 71.42 微秒，同样的字节搬得更快</h3>
     <div class="metrics"><div><span>V1 · 813 GB/s</span><b>MBU 45.0%</b></div><div><span>V2 · 1,680 GB/s</span><b>MBU 93.1%</b></div></div>
-    <p>一整束 64 个线程读一次 A，V1 取 256 字节，V2 取 1,024 字节。发出同样多条指令，就能交给访存单元更多数据。</p>
-    <p>搬完 120 MB，访存指令从 468,750 条降到 117,189 条。算地址、发指令的开销分摊到四项，读写吞吐提高，MBU 随之上升。</p>
+    <p>一整束读一次 A，V1 取 256 字节，V2 取 1,024 字节。即使每秒发出的访存指令一样多，也能让更多字节进入读写队列。</p>
+    <p>搬完 120 MB，访存指令从 468,750 条降到 117,189 条。算地址、发指令的开销由四项分摊，显存等下一批请求的时间可能缩短，MBU 随之上升。</p>
    </div>
   </div>
  </div>
@@ -2304,9 +2334,9 @@ print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
 <tr><td>6,400</td><td>424.83</td><td>6.64</td><td>1,808</td><td>100.1%</td></tr>
 </tbody></table>
 <p>规模放大 6.4 倍，耗时约为原来的 6.0 倍。总用时增加，每项用时下降。补测也出现了这个趋势，但没有单独测量启动和收尾各花了多久。不能推断继续加长就一定更快。</p>
-<p><b>现在该继续优化吗？</b>在原设备上，一千万项的带宽已达到大数组的约 94%。下一步可以先量它占整个程序耗时的比例，再决定是否值得维护专门的核函数。</p></div></details><details id="overview" class="lesson-fold"><summary>回看六个版本 · 切换条形图、打开代码和实测记录</summary><div class="fold-body"> <div class="opt-compare">
-  <figure class="opt-chart" style="--reference:93.64%">
-   <figcaption class="caption">有效带宽 · GB/s<small>点选版本看原理，点“代码”看示例</small></figcaption>
+<p><b>现在该继续优化吗？</b>在原设备上，一千万项的带宽已达到大数组的约 94%。下一步可以先量它占整个程序耗时的比例，再决定是否值得维护专门的核函数。</p></div></details><details id="overview" class="lesson-fold"><summary>回看六个版本 · 切换带宽与 MBU，查看代码和实测记录</summary><div class="fold-body"> <div class="opt-compare">
+  <figure class="opt-chart" style="--reference:93.4%">
+   <figcaption class="caption"><span id="chart-heading">有效带宽 · GB/s</span><span class="chart-switch" role="group" aria-label="条形图指标"><button type="button" aria-pressed="true">带宽</button><button type="button" aria-pressed="false">MBU</button></span></figcaption>
    <div class="opt-steps" role="group" aria-label="选择版本或展开代码">
     <div class="opt-choice">
      <button class="opt-row " type="button" aria-controls="opt-detail" aria-pressed="false"><b>V0 基线</b><span class="opt-track" aria-hidden="true"><i class="opt-fill" style="width:21.26%"></i></span><span>411</span></button>
@@ -2333,7 +2363,7 @@ print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
      <button class="chart-code" type="button" aria-label="大数组相加 代码" aria-controls="code-5">代码</button>
     </div>
    </div>
-   <p class="minor">前五项都算 1,000 万项。虚线标出相同设备上 6,400 万项相加的带宽，供对照。</p>
+   <p class="minor">点选版本查看原理。前五项均为 1,000 万项，最后一项为 6,400 万项。<span id="chart-baseline">虚线为实测复制带宽 1,805.447 GB/s。</span></p>
   </figure>
   <div class="opt-story" id="opt-detail" aria-live="polite" aria-atomic="true">
    <h3 id="opt-name"></h3>
@@ -2347,7 +2377,7 @@ print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
   </div>
  </div>
  <div class="opt-context">
-  <p class="insight"><span>同样一千万项，V0 用了 291.87 微秒，V3 只用 <strong>70.72 微秒</strong>。加速比为 <strong>4.13×</strong>，带宽达到大数组实测值的 <strong>94%</strong>。</span></p>
+  <p class="insight"><span>同样一千万项，V0 用了 291.87 微秒，V3 只用 <strong>70.72 微秒</strong>。加速比为 <strong>4.13×</strong>，按实测复制带宽估算，MBU 从 <strong>22.8%</strong> 提升到 <strong>94.0%</strong>。</span></p>
   <details>
    <summary>展开看 V0–V3 的活跃束数、访存吞吐和实验方法</summary>
    <p><strong>怎样读这张表？</strong>　活跃束数表示每个 CU 平均有多少束已经驻留、尚未结束，其中也包括等数据的束。吞吐按 L2 缓存与芯片互连（Fabric）之间每秒读写的字节数计算，单位为 GB/s。</p>
@@ -2409,10 +2439,14 @@ print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
  </div>
  <details class="lesson-fold"><summary>复习优化路径 · 每一步解决了什么问题？</summary>
  <div class="fold-body">
-  <p><b>先算利用率。</b>V0 的 MFU 约 0.17%，但这道题每做一次加法就要搬 12 字节。先看 MBU，按同一实测复制基准，V0 → V1 → V2 → V3 依次为 22.8%、45.0%、93.1%、94.0%。</p>
-  <p><b>V1 增大线程块。</b>每次派发送入更多束。只要还有别的束就绪，一束等待数据时，调度器就能让它们先做。</p>
-  <p><b>V2 改用向量读写。</b>每个有效线程通过 <code>global_load_dwordx4</code> 和 <code>global_store_dwordx4</code> 每次读或写 16 字节。字节总数相同，需要发出的访存指令更少。</p>
-  <p><b>V3 给一次性数据加提示。</b><code>__builtin_nontemporal_load</code> 和 <code>__builtin_nontemporal_store</code> 在这次编译中生成带 <code>glc slc</code> 修饰的读写指令。硬件可以调整缓存策略，减少一次性数据挤走有用数据的机会。</p>
+  <p>一千万项共读写 120 MB。V0 的 MFU 约 0.17%。按实测吞吐估算，纯加法约需 0.96 微秒，搬数据约需 66.5 微秒。先查读写请求能否跟上。下表的 MBU 以实测复制带宽 1,805.447 GB/s 为参照。</p>
+  <table class="measure recap-path"><thead><tr><th>改动</th><th>估算 MBU</th><th>实测变化与可能原因</th></tr></thead><tbody>
+   <tr><td><a href="#v1">V1 增大块</a></td><td>22.8% → 45.0%</td><td>每块从 2 束增至 4 束，派发块的速率相近。每个 CU 的平均活跃束数从 8.16 增到 19.41，更多读请求能重叠。</td></tr>
+   <tr><td><a href="#v2">V2 向量读写</a></td><td>45.0% → 93.1%</td><td>每个线程一次读写 4 个数。同样 256 项，按束发出的访存指令从 12 条减到 3 条，发指令的开销分摊到更多数据上。</td></tr>
+   <tr><td><a href="#v3">V3 缓存提示</a></td><td>93.1% → 94.0%</td><td>数据只用一次，减少 L2 填充和替换可能缩短排队时间。实测只省 0.70 微秒，无法确认绕过了 L2。</td></tr>
+   <tr><td><a href="#compare">V3 加长向量</a></td><td>94.0% → 100.3%</td><td>数据增至 6.4 倍，耗时约为 6 倍。开头和收尾的开销可能摊薄了。超过 100% 只说明略快于复制基准。</td></tr>
+  </tbody></table>
+  <p><b>核对机器指令。</b>V2 用 <code>global_load_dwordx4</code> 和 <code>global_store_dwordx4</code>，每个有效线程一次读或写 16 字节。V3 改用 <code>__builtin_nontemporal_load</code> 和 <code>__builtin_nontemporal_store</code>。这次编译给读写指令加上了 <code>glc slc</code>，提示硬件这些数据近期不会再用。</p>
   <p><a href="#compare">回到对照实验</a>，揭晓后可查看六个版本的完整数据。</p>
  </div></details>
  <details class="lesson-fold">
@@ -2609,7 +2643,8 @@ const dispatchExecution=$('.dispatch-execution');
 dispatchSteps.forEach((button,step)=>{
   button.addEventListener('click',()=>{
     choose(dispatchSteps,step);
-    const states=step===0
+    const idle=step===2;
+    const states=idle ? [['waiting','等数据'],['waiting','等数据']] : step===0
       ? [['waiting','等数据'],['issued','已选中']]
       : [['issued','已选中'],['sent','已发出加法']];
     dispatchWarps.forEach((warp,i)=>{
@@ -2617,11 +2652,17 @@ dispatchSteps.forEach((button,step)=>{
       warp.dataset.state=state;
       warp.querySelector('small').textContent=label;
     });
-    $('#dispatch-pick').textContent=step===0?'切到 Wave 4':'切回 Wave 0';
-    $('#dispatch-reason').textContent=step===0
+    $('#dispatch-pick').textContent=idle?'没有就绪的束':step===0?'切到 Wave 4':'切回 Wave 0';
+    $('#dispatch-reason').textContent=idle
+      ? '假设 SIMD 0 上只有这两束。两束下一条加法都要等全局内存返回数据，调度器这次就发不出加法指令。其他 SIMD 仍能继续工作。'
+      : step===0
       ? 'Wave 0 从全局内存（Global Memory）读取 A、B，数据还没到。调度器让 SIMD 0 切到已就绪的 Wave 4，先做它的加法。'
       : 'Wave 0 需要的数据已从全局内存返回。SIMD 0 切回 Wave 0 执行加法，不用等 Wave 4 算完。';
-    $('#dispatch-range').textContent=step===0?'Wave 4 · 下标 256–319':'Wave 0 · 下标 0–63';
+    $('.dispatch-focus').classList.toggle('idle',idle);
+    $('.dispatch-instruction').textContent=idle?'↓ 暂无可发出的加法指令':'↓ 发出浮点加法指令';
+    $('#dispatch-simd').textContent=idle?'SIMD 0 等待数据':'SIMD 0 执行 FP32 加法';
+    $('.dispatch-operation code').textContent=idle?'Wave 0 · Wave 4':'A[i] + B[i]';
+    $('#dispatch-range').textContent=idle?'两束仍然驻留':step===0?'Wave 4 · 下标 256–319':'Wave 0 · 下标 0–63';
     dispatchExecution.classList.remove('run');
     dispatchExecution.getBoundingClientRect();
     dispatchExecution.classList.add('run');
@@ -2836,6 +2877,23 @@ const optimizationVersions=[
  }
 ];
 const optimizationButtons=all('.opt-choice .opt-row');
+// 百分比用未取整的带宽计算，保留原计时精度。
+const throughput=[411.13540068,812.98148228,1680.203751,1696.834854,1674.45902125,1809.986];
+const copyThroughput=1805.447;
+const chartSwitch=all('.chart-switch button');
+function setChartUnit(mbu){
+  choose(chartSwitch,mbu?1:0);
+  $('#chart-heading').textContent=mbu?'估算 MBU · %':'有效带宽 · GB/s';
+  $('#chart-baseline').textContent=mbu?'虚线表示实测复制带宽的 100%。物理峰值尚未核实。':'虚线为实测复制带宽 1,805.447 GB/s。';
+  optimizationButtons.forEach((row,i)=>{
+    const fraction=throughput[i]/copyThroughput;
+    row.querySelector('.opt-fill').style.width=(93.4*fraction)+'%';
+    row.lastElementChild.textContent=mbu?(fraction*100).toFixed(1)+'%':optimizationVersions[i].bw;
+    row.setAttribute('aria-label',optimizationVersions[i].tag+'，'+(mbu?'估算 MBU ':'有效带宽 ')+row.lastElementChild.textContent+(mbu?'':' GB/s'));
+  });
+}
+chartSwitch.forEach((button,i)=>button.onclick=()=>setChartUnit(i===1));
+setChartUnit(false);
 function showVersion(index){
   choose(optimizationButtons,index);
   const version=optimizationVersions[index];
@@ -2858,22 +2916,40 @@ function showVersion(index){
   });
   $('#opt-map').replaceChildren(...rows);
 }
-// 每块固定 256 个线程，点选块号查看起始下标。
-const groupControls=Array.from({length:4},(_,block)=>{
-  const first=block*256;
+// 每块固定 256 个线程，调整任意一级编号都更新同一个下标。
+const blockInput=$('#block-index'),threadInput=$('#thread-index');
+const indexPicks=all('.index-picks button');
+const groupExamples=[0,255,256,16383];
+const groupControls=Array.from({length:4},()=>{
   const row=document.createElement('button');
   row.type='button';
-  row.innerHTML='<b>'+block+' 号块</b><span>'+first+' – '+(first+255)+'</span>';
-  row.onclick=()=>{
-    choose(groupControls,block);
-    $('#group-id').textContent=block;
-    $('#group-first').textContent='C['+first+']';
-    $('#group-formula').textContent=block+' × 256 + 0 = '+first;
-  };
+  row.innerHTML='<b></b><span></span>';
   return row;
 });
 $('.segments').replaceChildren(...groupControls);
-choose(groupControls,1);
+function setIndex(block,thread){
+  blockInput.value=block;
+  threadInput.value=thread;
+  const i=block*256+thread;
+  const firstVisible=Math.min(60,Math.floor(block/4)*4);
+  groupControls.forEach((row,offset)=>{
+    const number=firstVisible+offset,first=number*256;
+    row.querySelector('b').textContent=number+' 号块';
+    row.querySelector('span').textContent=first+' – '+(first+255);
+    row.onclick=()=>setIndex(number,0);
+  });
+  choose(groupControls,block-firstVisible);
+  choose(indexPicks,groupExamples.indexOf(i));
+  $('#group-id').textContent=block;
+  $('#thread-id').textContent=thread;
+  $('#group-first').textContent='C['+i+']';
+  $('#group-formula').textContent=block+' × 256 + '+thread+' = '+i;
+}
+for(const control of [blockInput,threadInput]){
+  control.oninput=()=>setIndex(blockInput.valueAsNumber,threadInput.valueAsNumber);
+}
+indexPicks.forEach((button,j)=>button.onclick=()=>setIndex(Math.floor(groupExamples[j]/256),groupExamples[j]%256));
+setIndex(0,0);
 
 // 每个实验独立保存当次预测。选择不显示正误，揭晓后才能看实测。
 const feedback={
