@@ -705,6 +705,27 @@ header .screen span{display:none}
  .lab .outcome-content{gap:7px}
 }
 @media(max-width:600px){.lab h2,#groups h2{font-size:clamp(24px,6.7vw,29px);text-wrap:pretty}}
+#block-residency .lead{font-size:1.04em;margin-top:7px}
+.lab .outcome-content p{line-height:1.5}
+.lab .metrics b{font-size:1.15em}
+.lab .outcome-content h3{font-size:1.11em}
+@media(min-width:961px) and (max-height:800px){
+ .lab .outcome-content{gap:8px}
+ .lab .metrics div{padding:.48em .65em}
+ .lab .bench,.lab .outcome{gap:9px;padding:16px 20px}
+ .lab .bench .calc{padding:.56em .7em}
+ .lab .lesson-fold summary{padding:.39em .85em}
+}
+@media(max-width:540px){
+ .lab .metrics b{font-size:1em}
+ .lab .metrics div{padding:.55em .65em}
+ .lab .metrics span{font-size:.8em}
+}
+.measure.sizes :is(th,td){text-align:center;font-variant-numeric:tabular-nums}
+.measure.sizes td:last-child{font-weight:700;color:var(--blue);background:var(--sky)}
+@media(max-width:540px){
+ .measure.sizes :is(th,td){font-size:clamp(11px,3.3vw,15px);padding:7px 0;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -994,11 +1015,11 @@ header .screen span{display:none}
  <div>
   <div class="tag">08 / 14　 并发与调度 · 方案二</div>
   <h2>一个 CU 能同时驻留两个块吗？</h2>
-  <p class="lead">仍算 <strong>32,768</strong> 项。改用 128 个块，每块 256 个线程。假设 0 号块和 1 号块恰好同时驻留在一个 CU 上。</p>
+  <p class="lead"><strong>可以。</strong>资源足够时，一个 CU 能同时驻留多个线程块，让它们并发执行。一个块等数据时，另一个块可以先算，让<strong>计算和访存重叠</strong>，减少空等。</p>
  </div>
  <div class="dispatch-launch">
   <code>add&lt;&lt;&lt;128, 256&gt;&gt;&gt;(A, B, C, n);</code>
-  <b>128 块 × 4 束 = 512 束</b>
+  <b>128 块 × 4 束 = 512 束</b><small>仍算 32,768 项，每块 256 个线程。假设 0 号块和 1 号块在同一个 CU 上。</small>
  </div>
  <figure class="dispatch-demo residency-demo" aria-label="两个线程块驻留在一个 CU 时的调度示意">
   <div class="dispatch-overview">
@@ -1029,7 +1050,7 @@ header .screen span{display:none}
     <div class="caption"><b id="residency-hardware">跨块调度</b><small>一次可能的执行顺序</small></div>
     <div class="residency-result" id="residency-result" role="status" aria-atomic="true">
      <strong>先选 1 号块的 Wave 0</strong>
-     <p>0 号块的 Wave 0 在等数据。下标 256–319 在方案一属于 0 号块的 Wave 4，现在归 1 号块的 Wave 0。</p>
+     <p>0 号块的 Wave 0 正等全局内存返回数据。1 号块的 Wave 0 已经就绪，先算下标 256–319。这段计算可以掩盖一部分访存延迟。</p>
      <code>FP32 加法 · i = 256–319</code>
     </div>
    </div>
@@ -1041,7 +1062,7 @@ header .screen span{display:none}
   </div>
  </figure>
  <div class="residency-summary">
-  <p class="insight"><span><strong>还能再放一个块吗？</strong>要看块和束有没有空位，剩下的寄存器、共享内存够不够整个块用。</span></p>
+  <p class="insight"><span><strong>还能再放一个块吗？</strong>要看块和束有没有空位，寄存器够不够。若用到共享内存，还要为整个块留够空间。</span></p>
  </div>
  <div class="foot">
   <a class="next" href="#optimize">一千万项，怎样判断快慢？ <span>→</span></a>
@@ -1051,27 +1072,28 @@ header .screen span{display:none}
 <section id="optimize" class="lab" data-correct="2"><div class="wrap">
  <div class="lab-head">
   <div class="tag">09 / 14　 性能分析 · V0</div>
-  <h2>一千万项用 291.87 微秒，算快吗？</h2><p class="lead">把长度改成一千万项。先用每块 128 个线程的版本做基线，记为 V0。结果和 CPU 逐项相同，接下来要找一个比较对象。</p>
+  <h2>一千万项用 291.87 微秒，算快吗？</h2><p class="lead">V0 每块 128 个线程，结果与 CPU 逐项一致。芯片每秒能做多少次加法？显存每秒能搬多少数据？我们用这两个上限来判断 V0 还有多少提升空间。</p>
  </div>
  <div class="lab-grid">
-  <div class="paper bench"><h3>先算一遍要搬多少数据</h3>
+  <div class="paper bench"><h3>一项加法要读写 12 字节</h3>
 <div class="stream"><span>读 A<b>40 MB</b></span><span>读 B<b>40 MB</b></span><span>写 C<b>40 MB</b></span></div>
-<p>每项读两个 float，写一个 float，共 12 字节。总读写量除以时间，就是<strong>有效带宽</strong>。</p>
-<div class="calc">120 MB ÷ 291.87 µs ≈ <b>411 GB/s</b></div>
-<p class="minor">同一设备运行 torch.add，提前分配好输出。两边都不计主机与设备之间的拷贝。</p>
-   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-0" aria-expanded="false">V0 代码</button><button type="button" class="code-open" aria-controls="code-4" aria-expanded="false">torch.add 代码</button></div>
+<p>每项只做一次浮点加法，却要读两个 float、写一个 float。一千万项共做 <strong>1,000 万次加法</strong>，读写 <strong>120 MB</strong>。</p>
+<div class="calc">算力　1,000 万 ÷ 291.87 µs ≈ <b>34.26 GFLOP/s</b><br>带宽　120 MB ÷ 291.87 µs ≈ <b>411 GB/s</b></div>
+<p class="minor">用同型号设备的实测算力和本机流式复制带宽作参照，分别估算算力利用率（MFU）和带宽利用率（MBU）。</p>
+   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-0" aria-expanded="false">V0 代码</button></div>
   </div>
   <div class="dark outcome">
    <div class="predict">
-    <p class="lab-kicker">先猜一猜</p><h3 id="question-optimize">跟 torch.add 相比，V0 的带宽大约有多少？</h3>
-    <div class="picks" role="group" aria-labelledby="question-optimize"><button type="button" class="pick" aria-pressed="false"><i>A</i><span>差不多</span></button><button type="button" class="pick" aria-pressed="false"><i>B</i><span>大约一半</span></button><button type="button" class="pick" aria-pressed="false"><i>C</i><span>大约四分之一</span></button></div>
+    <p class="lab-kicker">先猜一猜</p><h3 id="question-optimize">要让 V0 更快，先查哪里？</h3>
+    <div class="picks" role="group" aria-labelledby="question-optimize"><button type="button" class="pick" aria-pressed="false"><i>A</i><span>加法太慢，先提高计算吞吐</span></button><button type="button" class="pick" aria-pressed="false"><i>B</i><span>显存带宽已用满，优化空间很小</span></button><button type="button" class="pick" aria-pressed="false"><i>C</i><span>读写还有余量，先查访存并发</span></button></div>
     <div class="reveal-line"><span class="hint" aria-live="polite">也可以直接看结果</span><button type="button" class="reveal" aria-controls="result-optimize">揭晓实测 <span>→</span></button></div>
    </div>
    <div class="outcome-content" id="result-optimize" hidden tabindex="-1">
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
-    <h3>同样的 120 MB，V0 用了约四倍时间</h3>
-    <div class="metrics"><div><span>V0 · 291.87 µs</span><b>411 GB/s</b></div><div><span>torch.add · 71.66 µs</span><b>1,674 GB/s</b></div></div>
-    <p>单看 291 微秒，很难判断还有多少余地。现在知道同一台设备可以更快。下一步用性能分析工具 XCompute 看看，已经进了 CU、还没结束的束有多少。这样的束叫活跃束。</p>
+    <h3>291.87 微秒还不够快，先查访存</h3>
+    <div class="metrics"><div><span>FP32 参照 · 20.38 TFLOP/s</span><b>MFU ≈ 0.17%</b></div><div><span>复制参照 · 1,805 GB/s</span><b>MBU ≈ 22.8%</b></div></div>
+    <p>按实测纯加法速度，算完只需约 <b>0.96 微秒</b>。按实测复制速度，搬完数据约需 <b>66.5 微秒</b>。即使加法再快，也省不掉这些读写。</p>
+    <p>V0 每秒只搬了参照值的两成多。下一步看一束等数据时，CU 里还有多少束可以继续发出读写请求。</p>
    </div>
   </div>
  </div>
@@ -1253,109 +1275,22 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
   <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
   <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v0.hip -o v0 &amp;&amp; ./v0</pre>
  </div>
- <div class="code-panel" hidden id="code-4" role="region" aria-label="torch.add 独立示例">
-  <div class="toolrow"><b>torch.add　·　pytorch_add.py</b>
-   <button class="copy run" data-copy="shell-4">复制终端命令</button>
-   <button class="copy" data-copy="src-4">复制源码</button>
-   <a class="save-src" download="pytorch_add.py">下载源码</a>
-   <button class="close-src">收起代码 ↑</button>
-  </div>
-  <p class="minor">HIP 版 PyTorch · Python 3 · 约 960 MB 设备内存。复制终端命令到 Bash 即可生成文件并运行。看到 PASS 表示校验通过。单独运行的耗时会随设备和负载变化。</p>
-  <pre class="terminal" hidden id="shell-4">( # 在子终端运行，不影响当前目录
-set -eu # 遇到错误就停止
-work=$(mktemp -d) # 新建一个独立目录
-cd &quot;$work&quot; # 进入示例目录
-echo &quot;$work&quot; # 打印源码和程序所在路径
-cat &gt; pytorch_add.py &lt;&lt;&#x27;SOURCE&#x27; # 写入完整源码
-import statistics  # 计算多轮耗时的中位数
-import torch  # 使用支持 HIP 的 PyTorch
 
-if not torch.version.hip or not torch.cuda.is_available():  # 检查 HIP 和设备是否可用
-    raise RuntimeError(&quot;需要 HIP 版 PyTorch 和可见的海光设备&quot;)  # 给出环境提示
-n = 10_000_000  # 向量长度
-sets, rounds, reps = 8, 25, 32  # 缓冲组数、测量轮数和每轮调用次数
-i = torch.arange(n, dtype=torch.int32)  # 先在 CPU 生成下标
-a = (i % 997).float() * 0.5  # 创建 FP32 向量 A
-b = (i % 401).float() * 0.25  # 创建 FP32 向量 B
-A = a.repeat(sets, 1).to(&quot;cuda&quot;)  # HIP 版 PyTorch 也使用 cuda 设备名
-B = b.repeat(sets, 1).to(&quot;cuda&quot;)  # 上传八组输入 B
-C = torch.empty_like(A)  # 提前分配输出，计时不含分配
-data = list(zip(A, B, C))  # 每组保存三个一维视图
-def run(k):  # 一次向量相加
-    x, y, z = data[k]  # 取出本组的两个输入和一个输出
-    torch.add(x, y, out=z)  # 直接把和写入预分配的输出
-
-for k in range(sets):  # 预热全部数据
-    run(k)  # 执行一次加法
-torch.cuda.synchronize()  # 等待预热完成
-start = torch.cuda.Event(enable_timing=True)  # 创建设备计时起点
-stop = torch.cuda.Event(enable_timing=True)  # 创建设备计时终点
-times = []  # 保存每轮耗时
-for r in range(rounds):  # 重复 25 轮
-    start.record()  # 在当前流中记录起点
-    for j in range(reps):  # 每轮执行 32 次
-        run((r + j) % sets)  # 轮换八组地址
-    stop.record()  # 在当前流中记录终点
-    stop.synchronize()  # 等待本轮完成
-    times.append(start.elapsed_time(stop) * 1000 / reps)  # 毫秒换成单次微秒数
-us = statistics.median(times)  # 取中位数
-print(f&quot;{us:.2f} us  {12 * n / us / 1000:.2f} GB/s&quot;)  # 有效带宽按每项 12 字节计算
-if not torch.equal(C[0].cpu(), a + b):  # 逐项比较第一组结果和 CPU 计算结果
-    raise RuntimeError(&quot;结果不一致&quot;)  # 有差异就停止
-print(&quot;PASS&quot;)  # 全部校验通过
-SOURCE
-python3 pytorch_add.py # 运行示例并校验
-)
-</pre>
-  <pre class="source-view" tabindex="0" id="src-4" aria-label="torch.add 带注释源码">import statistics  <span class="comment"># 计算多轮耗时的中位数</span>
-import torch  <span class="comment"># 使用支持 HIP 的 PyTorch</span>
-
-if not torch.version.hip or not torch.cuda.is_available():  <span class="comment"># 检查 HIP 和设备是否可用</span>
-    raise RuntimeError(&quot;需要 HIP 版 PyTorch 和可见的海光设备&quot;)  <span class="comment"># 给出环境提示</span>
-n = 10_000_000  <span class="comment"># 向量长度</span>
-sets, rounds, reps = 8, 25, 32  <span class="comment"># 缓冲组数、测量轮数和每轮调用次数</span>
-i = torch.arange(n, dtype=torch.int32)  <span class="comment"># 先在 CPU 生成下标</span>
-a = (i % 997).float() * 0.5  <span class="comment"># 创建 FP32 向量 A</span>
-b = (i % 401).float() * 0.25  <span class="comment"># 创建 FP32 向量 B</span>
-A = a.repeat(sets, 1).to(&quot;cuda&quot;)  <span class="comment"># HIP 版 PyTorch 也使用 cuda 设备名</span>
-B = b.repeat(sets, 1).to(&quot;cuda&quot;)  <span class="comment"># 上传八组输入 B</span>
-C = torch.empty_like(A)  <span class="comment"># 提前分配输出，计时不含分配</span>
-data = list(zip(A, B, C))  <span class="comment"># 每组保存三个一维视图</span>
-def run(k):  <span class="comment"># 一次向量相加</span>
-    x, y, z = data[k]  <span class="comment"># 取出本组的两个输入和一个输出</span>
-<span class="core">    torch.add(x, y, out=z)  </span><span class="comment"># 直接把和写入预分配的输出</span>
-
-for k in range(sets):  <span class="comment"># 预热全部数据</span>
-    run(k)  <span class="comment"># 执行一次加法</span>
-torch.cuda.synchronize()  <span class="comment"># 等待预热完成</span>
-start = torch.cuda.Event(enable_timing=True)  <span class="comment"># 创建设备计时起点</span>
-stop = torch.cuda.Event(enable_timing=True)  <span class="comment"># 创建设备计时终点</span>
-times = []  <span class="comment"># 保存每轮耗时</span>
-for r in range(rounds):  <span class="comment"># 重复 25 轮</span>
-    start.record()  <span class="comment"># 在当前流中记录起点</span>
-    for j in range(reps):  <span class="comment"># 每轮执行 32 次</span>
-        run((r + j) % sets)  <span class="comment"># 轮换八组地址</span>
-    stop.record()  <span class="comment"># 在当前流中记录终点</span>
-    stop.synchronize()  <span class="comment"># 等待本轮完成</span>
-    times.append(start.elapsed_time(stop) * 1000 / reps)  <span class="comment"># 毫秒换成单次微秒数</span>
-us = statistics.median(times)  <span class="comment"># 取中位数</span>
-print(f&quot;{us:.2f} us  {12 * n / us / 1000:.2f} GB/s&quot;)  <span class="comment"># 有效带宽按每项 12 字节计算</span>
-if not torch.equal(C[0].cpu(), a + b):  <span class="comment"># 逐项比较第一组结果和 CPU 计算结果</span>
-    raise RuntimeError(&quot;结果不一致&quot;)  <span class="comment"># 有差异就停止</span>
-print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
-</pre>
-  <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
-  <pre class="terminal" tabindex="0">python3 pytorch_add.py</pre>
- </div>
 </div>
- <div class="after" hidden><details class="lesson-fold"><summary>为什么用有效带宽？怎么把两次测试放在一起比？</summary><div class="fold-body"><p>每项只有一次加法，却要读写 12 字节。先检查数据搬得快不快，很容易找到下一步线索。有效带宽按题目需要读写的字节数计算，实际经过缓存和显存的数据量要另查计数器。</p><p>控制输入长度、类型、设备和输出分配方式。先预热，再用设备事件计时。原实验让五个版本交替运行 25 轮，每轮每版 32 次，轮换 8 组地址。把每轮耗时除以 32，再取中位数。这里的单独示例便于复现，具体数值会随环境变化。</p></div></details></div>
+ <div class="after" hidden><details class="lesson-fold"><summary>怎么算 MFU 和 MBU？为什么纯加法只要约 0.96 微秒？</summary><div class="fold-body">
+ <p><b>算力上限。</b>MFU 用有效浮点运算量除以耗时，再除以同精度峰值。每次加法算 1 次运算。用实测 FP32 乘加吞吐作参照，34.26 ÷ 20,382.4 ≈ <strong>0.17%</strong>。乘加一次计 2 次运算，单独估算加法用时要用纯加法吞吐，1,000 万 ÷ 10.4558 万亿次/秒 ≈ <strong>0.96 微秒</strong>。</p>
+ <p><b>带宽上限。</b>MBU 用有效读写量除以耗时，再除以显存带宽峰值。用实测流式复制带宽作参照，411.14 ÷ 1,805.447 ≈ <strong>22.8%</strong>。按这个速度搬 120 MB 约需 <strong>66.5 微秒</strong>。如果 120 MB 都要经过显存，理想情况下计算和访存可以完全重叠。估算最快用时，取 0.96 和 66.5 微秒中较大的那个。</p>
+ <p><b>为什么先查带宽？</b>每搬 12 字节只做一次加法。即使每秒搬到 1,805 GB，每秒也只需做约 1,505 亿次加法，约 150.5 GFLOP/s。即便带宽用足，MFU 也会很低。</p>
+ <p><b>参照怎么测？</b>未核实这台设备的标称物理峰值。第 9–13 节的 MFU 和 MBU 都按实测参照估算。设备 0 的 6,400 万项流式复制测 13 轮，每轮 24 次。算力在同节点空闲的同型号设备 3 上补测，64 CU、1,350 MHz，每线程 8 条独立累加链，11 轮取中位数。纯加法和乘加均用 FP32。</p>
+ <p>V0–V3 仍用设备 0 的原始计时。预热后交替跑 25 轮，每轮各 32 次，轮换 8 组地址，取各轮单次平均时间的中位数。有效带宽按题目要求的字节数计算，和硬件计数器记录的流量可能有差别。</p>
+ </div></details></div>
  <div class="foot"><a class="next" href="#v1">只改线程块大小 <span>→</span></a></div>
 </div></section>
 
 <section id="v1" class="lab" data-correct="1"><div class="wrap">
  <div class="lab-head">
   <div class="tag">10 / 14　 优化一 · V1</div>
-  <h2>只改每块的线程数，能快多少？</h2><p class="lead">XCompute 记录的 V0 平均活跃束数是每 CU 8.16 束，离上限 32 束还很远。如果每次派发一个块都能送进来更多束，等数据的时间能用起来吗？</p>
+  <h2>只改每块的线程数，能快多少？</h2><p class="lead">XCompute 把已经进入 CU、还没结束的束叫作活跃束，等数据也算。V0 每个 CU 最多放 32 束，平均只有 8.16 束。能让更多束一起工作吗？</p>
  </div>
  <div class="lab-grid">
   <div class="paper bench"><h3>核函数不变，只改启动配置</h3>
@@ -1373,9 +1308,10 @@ print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
    </div>
    <div class="outcome-content" id="result-v1" hidden tabindex="-1">
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
-    <h3>实际用了 147.60 微秒</h3>
-    <div class="metrics"><div><span>V0 · 411 GB/s</span><b>8.16 束 / CU</b></div><div><span>V1 · 813 GB/s</span><b>19.41 束 / CU</b></div></div>
-    <p>两版每微秒派发约 268 和 265 个块，速度相近。每块带来的束翻倍，每微秒进入设备的束就从 537 增至 1,058。一束等数据时，其他束能先发出读取请求，更多读写可以重叠。</p>
+    <h3>147.60 微秒，平均活跃束从 8.16 增到 19.41</h3>
+    <div class="metrics"><div><span>V0 · 411 GB/s</span><b>MBU 22.8%</b></div><div><span>V1 · 813 GB/s</span><b>MBU 45.0%</b></div></div>
+    <p>每微秒派发的块数差不多（268 和 265），每块却从 2 束变成 4 束。前面的束还在等数据，后面就有更多束进入 CU。</p>
+    <p>这些束可以先发出自己的读请求。更多请求能重叠，同样的 120 MB 用时接近减半，MBU 也接近翻倍。</p>
    </div>
   </div>
  </div>
@@ -1558,10 +1494,10 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
   <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v1.hip -o v1 &amp;&amp; ./v1</pre>
  </div>
 </div>
- <div class="after" hidden><details class="lesson-fold"><summary>追一下计数器 · 为什么活跃束数变成 2.38 倍？</summary><div class="fold-body"><p><b>先排除“装不下”。</b>这两种多束配置每个 CU 最多容纳 16 个块、40 束。V0 每块 2 束，最多 16 × 2 = 32 束。V1 每块 4 束，最多放 10 块，共 40 束。两版因达到块数或束数上限而受阻的指标都是 0.00%。上限只增加了 25%，解释不了全部变化。</p>
+ <div class="after" hidden><details class="lesson-fold"><summary>为什么每块的束数翻倍，平均活跃束数却变成 2.38 倍？</summary><div class="fold-body"><p><b>先排除“装不下”。</b>这两种多束配置每个 CU 最多容纳 16 个块、40 束。V0 每块 2 束，最多 16 × 2 = 32 束。V1 每块 4 束，最多放 10 块，共 40 束。两版因达到块数或束数上限而受阻的指标都是 0.00%。上限只增加了 25%，解释不了全部变化。</p>
 <p><b>再看进入速度。</b>把累计派发束数分别除以 XCompute 记录的耗时（291.04 和 147.68 微秒）。平均每微秒派发的束数是原来的 1.97 倍。两版执行相同的机器代码，访存指令都是 468,750 条。</p>
 <p><b>还要看每束待多久。</b>等数据也算活跃。把平均活跃束数除以每个 CU 每微秒接收的束数，估算每束平均停留时间从 0.97 增至 1.17 微秒。1.97 × 1.21 ≈ 2.38，和 19.41 ÷ 8.16 一致。VL1 访问延迟也从 453 增至 554 个周期。单次请求可能等得更久，整体吞吐仍然可以提高。</p>
-<p>这是对平均值的拆解。派发速度接近是重要线索，但还不能证明它是唯一瓶颈。分析器开启时的耗时只用于解释计数器，图中性能采用独立计时。</p></div></details></div>
+<p><b>再核对吞吐。</b>XCompute 记录的读写合计从 412.32 升至 812.58 GB/s。即使每次读取都要等更久，同时处理更多请求也能提高总吞吐。这里拆解的是平均值，不能据此认定派发是唯一瓶颈。分析器开启时的耗时只用于解释计数器，图中性能采用独立计时。</p></div></details></div>
  <div class="foot"><a class="next" href="#v2">能不能少发几条指令？ <span>→</span></a></div>
 </div></section>
 
@@ -1585,9 +1521,10 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
    </div>
    <div class="outcome-content" id="result-v2" hidden tabindex="-1">
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
-    <h3>用时从 147.60 降到 71.42 微秒</h3>
-    <div class="metrics"><div><span>V1 · 813 GB/s</span><b>468,750 条</b></div><div><span>V2 · 1,680 GB/s</span><b>117,189 条</b></div></div>
-    <p>这是按束统计的向量访存指令数。指令约剩四分之一，算地址和发指令的开销也减少了。但四次加法和 120 MB 的数据都还在，整体加速约 2.07 倍。</p>
+    <h3>147.60 → 71.42 微秒，同样的字节搬得更快</h3>
+    <div class="metrics"><div><span>V1 · 813 GB/s</span><b>MBU 45.0%</b></div><div><span>V2 · 1,680 GB/s</span><b>MBU 93.1%</b></div></div>
+    <p>一整束 64 个线程读一次 A，V1 取 256 字节，V2 取 1,024 字节。发出同样多条指令，就能交给访存单元更多数据。</p>
+    <p>搬完 120 MB，访存指令从 468,750 条降到 117,189 条。算地址、发指令的开销分摊到四项，读写吞吐提高，MBU 随之上升。</p>
    </div>
   </div>
  </div>
@@ -1796,7 +1733,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
 </div>
  <div class="after" hidden><details class="lesson-fold"><summary>另外两次尝试 · float2 和网格步进值得保留吗？</summary><div class="fold-body"><p>用另一组 9 轮、每轮 24 次的对照，固定每块 256 个线程。下表只比较同组实验。</p>
 <table class="measure"><thead><tr><th>每线程怎么做</th><th>有效带宽</th></tr></thead><tbody><tr><td>float2 · 两项</td><td>1,570 GB/s</td></tr><tr><td>float4 · 四项</td><td>1,682 GB/s</td></tr><tr><td>float4 加网格步进</td><td>1,666 GB/s</td></tr></tbody></table>
-<p>从两项改成四项，收益已经小了很多。再让线程循环处理相隔整个网格的下一组数据，想复用已启动的线程，但这次没有跑得更快。循环多了下标更新和判断，派发方式也变了，仅凭耗时不能区分各自的影响。这里保留更简单的 float4。</p></div></details><details class="lesson-fold"><summary>从源码查到机器指令</summary><div class="fold-body"><p>V1 的 <code>global_load_dword</code> 每个有效线程读 4 字节。V2 的 <code>global_load_dwordx4</code> 和 <code>global_store_dwordx4</code> 每个有效线程一次读或写 16 字节。读指令从 312,500 降至 78,126，写指令从 156,250 降至 39,063。</p><p>示例用编译器的四分量向量类型 <code>Float4</code>。要连续访问且首地址满足 16 字节对齐，末尾不足四项时逐个处理。</p></div></details></div>
+<p>从两项改成四项，收益已经小了很多。再让线程循环处理相隔整个网格的下一组数据，想复用已启动的线程，但这次没有跑得更快。循环多了下标更新和判断，派发方式也变了，仅凭耗时不能区分各自的影响。这里保留更简单的 float4。</p></div></details><details class="lesson-fold"><summary>从源码查到机器指令</summary><div class="fold-body"><p><b>按 256 项算。</b>V1 需要 4 束，每束读 A、读 B、写 C，共 12 条访存指令。V2 只需 1 束，发 3 条指令。两种写法都要读写 3,072 字节。减少的是按束发出的指令，显存事务数未必减少到四分之一。</p><p>V1 的 <code>global_load_dword</code> 每个有效线程读 4 字节。V2 的 <code>global_load_dwordx4</code> 和 <code>global_store_dwordx4</code> 每个有效线程一次读或写 16 字节。读指令从 312,500 降至 78,126，写指令从 156,250 降至 39,063。</p><p>XCompute 记录的读写合计从 812.58 升到 1,696.85 GB/s。总字节数和加法次数不变，实测加速约 2.07 倍。若带宽已经用足，减少指令的收益就会变小。</p><p>示例用编译器的四分量向量类型 <code>Float4</code>。要连续访问且首地址满足 16 字节对齐，末尾不足四项时逐个处理。</p></div></details></div>
  <div class="foot"><a class="next" href="#v3">用过一次的数据，值得留在缓存吗？ <span>→</span></a></div>
 </div></section>
 
@@ -1820,9 +1757,10 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
    </div>
    <div class="outcome-content" id="result-v3" hidden tabindex="-1">
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
-    <h3>只省了 0.70 微秒，带宽提高约 1%</h3>
-    <div class="metrics"><div><span>V2 · 默认读写</span><b>71.42 µs</b></div><div><span>V3 · 缓存提示</span><b>70.72 µs</b></div></div>
-    <p>这次编译在向量读写指令上加了 glc slc 修饰，硬件可以调整缓存策略。但指令条数没少，仍要读约 80 MB、写约 40 MB。没有消掉主要的数据搬运成本。</p>
+    <h3>71.42 → 70.72 微秒，只省了 0.70 微秒</h3>
+    <div class="metrics"><div><span>V2 · 1,680 GB/s</span><b>MBU 93.1%</b></div><div><span>V3 · 1,697 GB/s</span><b>MBU 94.0%</b></div></div>
+    <p>每个输入只读一次，放进 L2 后几乎没有机会复用。若硬件减少缓存填充和替换，后续读写请求就可能少排队，更早搬完这 120 MB。</p>
+    <p>这次加上 <code>glc slc</code> 后，带宽提高约 1%，MBU 增加 0.9 个百分点。提示不保证绕过 L2。</p>
    </div>
   </div>
  </div>
@@ -2029,7 +1967,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
   <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 v3.hip -o v3 &amp;&amp; ./v3</pre>
  </div>
 </div>
- <div class="after" hidden><details class="lesson-fold"><summary>只快了 1%，怎么判断这次变化有没有价值？</summary><div class="fold-body"><p>V2 和 V3 的 L2 命中率分别为 0.14% 和 0.11%。提示并不保证绕过所有缓存，这组数据也没有直接测量缓存替换次数。</p><p>分析器采到的吞吐范围有重叠。关掉分析器交替计时 25 轮，V3 每一轮都比 V2 快。对这个固定环境，可以保留这一小步。如果准备换设备，或者下一步马上要读 C，应当把后续计算也放进来再测。</p></div></details></div>
+ <div class="after" hidden><details class="lesson-fold"><summary>只快了 1%，怎么判断这次变化有没有价值？</summary><div class="fold-body"><p>V2 和 V3 的 L2 命中率分别为 0.14% 和 0.11%。命中率下降本身不会提速。这组数据没有直接测量缓存替换次数，也不能证明 L2 被完全绕过。读写合计从 1,696.85 变为 1,708.45 GB/s。两版都要读约 80 MB、写约 40 MB。</p><p>分析器采到的吞吐范围有重叠。关掉分析器交替计时 25 轮，V3 每一轮都比 V2 快。对这个固定环境，可以保留这一小步。如果准备换设备，或者下一步马上要读 C，应当把后续计算也放进来再测。</p></div></details></div>
  <div class="foot"><a class="next" href="#compare">还有多少优化空间？ <span>→</span></a></div>
 </div></section>
 
@@ -2043,7 +1981,7 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
 <div class="lengths"><span>1,000 万项</span><i></i><b>120 MB</b><span>6,400 万项</span><i></i><b>768 MB</b></div>
 <p>数据量放大 6.4 倍。如果每秒搬的数据一样多，用时也应该变成 6.4 倍。</p>
 <div class="calc">70.72 µs × 6.4 ≈ <b>452.61 µs</b></div>
-   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-5" aria-expanded="false">大数组相加 代码</button></div>
+   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-5" aria-expanded="false">大数组相加 代码</button><button type="button" class="code-open" aria-controls="code-4" aria-expanded="false">torch.add 代码</button></div>
   </div>
   <div class="dark outcome">
    <div class="predict">
@@ -2053,9 +1991,10 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
    </div>
    <div class="outcome-content" id="result-compare" hidden tabindex="-1">
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
-    <h3>实测 424.31 微秒，带宽高了 6.7%</h3>
-    <div class="metrics"><div><span>1,000 万项</span><b>1,697 GB/s</b></div><div><span>6,400 万项</span><b>1,810 GB/s</b></div></div>
-    <p>大数组总用时更长，但每百万项只用 6.63 微秒，原来是 7.07 微秒。更多工作可能让设备更久地保持忙碌，启动和收尾的成本也能分摊到更多项。实验没有单独测量这些开销。</p>
+    <h3>424.31 微秒，带宽比小数组高 6.7%</h3>
+    <div class="metrics"><div><span>1,000 万 · 1,697 GB/s</span><b>MBU 94.0%</b></div><div><span>6,400 万 · 1,810 GB/s</span><b>MBU 100.3%</b></div></div>
+    <p>开头要逐步发出读请求，收尾时只剩少数块在跑。数组更长，持续高速读写的时间占比可能更大。每百万项从 7.07 降到 6.63 微秒，同样时间能搬更多数据，MBU 就高了。</p>
+    <p>100.3% 表示略快于实测复制基准。复制是一读一写，相加是两读一写，吞吐略有差别，并未突破物理极限。</p>
    </div>
   </div>
  </div>
@@ -2261,8 +2200,111 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
   <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
   <pre class="terminal" tabindex="0">hipcc -x hip --offload-arch=gfx938 -std=c++17 -O3 large.hip -o large &amp;&amp; ./large</pre>
  </div>
+ <div class="code-panel" hidden id="code-4" role="region" aria-label="torch.add 独立示例">
+  <div class="toolrow"><b>torch.add　·　pytorch_add.py</b>
+   <button class="copy run" data-copy="shell-4">复制终端命令</button>
+   <button class="copy" data-copy="src-4">复制源码</button>
+   <a class="save-src" download="pytorch_add.py">下载源码</a>
+   <button class="close-src">收起代码 ↑</button>
+  </div>
+  <p class="minor">HIP 版 PyTorch · Python 3 · 约 960 MB 设备内存。复制终端命令到 Bash 即可生成文件并运行。看到 PASS 表示校验通过。单独运行的耗时会随设备和负载变化。</p>
+  <pre class="terminal" hidden id="shell-4">( # 在子终端运行，不影响当前目录
+set -eu # 遇到错误就停止
+work=$(mktemp -d) # 新建一个独立目录
+cd &quot;$work&quot; # 进入示例目录
+echo &quot;$work&quot; # 打印源码和程序所在路径
+cat &gt; pytorch_add.py &lt;&lt;&#x27;SOURCE&#x27; # 写入完整源码
+import statistics  # 计算多轮耗时的中位数
+import torch  # 使用支持 HIP 的 PyTorch
+
+if not torch.version.hip or not torch.cuda.is_available():  # 检查 HIP 和设备是否可用
+    raise RuntimeError(&quot;需要 HIP 版 PyTorch 和可见的海光设备&quot;)  # 给出环境提示
+n = 10_000_000  # 向量长度
+sets, rounds, reps = 8, 25, 32  # 缓冲组数、测量轮数和每轮调用次数
+i = torch.arange(n, dtype=torch.int32)  # 先在 CPU 生成下标
+a = (i % 997).float() * 0.5  # 创建 FP32 向量 A
+b = (i % 401).float() * 0.25  # 创建 FP32 向量 B
+A = a.repeat(sets, 1).to(&quot;cuda&quot;)  # HIP 版 PyTorch 也使用 cuda 设备名
+B = b.repeat(sets, 1).to(&quot;cuda&quot;)  # 上传八组输入 B
+C = torch.empty_like(A)  # 提前分配输出，计时不含分配
+data = list(zip(A, B, C))  # 每组保存三个一维视图
+def run(k):  # 一次向量相加
+    x, y, z = data[k]  # 取出本组的两个输入和一个输出
+    torch.add(x, y, out=z)  # 直接把和写入预分配的输出
+
+for k in range(sets):  # 预热全部数据
+    run(k)  # 执行一次加法
+torch.cuda.synchronize()  # 等待预热完成
+start = torch.cuda.Event(enable_timing=True)  # 创建设备计时起点
+stop = torch.cuda.Event(enable_timing=True)  # 创建设备计时终点
+times = []  # 保存每轮耗时
+for r in range(rounds):  # 重复 25 轮
+    start.record()  # 在当前流中记录起点
+    for j in range(reps):  # 每轮执行 32 次
+        run((r + j) % sets)  # 轮换八组地址
+    stop.record()  # 在当前流中记录终点
+    stop.synchronize()  # 等待本轮完成
+    times.append(start.elapsed_time(stop) * 1000 / reps)  # 毫秒换成单次微秒数
+us = statistics.median(times)  # 取中位数
+print(f&quot;{us:.2f} us  {12 * n / us / 1000:.2f} GB/s&quot;)  # 有效带宽按每项 12 字节计算
+if not torch.equal(C[0].cpu(), a + b):  # 逐项比较第一组结果和 CPU 计算结果
+    raise RuntimeError(&quot;结果不一致&quot;)  # 有差异就停止
+print(&quot;PASS&quot;)  # 全部校验通过
+SOURCE
+python3 pytorch_add.py # 运行示例并校验
+)
+</pre>
+  <pre class="source-view" tabindex="0" id="src-4" aria-label="torch.add 带注释源码">import statistics  <span class="comment"># 计算多轮耗时的中位数</span>
+import torch  <span class="comment"># 使用支持 HIP 的 PyTorch</span>
+
+if not torch.version.hip or not torch.cuda.is_available():  <span class="comment"># 检查 HIP 和设备是否可用</span>
+    raise RuntimeError(&quot;需要 HIP 版 PyTorch 和可见的海光设备&quot;)  <span class="comment"># 给出环境提示</span>
+n = 10_000_000  <span class="comment"># 向量长度</span>
+sets, rounds, reps = 8, 25, 32  <span class="comment"># 缓冲组数、测量轮数和每轮调用次数</span>
+i = torch.arange(n, dtype=torch.int32)  <span class="comment"># 先在 CPU 生成下标</span>
+a = (i % 997).float() * 0.5  <span class="comment"># 创建 FP32 向量 A</span>
+b = (i % 401).float() * 0.25  <span class="comment"># 创建 FP32 向量 B</span>
+A = a.repeat(sets, 1).to(&quot;cuda&quot;)  <span class="comment"># HIP 版 PyTorch 也使用 cuda 设备名</span>
+B = b.repeat(sets, 1).to(&quot;cuda&quot;)  <span class="comment"># 上传八组输入 B</span>
+C = torch.empty_like(A)  <span class="comment"># 提前分配输出，计时不含分配</span>
+data = list(zip(A, B, C))  <span class="comment"># 每组保存三个一维视图</span>
+def run(k):  <span class="comment"># 一次向量相加</span>
+    x, y, z = data[k]  <span class="comment"># 取出本组的两个输入和一个输出</span>
+<span class="core">    torch.add(x, y, out=z)  </span><span class="comment"># 直接把和写入预分配的输出</span>
+
+for k in range(sets):  <span class="comment"># 预热全部数据</span>
+    run(k)  <span class="comment"># 执行一次加法</span>
+torch.cuda.synchronize()  <span class="comment"># 等待预热完成</span>
+start = torch.cuda.Event(enable_timing=True)  <span class="comment"># 创建设备计时起点</span>
+stop = torch.cuda.Event(enable_timing=True)  <span class="comment"># 创建设备计时终点</span>
+times = []  <span class="comment"># 保存每轮耗时</span>
+for r in range(rounds):  <span class="comment"># 重复 25 轮</span>
+    start.record()  <span class="comment"># 在当前流中记录起点</span>
+    for j in range(reps):  <span class="comment"># 每轮执行 32 次</span>
+        run((r + j) % sets)  <span class="comment"># 轮换八组地址</span>
+    stop.record()  <span class="comment"># 在当前流中记录终点</span>
+    stop.synchronize()  <span class="comment"># 等待本轮完成</span>
+    times.append(start.elapsed_time(stop) * 1000 / reps)  <span class="comment"># 毫秒换成单次微秒数</span>
+us = statistics.median(times)  <span class="comment"># 取中位数</span>
+print(f&quot;{us:.2f} us  {12 * n / us / 1000:.2f} GB/s&quot;)  <span class="comment"># 有效带宽按每项 12 字节计算</span>
+if not torch.equal(C[0].cpu(), a + b):  <span class="comment"># 逐项比较第一组结果和 CPU 计算结果</span>
+    raise RuntimeError(&quot;结果不一致&quot;)  <span class="comment"># 有差异就停止</span>
+print(&quot;PASS&quot;)  <span class="comment"># 全部校验通过</span>
+</pre>
+  <p class="minor">如果已保存源码，在文件所在目录执行以下命令。</p>
+  <pre class="terminal" tabindex="0">python3 pytorch_add.py</pre>
+ </div>
 </div>
- <div class="after" hidden><details class="lesson-fold"><summary>现在该继续优化吗？</summary><div class="fold-body"><p>V3 在一千万项时已达到大数组实测带宽的约 94%。这个数字是同设备上的参照，不能当作显存物理峰值。相同规模下，V3 比 torch.add 只少用约 0.95 微秒。下一步可以先量它占整个程序耗时的比例，再决定是否值得维护专门的核函数。</p></div></details><details id="overview" class="lesson-fold"><summary>回看六个版本 · 切换条形图、打开代码和实测记录</summary><div class="fold-body"> <div class="opt-compare">
+ <div class="after" hidden><details class="lesson-fold"><summary>补测四种长度，MBU 怎么变？</summary><div class="fold-body">
+<p>上面两次实验的计时轮数不同。为了单独看长度的影响，我们在同型号的设备 3 上补测了 V3。每种长度都测 13 轮，每轮 24 次，轮换 8 组地址。MBU 仍以 1,805.447 GB/s 为参照。</p>
+<table class="measure sizes"><thead><tr><th>项数<br>（万）</th><th>总用时<br>（µs）</th><th>每百万项<br>（µs）</th><th>带宽<br>（GB/s）</th><th>MBU<br>（估算）</th></tr></thead><tbody>
+<tr><td>1,000</td><td>70.66</td><td>7.07</td><td>1,698</td><td>94.1%</td></tr>
+<tr><td>2,000</td><td>138.00</td><td>6.90</td><td>1,739</td><td>96.3%</td></tr>
+<tr><td>4,000</td><td>272.11</td><td>6.80</td><td>1,764</td><td>97.7%</td></tr>
+<tr><td>6,400</td><td>424.83</td><td>6.64</td><td>1,808</td><td>100.1%</td></tr>
+</tbody></table>
+<p>规模放大 6.4 倍，耗时约为原来的 6.0 倍。总用时增加，每项用时下降。补测也出现了这个趋势，但没有单独测量启动和收尾各花了多久。不能推断继续加长就一定更快。</p>
+<p><b>现在该继续优化吗？</b>在原设备上，一千万项的带宽已达到大数组的约 94%。下一步可以先量它占整个程序耗时的比例，再决定是否值得维护专门的核函数。</p></div></details><details id="overview" class="lesson-fold"><summary>回看六个版本 · 切换条形图、打开代码和实测记录</summary><div class="fold-body"> <div class="opt-compare">
   <figure class="opt-chart" style="--reference:93.64%">
    <figcaption class="caption">有效带宽 · GB/s<small>点选版本看原理，点“代码”看示例</small></figcaption>
    <div class="opt-steps" role="group" aria-label="选择版本或展开代码">
@@ -2360,13 +2402,14 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
    <p>练习数据 · 另一个向量相加也要读写 120 MB，耗时 300 微秒。</p>
    <div class="metrics"><div><span>理论上限 / CU</span><b>40 束</b></div><div><span>平均活跃 / CU</span><b>9 束</b></div></div>
    <details><summary>你会先试缓存提示吗？点开看分析</summary>
-    <p>先算出 400 GB/s，再和同设备、同长度的基准比。只有 9 束活跃值得追查，但还不能据此认定瓶颈。</p>
+    <p>先算出 400 GB/s。沿用 1,805 GB/s 的复制参照，MBU 约为 22.2%。只有 9 束活跃值得追查，但还不能据此认定瓶颈。</p>
     <p>先查寄存器、共享内存和块数限制，再比较派发速率。每次只改一个变量，核对结果后关掉分析器重新计时。若要改缓存策略，还要看数据是否复用。</p>
    </details>
   </div>
  </div>
  <details class="lesson-fold"><summary>复习优化路径 · 每一步解决了什么问题？</summary>
  <div class="fold-body">
+  <p><b>先算利用率。</b>V0 的 MFU 约 0.17%，但这道题每做一次加法就要搬 12 字节。先看 MBU，按同一实测复制基准，V0 → V1 → V2 → V3 依次为 22.8%、45.0%、93.1%、94.0%。</p>
   <p><b>V1 增大线程块。</b>每次派发送入更多束。只要还有别的束就绪，一束等待数据时，调度器就能让它们先做。</p>
   <p><b>V2 改用向量读写。</b>每个有效线程通过 <code>global_load_dwordx4</code> 和 <code>global_store_dwordx4</code> 每次读或写 16 字节。字节总数相同，需要发出的访存指令更少。</p>
   <p><b>V3 给一次性数据加提示。</b><code>__builtin_nontemporal_load</code> 和 <code>__builtin_nontemporal_store</code> 在这次编译中生成带 <code>glc slc</code> 修饰的读写指令。硬件可以调整缓存策略，减少一次性数据挤走有用数据的机会。</p>
@@ -2592,13 +2635,13 @@ const residencyMoments=[
   {
     warps:[['waiting','等数据'],['issued','已选中']],
     title:'先选 1 号块的 Wave 0',
-    detail:'0 号块的 Wave 0 在等数据。下标 256–319 在方案一属于 0 号块的 Wave 4，现在归 1 号块的 Wave 0。',
+    detail:'0 号块的 Wave 0 正等全局内存返回数据。1 号块的 Wave 0 已经就绪，先算下标 256–319。这段计算可以掩盖一部分访存延迟。',
     operation:'FP32 加法 · i = 256–319',
   },
   {
     warps:[['issued','已选中'],['sent','已发出加法']],
     title:'现在选 0 号块的 Wave 0',
-    detail:'数据已到，0 号块的 Wave 0 执行加法。两个块仍然驻留。',
+    detail:'0 号块的数据已到，调度器选中它的 Wave 0。两个块都还在 CU 里，调度器无需等 1 号块全部完成。',
     operation:'FP32 加法 · i = 0–63',
   },
   {
@@ -2834,7 +2877,7 @@ choose(groupControls,1);
 
 // 每个实验独立保存当次预测。选择不显示正误，揭晓后才能看实测。
 const feedback={
-  optimize:['同样的加法也有不同的吞吐','这次差距比两倍更大','找对了比较尺度'],
+  optimize:['先算算纯加法需要多久','实际带宽只到参照的两成多','先看能否重叠更多访存请求'],
   v1:['总束数相同，派发速率却变了','每次派发能多送进两束','变大的是块，读写量没变'],
   v2:['数据量相同，指令数却变了','访存指令的开销也要算','指令少到四分之一，时间未必如此'],
   v3:['提示能改变策略，不能省掉读写','命中率低，不代表浪费一定大','输入仍需读取，输出仍需写回'],
