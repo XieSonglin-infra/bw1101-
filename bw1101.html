@@ -762,7 +762,13 @@ header .screen span{display:none}
   </figure>
  </div>
  <div id="length-note" hidden>
-  <p><strong>为什么选 16,384？</strong> 一行 128 个点，刚好画 128 行。换成加法，我们也用 16,384 个数，方便把一个点和一道加法对上。</p>
+  <p><strong>为什么选 16,384？</strong> 为了让图里的线程分工和这台 BW1101 的硬件逐层对应。假设每个 CU 接收一个线程块，每个 SIMD 执行一束线程（Wave）。</p>
+  <div class="mapping">
+   <span>64 个 CU <b>→</b> 64 个线程块</span>
+   <span>每个 CU 有 4 个 SIMD <b>→</b> 每块 4 束</span>
+   <span>一个向量寄存器（VGPR）的 64 个分量 <b>→</b> 每束 64 个线程</span>
+  </div>
+  <p><strong>64 × 4 × 64 = 16,384 个线程</strong>。画画时每个线程画一个点，向量相加时每个线程算一项。</p>
  </div>
  <div class="foot">
   <div class="player">
@@ -2456,6 +2462,9 @@ const lengthNote = $('#length-note');
 lengthToggle.addEventListener('click', () => {
   lengthNote.hidden = !lengthNote.hidden;
   lengthToggle.setAttribute('aria-expanded', String(!lengthNote.hidden));
+  if (!lengthNote.hidden && lengthNote.getBoundingClientRect().bottom > innerHeight) {
+    lengthNote.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
 });
 function choose(buttons, idx) {
   buttons.forEach((btn,k) => btn.setAttribute('aria-pressed',k===idx));
