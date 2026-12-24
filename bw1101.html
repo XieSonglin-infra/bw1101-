@@ -906,6 +906,73 @@ header .screen span{display:none}
 }
 
 @media(min-width:961px) and (max-width:1120px) and (max-height:800px){.lab .wrap{gap:6px}.lab .outcome-content{gap:5px}.lab .after{gap:5px}.lab .bench,.lab .outcome{padding:12px 15px}.lab .lead{margin-top:4px}}
+/* 分块对照和纯读写实验 */
+@media(min-width:560px) and (max-width:890px){header nav{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.bridge .tag{margin-bottom:6px}
+.bridge h2{font-size:clamp(28px,3vw,50px);text-wrap:balance}
+.bridge .lead{font-size:1.04em;margin-top:7px}
+.choices,.io-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,24px)}
+.allocation-choice,.io-example,.io-list{display:grid;gap:.75em;align-content:space-between;padding:clamp(16px,1.6vw,26px);line-height:1.52}
+.allocation-choice{--tone:var(--blue);--light:var(--sky)}
+.allocation-choice.small-blocks{--tone:var(--teal);--light:var(--mint)}
+.allocation-choice h3,.io-example h3,.io-list h3{font-size:1.17em}
+.allocation-choice h3,.allocation-choice strong{color:var(--tone)}
+.allocation-choice figcaption{font-size:.9em;color:var(--sub);margin-bottom:.36em}
+.wave-split,.wave-split span{display:flex;gap:.4em}
+.wave-split>div{flex:1;background:var(--light);border-radius:12px;padding:.62em;text-align:center;color:var(--tone)}
+.wave-split span{margin-top:.4em;gap:.28em}
+.wave-split i{background:var(--tone);border-radius:5px;flex:1;font:600 1.06em/2 var(--mono);color:white}
+.choice-rule,.io-note{padding:.85em 1.1em;border-radius:13px;color:#173665;background:var(--sky)}
+.choice-rule{display:flex;align-items:center;gap:1em}
+.choice-rule b{white-space:nowrap;color:var(--blue)}
+.io-columns{grid-template-columns:minmax(0,.86fr) minmax(0,1.28fr)}
+.io-example{grid-template-columns:minmax(0,1fr)}
+.io-example pre{font-size:clamp(13px,1.12vw,18px);line-height:1.5}
+.io-example p b{color:#93f4dc;white-space:normal}
+.io-flow{display:flex;align-items:center;gap:8px}
+.io-flow span{flex:1;background:#244569;color:#dceaff;border-radius:9px;padding:.48em;text-align:center}
+.io-flow b{margin-left:.55em;color:white}
+.io-flow span:last-child{background:#0b5f55;color:#d6fff3}
+.io-flow i{color:#8cf2d6;font-style:normal}
+.io-list{font-size:.93em;gap:.5em;grid-template-columns:minmax(0,1fr)}
+.io-list a{display:flex;align-items:baseline;gap:.75em;border-top:1px solid var(--line);padding-top:.5em}
+.io-list a b{color:var(--blue);font:700 1em var(--mono);padding:.24em .36em;border-radius:5px;background:var(--sky)}
+.io-list a:hover b{background:var(--blue);color:white}
+.io-list code{font-size:.93em;color:#225497;overflow-wrap:anywhere}
+.io-list a code{display:block;color:var(--teal)}
+.io-note{font-size:.94em}
+#guide-0 th:first-child{width:68%}
+#guide-0 .xfields td:first-child{overflow-wrap:anywhere}
+#optimize .lead strong{color:#1b52cb}
+@media(min-width:961px) and (max-height:820px){
+ .bridge .wrap{gap:9px}
+ .io-columns{gap:14px}
+ .io-list,.io-example{padding:13px 17px;gap:.39em;line-height:1.4}
+ .io-list a{padding-top:.36em}
+ .io-list code{line-height:1.35}
+ .io-note{padding:.56em .85em;line-height:1.4}
+ .bridge .lead{margin-top:4px}
+}
+@media(max-width:960px){
+ .choices,.io-columns{grid-template-columns:minmax(0,1fr)}
+ .io-example pre{font-size:clamp(12px,3.6vw,17px)}
+ .choice-rule{display:block}
+ .choice-rule p{margin-top:4px}
+}
+@media(max-width:560px){
+ .bridge h2{font-size:clamp(24px,6.7vw,29px);text-wrap:pretty}
+ .wave-split>div{padding:.42em}.wave-split i{font-size:.87em}
+ .io-list a{gap:.45em}.io-flow b{display:block;margin-left:0}
+}
+
+@media(min-width:961px) and (max-height:820px){
+ #bandwidth .wrap{gap:7px}
+ .io-list,.io-example{padding:12px 15px}
+ .io-list a{padding-top:.31em}
+ .io-list a code{line-height:1.22}
+ .io-note{font-size:.9em}
+}
+@media(max-width:560px){.bridge h2{text-wrap:balance}}
 </style>
 </head>
 <body>
@@ -913,7 +980,7 @@ header .screen span{display:none}
  <div class="wrap">
   <a href="#intro" class="logo"><svg aria-hidden="true" viewBox="0 0 32 30" width="31" height="30" fill="none" stroke-width="6" stroke-linecap="round"><path d="M4 5H27M4 15H17" stroke="#2155d9"/><path d="M4 25H27" stroke="#007661"/><circle cx="27" cy="15" r="3" fill="#2155d9"/></svg>BW1101 · HIP 入门</a>
   <nav aria-label="章节导航">
-<a href="#intro" aria-current="step">开场</a><a href="#cpu">向量相加</a><a href="#groups">线程块</a><a href="#gpu">核函数</a><a href="#warp">线程束</a><a href="#hardware">硬件</a><a href="#dispatch">块内并发</a><a href="#block-residency">多块驻留</a><a href="#optimize">V0 基线</a><a href="#v1">V1</a><a href="#v2">V2</a><a href="#v3">V3</a><a href="#compare">V4 对照</a>
+<a href="#intro" aria-current="step">开场</a><a href="#cpu">向量相加</a><a href="#groups">线程块</a><a href="#gpu">核函数</a><a href="#warp">线程束</a><a href="#hardware">硬件</a><a href="#dispatch">块内并发</a><a href="#block-residency">多块驻留</a><a href="#block-choice">分块选择</a><a href="#optimize">V0 基线</a><a href="#bandwidth">读写带宽</a><a href="#v1">V1</a><a href="#v2">V2</a><a href="#v3">V3</a><a href="#compare">V4 对照</a>
   </nav>
   <button class="screen" title="切换全屏" aria-label="切换全屏"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg><span>全屏</span></button>
  </div>
@@ -921,7 +988,7 @@ header .screen span{display:none}
 <main>
 <section id="intro"><div class="wrap">
  <div>
-  <div class="tag">01 / 13　 从画画说起</div>
+  <div class="tag">01 / 15　 从画画说起</div>
   <h2>画好 16,384 个点，怎么分工？</h2>
   <p class="lead">把《蒙娜丽莎》拆成 128 × 128 个点。每个点的位置和颜色已知，可以独立绘制。</p>
  </div>
@@ -960,7 +1027,7 @@ header .screen span{display:none}
 
 <section id="cpu"><div class="wrap">
  <div>
-  <div class="tag">02 / 13　 CPU 与 GPU</div>
+  <div class="tag">02 / 15　 CPU 与 GPU</div>
   <h1>向量相加，怎样分工？</h1>
   <p class="lead">A 和 B 各有 <strong>16,384</strong> 个 <code>float</code>。算 C[1] 只用 A[1] 和 B[1]，不用等 C[0]。每个线程写自己的位置，互不干扰。</p>
  </div>
@@ -998,7 +1065,7 @@ header .screen span{display:none}
 </div></section>
 
 <section id="groups"><div class="wrap">
- <div><div class="tag">03 / 13　 线程块</div>
+ <div><div class="tag">03 / 15　 线程块</div>
  <h2>有了数组下标，为什么还需要线程块？</h2>
   <p class="lead">下标决定算哪一项。GPU 按硬件层次分工，把整个线程块交给一个计算单元（CU），再把块内的线程分成束，交给 SIMD 执行。</p></div>
  <figure class="hierarchy" aria-label="BW1101 硬件和线程分工。青色标出 0 号块、0 号束和 0 号线程。">
@@ -1022,7 +1089,7 @@ header .screen span{display:none}
 </div></section>
 <section id="gpu"><div class="wrap">
  <div>
-  <div class="tag">04 / 13　 HIP C++</div>
+  <div class="tag">04 / 15　 HIP C++</div>
   <h2>把一项加法写成核函数</h2>
   <p class="lead">核函数不会自己运行。主机（Host）上的 <code>launch</code> 指定块数和每块线程数，再启动 <code>add</code>。GPU 上每个线程执行一次。</p>
  </div>
@@ -1066,7 +1133,7 @@ header .screen span{display:none}
 
 <section id="warp"><div class="wrap">
  <div>
-  <div class="tag">05 / 13　 线程束 · Wavefront</div>
+  <div class="tag">05 / 15　 线程束 · Wavefront</div>
   <h2>为什么要把线程编成束？</h2>
   <p class="lead">这台 BW1101 的计算单元（CU）里，SIMD 硬件按束执行指令。<strong>每束 64 个线程共享一条指令流</strong>，可以想成共用一个指令队列。做加法时，64 个线程执行同一条指令，各自处理不同的数据。</p>
  </div>
@@ -1083,7 +1150,7 @@ header .screen span{display:none}
 
 <section id="hardware"><div class="wrap">
  <div>
-  <div class="tag">06 / 13　 海光 BW1101 · gfx938</div>
+  <div class="tag">06 / 15　 海光 BW1101 · gfx938</div>
   <h2>谁来算 A[0] + B[0]？</h2>
   <p class="lead">看左图的青色小格。在线程 0 所在的这束里，存 A 和存 B 的两个向量寄存器，各用第 0 个分量保存一个输入。SIMD 执行加法，线程 0 把自己的结果写回 C[0]。</p>
  </div>
@@ -1130,7 +1197,7 @@ header .screen span{display:none}
 
 <section id="dispatch"><div class="wrap">
  <div>
-  <div class="tag">07 / 13　 并发与调度 · 方案一</div>
+  <div class="tag">07 / 15　 并发与调度 · 方案一</div>
   <h2>一个 SIMD 如何并发执行多个线程束？</h2>
   <p class="lead">把向量加长到 <strong>32,768 项</strong>。仍用 64 块，每块 512 个线程，共 8 束。图中 4 个 SIMD 各驻留两束。看 SIMD 0 如何让 Wave 0 和 Wave 4 交替推进。</p>
  </div>
@@ -1155,7 +1222,7 @@ header .screen span{display:none}
 
 <section id="block-residency"><div class="wrap">
  <div>
-  <div class="tag">08 / 13　 并发与调度 · 方案二</div>
+  <div class="tag">08 / 15　 并发与调度 · 方案二</div>
   <h2>一个 CU 能同时驻留两个块吗？</h2>
   <p class="lead"><strong>资源够就可以。</strong>仍算 32,768 项，这次用 128 块，每块 256 个线程。两个块共同驻留时，一块等数据，另一块的就绪束可以先算，让计算和访存重叠。</p>
  </div>
@@ -1174,39 +1241,63 @@ header .screen span{display:none}
  <div class="twin-note"><p><strong>本例一个 CU 最多驻留 10 块。</strong>每块 4 束，40 ÷ 4 = 10。XCompute 给出的多束块硬件上限是 16 块，先碰到的是 40 束的限制。</p>
  <p><strong>块按 CU 分配，SIMD 接收束。</strong>图中每块给每个 SIMD 一束，最多可有来自 10 个块的 10 束。要达到上限，得有足够多的块、寄存器和按块分配的共享内存。</p></div>
  <div class="foot">
-  <a class="next" href="#optimize">一千万项，怎样判断快慢？ <span>→</span></a>
+  <a class="next" href="#block-choice">同样多的束，怎么分块？ <span>→</span></a>
  </div>
+</div></section>
+
+<section id="block-choice" class="bridge"><div class="wrap">
+ <div><div class="tag">09 / 15　并发与调度 · 选择块大小</div>
+ <h2>总共 512 束，分成多少个块更好？</h2>
+ <p class="lead">还是 32,768 项，每个线程算一项。每 64 个线程组成一束。两种方案都要执行 <strong>32,768 ÷ 64 = 512 束</strong>。</p></div>
+ <div class="choices">
+  <article class="paper allocation-choice">
+   <h3>少一些块，每块 8 束</h3>
+   <p><b>64 块 × 512 线程</b>　每块分成 8 束</p>
+   <figure aria-label="平均分配时，一个 CU 接收一个 8 束的块"><figcaption>假设均分给 64 个 CU，放大其中一个</figcaption>
+   <div class="wave-split"><div><b>1 个块</b><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></span></div></div></figure>
+   <p><strong>派发一次就送进 8 束。</strong>如果每微秒能派发的块数有限，每块多带几束，就有机会更快地让更多束发起读取。</p>
+  </article>
+  <article class="paper allocation-choice small-blocks">
+   <h3>多一些块，每块 4 束</h3>
+   <p><b>128 块 × 256 线程</b>　每块分成 4 束</p>
+   <figure aria-label="平均分配时，一个 CU 接收两个各有 4 束的块"><figcaption>同样看一个 CU，合起来也有 8 束</figcaption>
+   <div class="wave-split"><div><b>第一个块</b><span><i>0</i><i>1</i><i>2</i><i>3</i></span></div><div><b>第二个块</b><span><i>0</i><i>1</i><i>2</i><i>3</i></span></div></div></figure>
+   <p><strong>小块更容易利用剩余空间。</strong>假如一个 CU 只剩 4 个束的位置，其他资源都够，4 束的块能进来，8 束的块还得等。</p>
+  </article>
+ </div>
+ <div class="choice-rule"><b>怎么选？</b><p>块派发跟不上，可以试大块。CU 经常放不下下一个块，可以试小块。<strong>哪种更快要实测。</strong>接下来用一千万项，先测每块 2 束，再试 4 束。</p></div>
+ <div class="foot"><a class="next" href="#optimize">V0 · 先测每块 2 束 <span>→</span></a></div>
 </div></section>
 
 <section id="optimize" class="lab" data-correct="2"><div class="wrap">
  <div class="lab-head">
-  <div class="tag">09 / 13　 性能分析 · V0</div>
+  <div class="tag">10 / 15　 性能分析 · V0</div>
   <h2>一千万项用 291.87 微秒，算快吗？</h2>
-  <p class="lead">V0 每块 128 个线程，每个线程算一项。先问两个问题。芯片只做加法，最快要多久？只搬数据，最快又要多久？</p>
+  <p class="lead">V0 让每个线程算一项。每块 <strong>128 个线程（2 束）</strong>，一千万项正好启动 <strong>10,000,000 ÷ 128 = 78,125 个块</strong>。</p>
  </div>
  <div class="lab-grid">
-  <div class="paper bench"><h3>BW1101 · 估算理论最短时间</h3>
+  <div class="paper bench"><h3>这 78,125 个块，一共要搬多少数据？</h3>
 <div class="stream"><span>读 A<b>40 MB</b></span><span>读 B<b>40 MB</b></span><span>写 C<b>40 MB</b></span></div>
 <p>每项读写 12 字节。FP32 乘加峰值约 <span data-k="fma"></span> TFLOP/s，普通加法减半。假设全部读写经过显存，并与计算完全重叠。</p>
 <div class="ceilings"><p>加法　1,000 万 ÷ <span data-k="fp"></span> TFLOP/s ≈ <b><span data-k="tc"></span> µs</b></p>
 <p>访存　120 MB ÷ <span data-k="bw"></span> GB/s ≈ <b><span data-k="tm"></span> µs</b></p>
-<p><strong>理论最短时间 ≈ max(<span data-k="tc"></span>, <span data-k="tm"></span>) = <span data-k="low"></span> µs</strong></p></div>
-<p class="minor" id="roof-note">FP32 用纯加法推算值。带宽是教学假设，现场标称峰值未核实。</p>
-   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-0" aria-expanded="false">V0 代码</button><button type="button" class="code-open guide-toggle" aria-controls="guide-0" aria-expanded="false">XCompute 复查</button><button type="button" class="code-open guide-toggle" aria-controls="roof" aria-expanded="false">峰值与假设</button></div>
+<p><strong>参考用时 ≈ max(<span data-k="tc"></span>, <span data-k="tm"></span>) = <span data-k="low"></span> µs</strong></p></div>
+<p class="minor" id="roof-note">带宽取同卡流式复制实测值的近似值 1,800 GB/s。</p>
+   <div class="code-buttons"><button type="button" class="code-open" aria-controls="code-0" aria-expanded="false">V0 代码</button><button type="button" class="code-open guide-toggle" aria-controls="guide-0" aria-expanded="false">XCompute 复查</button><button type="button" class="code-open guide-toggle" aria-controls="roof" aria-expanded="false">算力与带宽</button></div>
   </div>
   <div class="dark outcome">
    <div class="predict">
-    <p class="lab-kicker">先猜一猜</p><h3 id="question-optimize">和理论下限相比，V0 应该先查哪里？</h3>
+    <p class="lab-kicker">先猜一猜</p><h3 id="question-optimize">和参考用时相比，V0 应该先查哪里？</h3>
     <div class="picks" role="group" aria-labelledby="question-optimize"><button type="button" class="pick" aria-pressed="false"><i>A</i><span>加法太慢，先提高计算吞吐</span></button><button type="button" class="pick" aria-pressed="false"><i>B</i><span>显存带宽已用满，优化空间很小</span></button><button type="button" class="pick" aria-pressed="false"><i>C</i><span>读写还有余量，先查访存并发</span></button></div>
     <div class="reveal-line"><span class="hint" aria-live="polite">也可以直接看结果</span><button type="button" class="reveal" aria-controls="result-optimize">揭晓实测 <span>→</span></button></div>
    </div>
    <div class="outcome-content" id="result-optimize" hidden tabindex="-1">
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
-    <h3>还不够快，实测用时约为下限的 <span data-k="factor"></span> 倍</h3>
-<p>加法能与搬数据重叠，较慢的一项决定下限。访存耗时约为纯加法的 <b><span data-k="ratio"></span> 倍</b>。提高加法吞吐，对这个下限影响很小。</p>
+    <h3>还不够快，实测用时约为参考值的 <span data-k="factor"></span> 倍</h3>
+<p>加法与访存完全重叠时，用时取两者中的较大值。访存耗时约为纯加法的 <b><span data-k="ratio"></span> 倍</b>。提高加法吞吐，对总用时的影响很小。</p>
 <div class="metrics"><div><span>实测 · 34.26 GFLOP/s</span><b>MFU ≈ <span data-k="mfu"></span></b></div><div><span>有效带宽 · 411.14 GB/s</span><b>MBU ≈ <span data-rate="0"></span></b></div></div>
-<p>120 MB ÷ 291.87 µs ≈ 411.14 GB/s。再除以 <span data-k="bw"></span> GB/s，就是带宽利用率（MBU）。</p>
-<p>显存还有余量。先查 CU 里有没有足够多的线程束，能在等待数据时接着发起读取。</p>
+<p>120 MB ÷ 291.87 µs ≈ 411.14 GB/s。带宽利用率（MBU）用有效带宽除以实测参考带宽 <span data-k="ref"></span> GB/s。</p>
+<p>XCompute 显示每个 CU 最多驻留 32 束，平均只有 <b>8.16 束</b>。每块多带几束，能让更多读取同时进行吗？</p>
    </div>
   </div>
  </div>
@@ -1390,11 +1481,14 @@ int main(int argc, char**) { <span class="comment">// 不带参数时计时，�
  </div>
 
 <div class="code-panel xguide" hidden id="guide-0" role="region" aria-label="V0 的 XCompute 复查">
- <div class="toolrow"><b>V0 · 用 XCompute 复查驻留上限、活跃束数和机器指令</b><button type="button" class="close-src">收起</button></div>
- <div class="xguide-grid"><div><h3>对照同一张卡的七轮复测</h3><table class="measure xfields"><thead><tr><th>XCompute 指标</th><th>V0</th></tr></thead><tbody><tr class="keyfield"><td>L2_Fabric-Rd BW</td><td>274.58 GB/s</td></tr><tr class="keyfield"><td>L2_Fabric-Wr BW</td><td>137.29 GB/s</td></tr><tr class="keyfield"><td>theoretical active waves per CU</td><td>32 束</td></tr><tr class="keyfield"><td>achieved active waves per CU</td><td>8.14 束</td></tr><tr><td>Dispatched Workgroups</td><td>78,125 块</td></tr><tr><td>Dispatched Wavefronts</td><td>156,250 束</td></tr><tr><td>TD-Load Instr</td><td>312,500 条</td></tr><tr><td>TD-Store Instr</td><td>156,250 条</td></tr><tr><td>L2-Hit Rate</td><td>0.29%</td></tr><tr><td>L2_Fabric-Read Stall</td><td>0.00%</td></tr><tr><td>TD-Busy</td><td>99.06%</td></tr></tbody></table></div><div>
- <h3>先读高亮行</h3><p>先把读写吞吐相加，274.58 + 137.29 = 411.87 GB/s。再比较每 CU 理论 32 束和实测 8.14 束，实际只用了约四分之一的驻留容量。已驻留的束可能还在等数据。原实验是 8.16 束，两次结果接近。</p><p><b>怎么看驻留上限？</b>在 <code>metrics/xcd_0.csv</code> 中找 <code>thread group limit</code> 开头的行。TG 即线程块。对照 CU 的块数限制、束容量、VGPR、SGPR 和 LDS，取最小值。V0 每块 2 束，最多 16 块即 32 束。V1–V4 每块 4 束，最多 10 块即 40 束。平均活跃束数无法精确反推出驻留块数，块内各束可能先后结束。</p>
- <p><b>核对机器指令。</b>在 <code>isa/</code> 下的 CSV 中查看 <code>Opcode</code> 和 <code>Operands</code> 两列，查找标量读写 <code>global_load_dword</code> 和 <code>global_store_dword</code>。对齐的主路径与处理尾部的指令要分开看。</p>
- <p class="minor">表中用本次基准程序七轮采集的中位数。主图保留原独立计时。独立示例可复查同样的计算过程，单次读数会有波动。</p></div></div>
+ <div class="toolrow"><b>V0 · 用 XCompute 看读写带宽和每个 CU 的活跃束数</b><button type="button" class="close-src">收起</button></div>
+ <div class="xguide-grid"><div><h3>同卡七轮复测的中位数</h3><table class="measure xfields"><thead><tr><th>XCompute 指标</th><th>V0</th></tr></thead><tbody><tr class="keyfield"><td>L2_Fabric-Rd BW</td><td>274.58 GB/s</td></tr><tr class="keyfield"><td>L2_Fabric-Wr BW</td><td>137.29 GB/s</td></tr><tr class="keyfield"><td>theoretical active waves per CU</td><td>32 束</td></tr><tr class="keyfield"><td>achieved active waves per CU</td><td>8.14 束</td></tr></tbody></table>
+ <p>复测读写合计为 <b>274.58 + 137.29 = 411.87 GB/s</b>，与原实验按字节数和时间算出的 411.14 GB/s 接近。</p>
+ <p class="minor">这两行带宽来自 L2 与显存之间的传输路径。独立计时算的是程序有效带宽，数值可能略有不同。</p></div><div>
+ <h3>每个 CU 能放多少束，实际有多少束？</h3>
+ <p><b>理论上限 32 束。</b>V0 每块 2 束，一个 CU 最多接收 16 个这样的块，所以最多同时驻留 16 × 2 = 32 束。</p>
+ <p><b>平均活跃 8.14 束。</b>已经进入 CU、尚未结束的束都算活跃，包括正在等数据的束。把不同时间、不同 CU 的活跃束数取平均，就会出现小数。原实验是 8.16 束，复测与它接近。</p>
+ <p><b>为什么 V1 试每块 4 束？</b>平均只用到约四分之一的驻留容量。假如每微秒派发的块数变化不大，每块从 2 束改成 4 束，单位时间进来的束就能接近翻倍。接下来要实测平均活跃束数和带宽是否一起升高。</p></div></div>
  <div class="toolrow"><b>复现 V0 · XCompute 4.9.1</b><button type="button" class="copy" data-copy="xcu-0">复制命令</button></div>
  <p>先展开 V0 代码，复制终端命令并在 Bash 中运行。进入程序打印的临时目录，确认设备空闲后执行下面的命令。用 <code>dispatch_summary.csv</code> 里的毫秒数乘 1,000 得到微秒数。比较耗时时请关闭分析器。</p>
  <pre class="terminal" id="xcu-0" tabindex="0">( # 在上面示例输出的目录执行
@@ -1406,36 +1500,61 @@ export HIP_VISIBLE_DEVICES=0  # 先确认设备 0 空闲
   -S occupancy,scheduler_statistics,memory_workload,memory_chart,instruction_statistics,speed_of_light,compute_workload \
   --isa -F csv -D &quot;$out/run&quot; ./v0 profile  # 只执行一次核函数
 find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x27;*/isa/*.csv&#x27;  # 输出报告位置
-)</pre></div><div class="code-panel xguide" hidden id="roof" role="region" aria-label="算力与带宽假设">
- <div class="toolrow"><b>理论值怎么来？改一改，看看时间下限怎么变</b><button type="button" class="close-src">收起</button></div>
+)</pre></div><div class="code-panel xguide" hidden id="roof" role="region" aria-label="算力与带宽参考值">
+ <div class="toolrow"><b>参考值怎么来？改一改，看看用时怎么变</b><button type="button" class="close-src">收起</button></div>
  <div class="parameter-bar">
  <label>FP32 纯加法（TFLOP/s）<input type="number" id="add-limit" min="5" max="100" step="any" value="5.5296"></label>
- <label>显存带宽（GB/s）<input type="number" id="mem-limit" min="1810" max="10000" step="any" value="2400"></label>
- <button type="button" class="copy" id="restore-limits">恢复教学值</button></div>
+ <label>估算用时的带宽（GB/s）<input type="number" id="mem-limit" min="1000" max="10000" step="any" value="1800"></label>
+ <button type="button" class="copy" id="restore-limits">恢复默认值</button></div>
  <p id="limit-msg" aria-live="polite"></p>
  <p><b>FP32 算力按设备参数推算。</b>这张卡在 HIP 中显示为 BW1100、gfx938，有 64 个 CU，频率为 1.35 GHz。这里看海光的向量运算单元（VALU）。按每个 SIMD 每周期完成 16 次普通 FP32 加法估算，峰值为 64 × 4 × 16 × 1.35 GHz = <strong>5.5296 TFLOP/s</strong>。一束有 64 个线程，不能据此推断每周期算完 64 次加法。</p>
  <p>乘加（FMA）算一次乘法和一次加法，按相同发射率估算，峰值为 <strong>11.0592 TFLOP/s</strong>。同卡用 8 条独立累加链复核，普通 <code>v_add_f32_e32</code> 实测 5.36 TFLOP/s，<code>v_fma_f32</code> 实测 10.64 TFLOP/s。</p>
  <p><b>为什么有两个分母？</b>V0 只有普通加法，估算计算耗时用加法峰值。算力利用率（MFU）用实际算力除以乘加峰值。XCompute 复测中，<code>VALU FLOPs(F32)</code> 约 34.32 GFLOP/s，<code>valu_flops_pop</code> 为 0.31%，反推参考峰值约 11.1 TFLOP/s，与乘加模型相符。</p>
- <p><b>带宽用假设值演算。</b>现场未核实本卡的 HBM 总位宽与有效数据率。<a href="https://haink.org/knowledge/brands/sugon/deepcomputing-dcu" target="_blank" rel="noopener noreferrer">同代 144 GB 加速卡的公开资料</a>列出 2.4 TB/s，未给出确切型号。因此暂用 2,400 GB/s 做课堂演算，不能当作 BW1101 的已确认规格。若有本卡的规格表，可输入相应峰值。</p>
- <p><b>再用实测交叉检查。</b>同卡复制实测 1,805.447 GB/s。按该速度搬完 120 MB 约需 66.5 µs，V0 也只达到复制速度的 22.8%。即使不依赖带宽假设，也能看出还有优化空间。</p>
- <p class="minor">单位按十进制计算。输入仅影响这次打开的页面，不修改原始实测记录。参数范围限于本课的访存受限情形，带宽须覆盖已实测的 1,810 GB/s。</p></div>
+ <p><b>MBU 的分母固定为 1,800 GB/s。</b>同一张卡做流式复制，实测为 1,805.447 GB/s。取整到百位后，全课统一用 1,800 GB/s 作比较。复制读一个数组、写一个数组，向量相加读两个数组、写一个数组。两种任务的有效带宽可能略有差异。</p>
+ <p class="minor">带宽单位按十进制计算。上面的带宽输入框仅用于估算用时。修改它不会改变实测结果和 MBU。</p></div>
 </div>
- <div class="after" hidden><details class="lesson-fold"><summary>带宽要跑得高，XCompute 先看哪几项？</summary><div class="fold-body">
- <p><b>先检查搬了多少。</b>每项需要 12 字节。用 <code>L2_Fabric-Read Size</code> 和 <code>L2_Fabric-Write Size</code> 核对实际流量。V0 约读 80 MB、写 40 MB，与预期相符。读写合计吞吐看 <code>L2_Fabric-Rd BW</code> 和 <code>L2_Fabric-Wr BW</code>。</p>
- <p><b>请求能接得上吗？</b>显存返回一次请求需要时间。在途请求足够多，等待才有机会重叠。把 <code>achieved active waves per CU</code> 和 <code>theoretical active waves per CU</code> 放在一起看。V0 平均只有 8.16 束，上限 32 束，这是 V1 的切入点。</p>
- <p><b>每条指令能搬多少？</b>把读写字节数除以 <code>TD-Load Instr</code> 与 <code>TD-Store Instr</code> 之和。若每次取数少，算地址和发指令就容易跟不上，V2 检查这一点。</p>
- <p><b>数据会复用吗？</b>对照代码、<code>L2-Hit Rate</code> 和 <code>L2_Fabric-Read Stall</code>。只读一次的数据命中率低很正常。V3 要验证的是改变缓存策略能否减少等待。</p>
- <p><b>能持续读写多久？</b>看 <code>TD-Busy</code>，再把耗时换算到每百万项。V4 改变长度，检查小规模时开头和收尾是否占了较大比例。</p>
- <p>这些指标提供排查线索。每次只变一个条件，校验输出，关闭分析器复测时间，才能判断改动有没有用。</p>
+ <div class="after" hidden><details class="lesson-fold"><summary>总共 156,250 束，为什么每个 CU 平均只有 8.16 束？</summary><div class="fold-body">
+ <p>78,125 个块，每块 2 束。把整个核函数从头到尾执行过的束都数一遍，得到 156,250 束。</p>
+ <p>如果只看某个时刻，一个 CU 里有 8 束还没结束，就记 8 束。下一刻进来 2 束，结束了 1 束，就记 9 束。等待数据的束也在里面。对各个 CU 和执行时间取平均，原实验得到 8.16 束。</p>
+ <p>每个 CU 最多能驻留 32 束。既然还有空间，V1 就试着每次送进 4 束，看能不能让更多读请求重叠。</p>
  </div></details></div>
- <div class="foot"><a class="next" href="#v1">只改线程块大小 <span>→</span></a></div>
+ <div class="foot"><a class="next" href="#bandwidth">先去掉加法，只看读写 <span>→</span></a></div>
+</div></section>
+
+<section id="bandwidth" class="bridge"><div class="wrap">
+ <div><div class="tag">11 / 15　性能分析 · 纯读写</div>
+ <h2>只读写显存，怎样打满带宽？</h2>
+ <p class="lead">先去掉加法，让每个线程把一个数从 A 复制到 C。要接近 <strong>1,800 GB/s</strong>，每微秒就要持续搬动约 <strong>1.8 MB</strong> 的有效数据。</p></div>
+ <div class="io-columns">
+  <div class="dark io-example">
+   <h3>只读一次，写一次</h3>
+   <pre tabindex="0"><span class="kw">__global__ void</span> copy_only(
+    const float* A, float* C, int n) {
+    int i = blockIdx.x * blockDim.x
+          + threadIdx.x;
+    if (i &lt; n) <span class="sum">C[i] = A[i];</span>
+}</pre>
+   <div class="io-flow"><span>读 A<b>40 MB</b></span><i>→</i><span>写 C<b>40 MB</b></span></div>
+   <p>一千万项共读写 80 MB，目标用时为<br><b>80 MB ÷ 1,800 GB/s ≈ 44.44 µs</b>。</p>
+   <p class="minor">1,800 GB/s 取自同卡大数组复制实测，上面这段简化代码未单独计时。</p>
+  </div>
+  <div class="paper io-list"><h3>XCompute 里，先核对流量，再找原因</h3>
+   <div class="io-total"><b>读写量对得上吗？</b>　检查 <code>L2_Fabric-Read Size</code> 和 <code>L2_Fabric-Write Size</code> 是否各约 40 MB。再把 <code>L2_Fabric-Rd BW</code> 和 <code>L2_Fabric-Wr BW</code> 相加，对照目标。</div>
+   <a href="#v1"><b>V1</b><div><strong>请求够多吗？</strong>　每个 CU 的平均活跃束数偏低时，能重叠的请求可能太少。<code>achieved active waves per CU · theoretical active waves per CU</code></div></a>
+   <a href="#v2"><b>V2</b><div><strong>每条指令搬多少？</strong>　用有效字节数除以读写指令总数。每条搬得越多，所需指令越少。<code>TD-Load Instr + TD-Store Instr</code></div></a>
+   <a href="#v3"><b>V3</b><div><strong>缓存有帮助吗？</strong>　只读一次，低命中率很常见。改策略后看读请求受阻的比例。<code>L2-Hit Rate · L2_Fabric-Read Stall</code></div></a>
+   <a href="#compare"><b>V4</b><div><strong>传输能持续多久？</strong>　增大数据量，看传输单元忙碌比例能否提高、每百万项用时能否缩短。<code>TD-Busy</code></div></a>
+  </div>
+ </div>
+ <p class="io-note"><b>忙碌就等于满带宽吗？</b>　V0 复测的 TD-Busy 达到 99.06%，原实验的 MBU 却只有 22.8%。活跃束数也没有统一的达标线。关掉分析器，看有效带宽能否稳定接近复制基准。</p>
+ <div class="foot"><a class="next" href="#v1">回到向量相加 · 先试每块 4 束 <span>→</span></a></div>
 </div></section>
 
 <section id="v1" class="lab" data-correct="1"><div class="wrap">
  <div class="lab-head">
-  <div class="tag">10 / 13　 优化一 · V1</div>
+  <div class="tag">12 / 15　 优化一 · V1</div>
   <h2>只改每块的线程数，能快多少？</h2>
-  <p class="lead">V0 读写量符合预期，但每个 CU 的平均活跃束数只有 <strong>8.16 / 32</strong>。等数据的束也算活跃。若几束都在等，就没多少新请求能发给显存。</p>
+  <p class="lead">回到向量相加。V0 读 80 MB、写 40 MB，流量符合预期。先查并发，每个 CU 平均只有 <strong>8.16 束</strong>活跃，离 32 束的上限还很远。</p>
  </div>
  <div class="lab-grid">
   <div class="paper bench"><h3>为什么先增大线程块？</h3>
@@ -1453,7 +1572,7 @@ find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x
    </div>
    <div class="outcome-content" id="result-v1" hidden tabindex="-1">
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
-    <h3>平均活跃束 8.16 → 19.41，用时降至 147.60 µs</h3><div class="metrics"><div><span>V0 · 411 GB/s</span><b>MBU ≈ <span data-rate="0"></span></b></div><div><span>V1 · 813 GB/s</span><b>MBU ≈ <span data-rate="1"></span></b></div></div><div class="mbu-hint">MBU 按 <span data-k="bw"></span> GB/s（<span data-k="basis"></span>）估算 · <a href="#optimize">查看 V0</a></div>
+    <h3>平均活跃束 8.16 → 19.41，用时降至 147.60 µs</h3><div class="metrics"><div><span>V0 · 411 GB/s</span><b>MBU ≈ <span data-rate="0"></span></b></div><div><span>V1 · 813 GB/s</span><b>MBU ≈ <span data-rate="1"></span></b></div></div><div class="mbu-hint">MBU 分母为同卡实测参考带宽 <span data-k="ref"></span> GB/s · <a href="#optimize">查看 V0</a></div>
 <p>整个设备每微秒派发 268 → 265 块，几乎没变。每块从 2 束变成 4 束，每微秒就能派发 537 → 1,058 束。</p>
 <p>前面的束在等数据，后面的束已经能发起读取。更多请求重叠，读写吞吐接近翻倍。两版真正做加法的仍是 156,250 束。</p>
    </div>
@@ -1665,7 +1784,7 @@ find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x
 
 <section id="v2" class="lab" data-correct="1"><div class="wrap">
  <div class="lab-head">
-  <div class="tag">11 / 13　 优化二 · V2</div>
+  <div class="tag">13 / 15　 优化二 · V2</div>
   <h2>数据量没变，少发指令有用吗？</h2>
   <p class="lead">V1 的活跃束变多了，读写 120 MB 仍用了 <strong>468,750 条访存指令</strong>。把字节数除以指令数，平均每条只搬 256 字节。能让一次发出的指令多搬一些吗？</p>
  </div>
@@ -1685,7 +1804,7 @@ find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x
    </div>
    <div class="outcome-content" id="result-v2" hidden tabindex="-1">
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
-    <h3>访存指令降至 117,189 条，用时 71.42 µs</h3><div class="metrics"><div><span>V1 · 813 GB/s</span><b>MBU ≈ <span data-rate="1"></span></b></div><div><span>V2 · 1,680 GB/s</span><b>MBU ≈ <span data-rate="2"></span></b></div></div><div class="mbu-hint">MBU 按 <span data-k="bw"></span> GB/s（<span data-k="basis"></span>）估算 · <a href="#optimize">查看 V0</a></div>
+    <h3>访存指令降至 117,189 条，用时 71.42 µs</h3><div class="metrics"><div><span>V1 · 813 GB/s</span><b>MBU ≈ <span data-rate="1"></span></b></div><div><span>V2 · 1,680 GB/s</span><b>MBU ≈ <span data-rate="2"></span></b></div></div><div class="mbu-hint">MBU 分母为同卡实测参考带宽 <span data-k="ref"></span> GB/s · <a href="#optimize">查看 V0</a></div>
 <p>同样算 256 项，V1 用 4 束，各发 2 读 1 写，共 12 条访存指令。V2 用 1 束，只发 3 条。实测每条平均搬约 1,024 字节。</p>
 <p>算地址和发指令的开销分摊到四项。相同的发指令速度就能送出更多数据，120 MB 的读写量没变，用时却减少了一半以上。</p>
    </div>
@@ -1920,7 +2039,7 @@ find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x
 
 <section id="v3" class="lab" data-correct="0"><div class="wrap">
  <div class="lab-head">
-  <div class="tag">12 / 13　 优化三 · V3</div>
+  <div class="tag">14 / 15　 优化三 · V3</div>
   <h2>缓存命中率只有 0.14%，还要留吗？</h2>
   <p class="lead">V2 已经用上宽指令。XCompute 显示 L2 命中率只有 <strong>0.14%</strong>。每个输入只读一次，低命中率在意料之中。真正要查的是，读请求有没有被阻塞。</p>
  </div>
@@ -1939,7 +2058,7 @@ find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x
    </div>
    <div class="outcome-content" id="result-v3" hidden tabindex="-1">
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
-    <h3>读请求阻塞 22.77% → 17.57%，只省了 0.70 µs</h3><div class="metrics"><div><span>V2 · 1,680 GB/s</span><b>MBU ≈ <span data-rate="2"></span></b></div><div><span>V3 · 1,697 GB/s</span><b>MBU ≈ <span data-rate="3"></span></b></div></div><div class="mbu-hint">MBU 按 <span data-k="bw"></span> GB/s（<span data-k="basis"></span>）估算 · <a href="#optimize">查看 V0</a></div>
+    <h3>读请求阻塞 22.77% → 17.57%，只省了 0.70 µs</h3><div class="metrics"><div><span>V2 · 1,680 GB/s</span><b>MBU ≈ <span data-rate="2"></span></b></div><div><span>V3 · 1,697 GB/s</span><b>MBU ≈ <span data-rate="3"></span></b></div></div><div class="mbu-hint">MBU 分母为同卡实测参考带宽 <span data-k="ref"></span> GB/s · <a href="#optimize">查看 V0</a></div>
 <p>这次编译在读写指令上加了 <code>glc slc</code>。读写量仍为 120 MB，指令仍为 117,189 条。独立计时从 71.42 降至 70.72 µs。</p>
 <p>阻塞占比下降，带宽只提高约 1%。阻塞可以和其他工作重叠。计数器不能证明完全绕过了 L2，也无法把节省的时间全归给缓存替换。</p>
    </div>
@@ -2172,7 +2291,7 @@ find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x
 
 <section id="compare" class="lab" data-correct="0"><div class="wrap">
  <div class="lab-head">
-  <div class="tag">13 / 13　 规模对照 · V4</div>
+  <div class="tag">15 / 15　 规模对照 · V4</div>
   <h2>再多算几倍，带宽还会上升吗？</h2>
   <p class="lead">V3 每条访存指令平均搬约 1,024 字节，数据传输单元有 <strong>95.70%</strong> 的时间在忙。能否再提高？V4 保留 V3 核函数，只增加向量长度。</p>
  </div>
@@ -2191,7 +2310,7 @@ find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x
    </div>
    <div class="outcome-content" id="result-compare" hidden tabindex="-1">
     <span class="answer-id"></span><div class="review"><span class="guess-line"></span><button type="button" class="reset">重新猜</button></div>
-    <h3>TD-Busy 升至 99.52%，每百万项 7.07 → 6.63 µs</h3><div class="metrics"><div><span>V3 · 1,697 GB/s</span><b>MBU ≈ <span data-rate="3"></span></b></div><div><span>V4 · 1,810 GB/s</span><b>MBU ≈ <span data-rate="5"></span></b></div></div><div class="mbu-hint">MBU 按 <span data-k="bw"></span> GB/s（<span data-k="basis"></span>）估算 · <a href="#optimize">查看 V0</a></div>
+    <h3>TD-Busy 升至 99.52%，每百万项 7.07 → 6.63 µs</h3><div class="metrics"><div><span>V3 · 1,697 GB/s</span><b>MBU ≈ <span data-rate="3"></span></b></div><div><span>V4 · 1,810 GB/s</span><b>MBU ≈ <span data-rate="5"></span></b></div></div><div class="mbu-hint">100.6% 表示略高于 <span data-k="ref"></span> GB/s 的复制基准，未超出物理极限。</div>
 <p>复测中，每个 CU 平均活跃 32.53 → 32.51 束，几乎没变。读写合计从 1,701 升至 1,799 GB/s，传输单元持续忙碌的时间占比更高。</p>
 <p>独立计时共 424.31 µs。数据多了 6.4 倍，用时约为 6 倍。结果符合开销被摊薄的解释，但没有单独测量启动和收尾时间。</p>
    </div>
@@ -2513,7 +2632,7 @@ find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x
 )</pre></div>
 </div>
  <div class="after" hidden><details class="lesson-fold"><summary>补测四种长度，MBU 怎么变？</summary><div class="fold-body">
-<p>上面两次实验的计时轮数不同。为了单独看长度的影响，我们在同型号的设备 3 上补测了 V3。每种长度都测 13 轮，每轮 24 次，轮换 8 组地址。MBU 以本课选择的 <span data-k="bw"></span> GB/s 为参照。</p>
+<p>上面两次实验的计时轮数不同。为了单独看长度的影响，我们在同型号的设备 3 上补测了 V3。每种长度都测 13 轮，每轮 24 次，轮换 8 组地址。MBU 仍以实测参考带宽 <span data-k="ref"></span> GB/s 为分母。</p>
 <table class="measure sizes"><thead><tr><th>项数<br>（万）</th><th>总用时<br>（µs）</th><th>每百万项<br>（µs）</th><th>带宽<br>（GB/s）</th><th>MBU<br>（估算）</th></tr></thead><tbody>
 <tr><td>1,000</td><td>70.66</td><td>7.07</td><td>1,698</td><td data-bw="1698.268"></td></tr>
 <tr><td>2,000</td><td>138.00</td><td>6.90</td><td>1,739</td><td data-bw="1739.132"></td></tr>
@@ -2550,7 +2669,7 @@ find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x
      <button class="chart-code" type="button" aria-label="大数组相加 代码" aria-controls="code-5">代码</button>
     </div>
    </div>
-   <p class="minor">点选版本查看原理。前五项均为 1,000 万项，最后一项为 6,400 万项。<span id="chart-baseline">虚线为输入的带宽上限。</span></p>
+   <p class="minor">点选版本查看原理。前五项均为 1,000 万项，最后一项为 6,400 万项。<span id="chart-baseline">虚线为同卡实测复制带宽的参考值。</span></p>
   </figure>
   <div class="opt-story" id="opt-detail" aria-live="polite" aria-atomic="true">
    <h3 id="opt-name"></h3>
@@ -2564,7 +2683,7 @@ find &quot;$out&quot; -name xcd_0.csv -o -name dispatch_summary.csv -o -path &#x
   </div>
  </div>
  <div class="opt-context">
-  <p class="insight"><span>同样一千万项，V0 用了 291.87 微秒，V3 只用 <strong>70.72 微秒</strong>。加速比为 <strong>4.13×</strong>，按 <span data-k="bw"></span> GB/s 估算，MBU 从 <strong><span data-rate="0"></span></strong> 提升到 <strong><span data-rate="3"></span></strong>。</span></p>
+  <p class="insight"><span>同样一千万项，V0 用了 291.87 微秒，V3 只用 <strong>70.72 微秒</strong>。加速比为 <strong>4.13×</strong>，按实测参考带宽 <span data-k="ref"></span> GB/s 计算，MBU 从 <strong><span data-rate="0"></span></strong> 提升到 <strong><span data-rate="3"></span></strong>。</span></p>
   <details>
    <summary>查看 V0–V4 的同卡复测与原始实验记录</summary>
 <h3>同卡复测 · V0 到 V4</h3><table class="measure all-measure"><thead><tr><th>版本</th><th>活跃束 / CU</th><th>读写指令</th><th>TD-Busy</th><th>读写合计<br>GB/s</th></tr></thead><tbody><tr><td>V0</td><td>8.14</td><td>468,750</td><td>99.06%</td><td>411.87</td></tr><tr><td>V1</td><td>19.28</td><td>468,750</td><td>98.33%</td><td>811.69</td></tr><tr><td>V2</td><td>32.29</td><td>117,189</td><td>96.41%</td><td>1,693.02</td></tr><tr><td>V3</td><td>32.53</td><td>117,189</td><td>95.70%</td><td>1,700.69</td></tr><tr><td>V4</td><td>32.51</td><td>750,000</td><td>99.52%</td><td>1,799.10</td></tr></tbody></table><p>独立采集七轮，各列取中位数。读写合计先逐轮相加。V4 的输入是前四版的 6.4 倍。各节“XCompute 复查”可看具体字段和命令。</p><h3>原实验 · V0 到 V3</h3>   <p><strong>怎样读这张表？</strong>　活跃束数表示每个 CU 平均有多少束已经驻留、尚未结束，其中也包括等数据的束。吞吐按 L2 缓存与芯片互连（Fabric）之间每秒读写的字节数计算，单位为 GB/s。</p>
@@ -2953,7 +3072,7 @@ const optimizationVersions=[
 const optimizationButtons=all('.opt-choice .opt-row');
 // 百分比用未取整的带宽计算，保留原计时精度。
 const throughput=[411.13540068,812.98148228,1680.203751,1696.834854,1674.45902125,1809.986];
-let copyThroughput=2400;
+const copyThroughput=1800; // 同卡实测复制带宽取整，仅作参照。
 const chartSwitch=all('.chart-switch button');
 function setChartUnit(mbu){
   choose(chartSwitch,mbu?1:0);
@@ -2961,7 +3080,7 @@ function setChartUnit(mbu){
   const ceiling=Math.max(copyThroughput,...throughput);
   const scale=92/ceiling;
   $('.opt-chart').style.setProperty('--reference',(scale*copyThroughput)+'%');
-  $('#chart-baseline').textContent='虚线为'+(mbu?' 100% 的参照值，':'带宽参照值，')+shown(copyThroughput)+' GB/s（'+basis()+'）。';
+  $('#chart-baseline').textContent='虚线为'+(mbu?' 100% 的参照值，':'带宽参照值，')+shown(copyThroughput)+' GB/s（同卡实测复制带宽取整）。';
   optimizationButtons.forEach((row,i)=>{
     const fraction=throughput[i]/copyThroughput;
     row.querySelector('.opt-fill').style.width=(scale*throughput[i])+'%';
@@ -2972,27 +3091,27 @@ function setChartUnit(mbu){
 chartSwitch.forEach((button,i)=>button.onclick=()=>setChartUnit(i===1));
 const addField=$('#add-limit'),memField=$('#mem-limit');
 const shown=n=>n.toLocaleString('en-US',{maximumFractionDigits:4});
-const basis=()=>copyThroughput===2400?'教学假设':'自定义值';
+
 function updateModel(){
   const fp=addField.valueAsNumber,bw=memField.valueAsNumber;
   if(!Number.isFinite(fp)||!Number.isFinite(bw)||!addField.validity.valid||!memField.validity.valid){
-    $('#limit-msg').textContent='请输入 5–100 TFLOP/s 和 1,810–10,000 GB/s 的数值。图表暂时保留上次有效设置。';
+    $('#limit-msg').textContent='请输入 5–100 TFLOP/s 和 1,000–10,000 GB/s 的数值。用时保留上次有效估算。';
     return;
   }
-  copyThroughput=bw;
+
   const tc=10/fp,tm=120000/bw,low=Math.max(tc,tm);
-  const data={fp:shown(fp),fma:shown(2*fp),bw:shown(bw),basis:basis(),tc:tc.toFixed(2),tm:tm.toFixed(2),low:low.toFixed(2),factor:(291.874647/low).toFixed(2),ratio:(tm/tc).toFixed(1),mfu:(10/291.874647/(2*fp)*100).toFixed(2)+'%'};
+  const data={fp:shown(fp),fma:shown(2*fp),bw:shown(bw),ref:shown(copyThroughput),tc:tc.toFixed(2),tm:tm.toFixed(2),low:low.toFixed(2),factor:(291.874647/low).toFixed(2),ratio:(tm/tc).toFixed(1),mfu:(10/291.874647/(2*fp)*100).toFixed(2)+'%'};
   all('[data-k]').forEach(el=>el.textContent=data[el.dataset.k]);
   all('[data-rate],[data-bw]').forEach(el=>{
     const gb=el.hasAttribute('data-rate')?throughput[Number(el.dataset.rate)]:Number(el.dataset.bw);
-    el.textContent=(gb*100/bw).toFixed(1)+'%';
+    el.textContent=(gb*100/copyThroughput).toFixed(1)+'%';
   });
-  $('#roof-note').textContent=(fp===5.5296?'FP32 纯加法按硬件参数推算。':'FP32 纯加法用自定义值。')+'带宽为'+basis()+'，本卡标称峰值未核实。';
-  $('#limit-msg').textContent='理论最短时间 '+data.low+' µs，V0 的 MBU 约为 '+(throughput[0]*100/bw).toFixed(1)+'%。V1–V4 已同步重算。';
+  $('#roof-note').textContent=bw===copyThroughput?'带宽取同卡流式复制实测值的近似值 '+data.ref+' GB/s。':'用时按自定义带宽估算。MBU 仍以 '+data.ref+' GB/s 为分母。';
+  $('#limit-msg').textContent='参考用时 '+data.low+' µs。全课 MBU 固定按实测参考带宽 '+data.ref+' GB/s 计算。';
   setChartUnit(chartSwitch[1].getAttribute('aria-pressed')==='true');
 }
 [addField,memField].forEach(el=>el.addEventListener('input',updateModel));
-$('#restore-limits').onclick=()=>{addField.value=5.5296;memField.value=2400;updateModel();};
+$('#restore-limits').onclick=()=>{addField.value=5.5296;memField.value=copyThroughput;updateModel();};
 updateModel();
 
 function showVersion(index){
