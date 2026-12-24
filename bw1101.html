@@ -1248,19 +1248,19 @@ header .screen span{display:none}
 <section id="block-choice" class="bridge"><div class="wrap">
  <div><div class="tag">09 / 15　并发与调度 · 选择块大小</div>
  <h2>总共 512 束，分成多少个块更好？</h2>
- <p class="lead">还是 32,768 项，每个线程算一项。每 64 个线程组成一束。两种方案都要执行 <strong>32,768 ÷ 64 = 512 束</strong>。</p></div>
+ <p class="lead">32,768 个线程，每 64 个线程组成一束，共 512 束。<strong>512 束 ÷ 64 个 CU = 平均每个 CU 8 束</strong>。这 8 束怎么分块？</p></div>
  <div class="choices">
   <article class="paper allocation-choice">
-   <h3>少一些块，每块 8 束</h3>
-   <p><b>64 块 × 512 线程</b>　每块分成 8 束</p>
-   <figure aria-label="平均分配时，一个 CU 接收一个 8 束的块"><figcaption>假设均分给 64 个 CU，放大其中一个</figcaption>
+   <h3>64 个块，每块 8 束</h3>
+   <p>64 个块 ÷ 64 个 CU = <b>平均每个 CU 1 个块</b></p>
+   <figure aria-label="平均分配时，一个 CU 接收一个 8 束的块"><figcaption>均分示意　1 个块 × 每块 8 束 = 8 束</figcaption>
    <div class="wave-split"><div><b>1 个块</b><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i></span></div></div></figure>
    <p><strong>派发一次就送进 8 束。</strong>如果每微秒能派发的块数有限，每块多带几束，就有机会更快地让更多束发起读取。</p>
   </article>
   <article class="paper allocation-choice small-blocks">
-   <h3>多一些块，每块 4 束</h3>
-   <p><b>128 块 × 256 线程</b>　每块分成 4 束</p>
-   <figure aria-label="平均分配时，一个 CU 接收两个各有 4 束的块"><figcaption>同样看一个 CU，合起来也有 8 束</figcaption>
+   <h3>128 个块，每块 4 束</h3>
+   <p>128 个块 ÷ 64 个 CU = <b>平均每个 CU 2 个块</b></p>
+   <figure aria-label="平均分配时，一个 CU 接收两个各有 4 束的块"><figcaption>均分示意　2 个块 × 每块 4 束 = 8 束</figcaption>
    <div class="wave-split"><div><b>第一个块</b><span><i>0</i><i>1</i><i>2</i><i>3</i></span></div><div><b>第二个块</b><span><i>0</i><i>1</i><i>2</i><i>3</i></span></div></div></figure>
    <p><strong>小块更容易利用剩余空间。</strong>假如一个 CU 只剩 4 个束的位置，其他资源都够，4 束的块能进来，8 束的块还得等。</p>
   </article>
